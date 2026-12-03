@@ -1354,8 +1354,12 @@
                   }, 600);
   }
 
-  setTimeout(hideSplash, 1500);
-  window.addEventListener("load", () => setTimeout(hideSplash, 900));
+    setTimeout(() => {
+      const s = document.getElementById("wisal-splash-screen");
+      if (s) s.remove();
+    }, 1500);
+
+      
 })();
    
 </script>
