@@ -1,0 +1,911 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>وِصـال | الأذكار والأدعية</title>
+    
+    <!-- تحميل Tailwind CSS للتصميم المتجاوب -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- تحميل خطوط عربية أنيقة ومريحة للقراءة (Amiri للقرآن والأذكار، و Cairo للواجهة) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- أيقونات FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Cairo', 'sans-serif'],
+                        serif: ['Amiri', 'serif'],
+                    },
+                    colors: {
+                        burgundy: {
+                            950: '#27050C',
+                            900: '#3B0A14',
+                            800: '#4A0E1C',
+                            700: '#611426',
+                            600: '#7C1D33',
+                            100: '#F4E4E8',
+                            50: '#FAF2F4',
+                        },
+                        cream: {
+                            50: '#FCF9F2',
+                            100: '#F7F1E5',
+                            200: '#EFE5D3',
+                            300: '#E2D3BA',
+                        },
+                        gold: {
+                            300: '#E8CC96',
+                            400: '#D4AF6A',
+                            500: '#B88E46',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* تقسيم متلاحم واحترافي بين البرغندي الغامق والسكري الدافئ بدون فراغات مزعجة */
+        body {
+            background-color: #F7F1E5;
+            color: #2B0710;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        /* حاوية المقاطع المتلاحمة: نصف برغندي غامق يلامس نصف سكري دافئ مباشرة */
+        .split-editorial-canvas {
+            background: linear-gradient(
+                to bottom,
+                #3B0A14 0%,
+                #4A0E1C 46%,
+                #F7F1E5 46%,
+                #FBF7EF 100%
+            );
+            position: relative;
+        }
+
+        /* خط فاصل ذهبي رفيع جداً عند نقطة التلامس المباشر */
+        .split-editorial-canvas::before {
+            content: "";
+            position: absolute;
+            left: 0;
+            right: 0;
+            top: 46%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent 0%, rgba(212, 175, 106, 0.75) 20%, #E8CC96 50%, rgba(212, 175, 106, 0.75) 80%, transparent 100%);
+            z-index: 5;
+            pointer-events: none;
+        }
+
+        /* بطاقة مقسومة ملامسة: الجزء العلوي برغندي غامق والجزء السفلي سكري دافئ يلتقيان مباشرة */
+        .dhikr-split-card {
+            background: linear-gradient(
+                to bottom,
+                #3B0A14 0%,
+                #4A0E1C 44%,
+                #FBF7EF 44%,
+                #F7F1E5 100%
+            );
+            border: 1px solid rgba(212, 175, 106, 0.35);
+            box-shadow: 0 12px 30px -12px rgba(39, 5, 12, 0.22);
+        }
+
+        .dhikr-split-card.completed-card {
+            border-color: rgba(212, 175, 106, 0.85);
+            box-shadow: 0 14px 32px -12px rgba(59, 10, 20, 0.32);
+        }
+
+        /* إخفاء شريط التمرير مع الحفاظ على التمرير في شريط الأقسام */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        /* تأثير النبض الخفيف عند الضغط على العداد */
+        @keyframes pulse-once {
+            0% { transform: scale(1); }
+            50% { transform: scale(0.985); }
+            100% { transform: scale(1); }
+        }
+        .animate-tap {
+            animation: pulse-once 0.15s ease-out;
+        }
+    </style>
+</head>
+<body class="bg-cream-100 text-burgundy-900 antialiased selection:bg-gold-300/40 selection:text-burgundy-950 min-h-screen flex flex-col">
+
+    <!-- الشريط العلوي الثابت بالبرغندي الغامق واللمسات السكرية/الذهبية -->
+    <header class="sticky top-0 z-30 bg-burgundy-900/98 backdrop-blur-md border-b border-gold-400/30 transition-all shadow-sm">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 h-16 sm:h-20 flex items-center justify-between gap-3">
+            <!-- الشعار والعنوان -->
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-cream-100 border border-gold-400/60 flex items-center justify-center text-burgundy-900 shadow-xs">
+                    <i class="fa-solid fa-mosque text-lg sm:text-xl"></i>
+                </div>
+                <div>
+                    <h1 class="text-lg sm:text-xl font-bold text-cream-50 leading-tight">وِصـال</h1>
+                    <p class="text-xs text-gold-300 hidden sm:block">وَاذْكُر رَّبَّكَ فِي نَفْسِكَ تَضَرُّعًا وَخِيفَةً</p>
+                </div>
+            </div>
+
+            <!-- أزرار التحكم (حجم الخط + زر الإضافة + المشاركة) -->
+            <div class="flex items-center gap-2">
+                <!-- التحكم بحجم الخط -->
+                <div class="hidden sm:flex items-center bg-burgundy-950/90 border border-gold-400/30 rounded-xl p-1">
+                    <button onclick="changeFontSize(-1)" title="تصغير الخط" class="w-8 h-8 rounded-lg hover:bg-cream-100 hover:text-burgundy-900 text-cream-100 flex items-center justify-center transition">
+                        <span class="text-xs font-bold">ع-</span>
+                    </button>
+                    <button onclick="changeFontSize(1)" title="تكبير الخط" class="w-8 h-8 rounded-lg hover:bg-cream-100 hover:text-burgundy-900 text-cream-100 flex items-center justify-center transition">
+                        <span class="text-sm font-bold">ع+</span>
+                    </button>
+                </div>
+
+                <!-- زر نسخ الرابط للمشاركة -->
+                <button onclick="copyPageLink()" title="نسخ رابط الصفحة لمشاركتها" class="p-2.5 sm:px-3.5 sm:py-2.5 rounded-xl bg-cream-100 hover:bg-cream-50 text-burgundy-900 border border-gold-400/50 text-sm font-semibold flex items-center gap-2 transition active:scale-95">
+                    <i class="fa-solid fa-share-nodes text-burgundy-700"></i>
+                    <span class="hidden md:inline">مشاركة الرابط</span>
+                </button>
+
+                <!-- زر إضافة ذكر جديد -->
+                <button onclick="openAddModal()" class="px-4 py-2.5 rounded-xl bg-gold-400 hover:bg-gold-300 text-burgundy-950 text-sm font-bold shadow-sm flex items-center gap-2 transition active:scale-95">
+                    <i class="fa-solid fa-plus"></i>
+                    <span>إضافة ذكر</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- شريط الأقسام التفاعلي المتلامس مع الترويسة -->
+        <div class="border-t border-gold-400/20 bg-burgundy-800">
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 py-2.5 flex items-center gap-2 overflow-x-auto no-scrollbar" id="categoriesContainer">
+                <!-- سيتم تعبئة أزرار الأقسام عبر JavaScript -->
+            </div>
+        </div>
+    </header>
+
+    <!-- المحتوى الرئيسي بخلفية متلاحمة بين البرغندي الغامق والسكري -->
+    <main class="flex-1 w-full split-editorial-canvas">
+        <div class="relative z-10 max-w-4xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
+
+            <!-- شريط التقدم العام للقسم الحالي والبحث (بتقسيم برغندي وسكري ملامس) -->
+            <div class="mb-6 rounded-2xl overflow-hidden border border-gold-400/40 shadow-sm grid grid-cols-1 sm:grid-cols-2">
+                <!-- النصف البرغندي الغامق: التقدم -->
+                <div class="bg-burgundy-900 text-cream-50 p-4 sm:p-5 flex flex-col justify-center border-b sm:border-b-0 sm:border-l border-gold-400/35">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-sm font-bold text-cream-50" id="currentCategoryTitle">أذكار الصباح</span>
+                        <span class="text-xs font-bold text-burgundy-950 bg-cream-100 px-2.5 py-0.5 rounded-full" id="overallProgressText">0 / 0 مكتمل</span>
+                    </div>
+                    <div class="w-full h-2 bg-burgundy-950 rounded-full overflow-hidden border border-gold-400/25">
+                        <div id="overallProgressBar" class="h-full bg-gold-400 rounded-full transition-all duration-300" style="width: 0%"></div>
+                    </div>
+                </div>
+
+                <!-- النصف السكري الدافئ: البحث والتصفير -->
+                <div class="bg-cream-100 text-burgundy-900 p-4 sm:p-5 flex items-center gap-2">
+                    <div class="relative flex-1">
+                        <i class="fa-solid fa-magnifying-glass absolute right-3.5 top-1/2 -translate-y-1/2 text-burgundy-700/70 text-sm"></i>
+                        <input type="text" id="searchInput" oninput="handleSearch(this.value)" placeholder="ابحث في الأذكار..." class="w-full bg-cream-50 border border-burgundy-900/20 rounded-xl pr-9 pl-3 py-2 text-sm text-burgundy-950 placeholder-burgundy-800/50 focus:outline-none focus:border-burgundy-800 focus:ring-2 focus:ring-burgundy-800/10 transition">
+                    </div>
+                    <button onclick="resetAllCounters()" title="تصفير جميع العدادات" class="p-2.5 rounded-xl bg-burgundy-900 text-cream-100 hover:bg-burgundy-800 border border-gold-400/30 transition" aria-label="إعادة ضبط العدادات">
+                        <i class="fa-solid fa-rotate-right"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- حالة التحميل -->
+            <div id="loadingState" class="py-16 text-center bg-cream-100/95 rounded-3xl border border-gold-400/35">
+                <div class="inline-block w-8 h-8 border-3 border-burgundy-900 border-t-transparent rounded-full animate-spin mb-3"></div>
+                <p class="text-burgundy-900 text-sm font-semibold">جاري تحميل الأذكار والأدعية...</p>
+            </div>
+
+            <!-- قائمة بطاقات الأذكار -->
+            <div id="adhkarList" class="space-y-4 sm:space-y-5 hidden">
+                <!-- سيتم توليد البطاقات هنا ديناميكياً -->
+            </div>
+
+            <!-- حالة عدم وجود نتائج -->
+            <div id="emptyState" class="hidden py-16 text-center bg-cream-100 rounded-3xl border border-dashed border-burgundy-900/30 px-4">
+                <div class="w-14 h-14 rounded-2xl bg-burgundy-900 border border-gold-400/40 shadow-xs flex items-center justify-center text-gold-300 mx-auto mb-3">
+                    <i class="fa-solid fa-book-open text-2xl"></i>
+                </div>
+                <h3 class="text-base font-bold text-burgundy-950 mb-1">لا توجد أذكار في هذا القسم حالياً</h3>
+                <p class="text-sm text-burgundy-800/80 mb-4">يمكنك إضافة دعاء أو ذكر جديد ليظهر هنا ويستفيد منه الجميع.</p>
+                <button onclick="openAddModal()" class="px-5 py-2.5 rounded-xl bg-burgundy-900 hover:bg-burgundy-800 text-cream-50 border border-gold-400/40 text-sm font-semibold transition">
+                    <i class="fa-solid fa-plus ml-1"></i> إضافة ذكر الآن
+                </button>
+            </div>
+        </div>
+    </main>
+
+    <!-- تذييل الصفحة المقسوم برغندي وسكري متلامسين -->
+    <footer class="border-t border-gold-400/40 bg-burgundy-900 text-cream-100">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 py-5 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs">
+            <p class="text-cream-100/90">وِصـال • صدقة جارية • جميع الأذكار المضافة تُحفظ وتظهر لكل من يفتح الرابط</p>
+            <div class="flex items-center gap-4">
+                <span id="connectionStatus" class="flex items-center gap-1.5 bg-cream-100 text-burgundy-950 px-3 py-1 rounded-full font-bold">
+                    <span class="w-2 h-2 rounded-full bg-burgundy-800"></span>
+                    متصل ومزامن
+                </span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- نافذة إضافة ذكر أو دعاء جديد (Modal) -->
+    <div id="addModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-burgundy-950/65 backdrop-blur-xs transition-opacity">
+        <div class="bg-cream-100 rounded-3xl max-w-lg w-full overflow-hidden shadow-2xl border border-gold-400/50 transform transition-all" onclick="event.stopPropagation()">
+            <div class="flex items-center justify-between px-6 py-4 bg-burgundy-900 text-cream-50 border-b border-gold-400/30">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-9 h-9 rounded-xl bg-cream-100 text-burgundy-900 flex items-center justify-center">
+                        <i class="fa-solid fa-pen-nib"></i>
+                    </div>
+                    <h2 class="text-lg font-bold text-cream-50">إضافة ذكر أو دعاء جديد</h2>
+                </div>
+                <button onclick="closeAddModal()" class="w-8 h-8 rounded-full hover:bg-burgundy-800 text-cream-100 hover:text-gold-300 flex items-center justify-center transition">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <form id="addDhikrForm" onsubmit="submitNewDhikr(event)" class="p-6 sm:p-7 space-y-4">
+                <!-- اختيار القسم -->
+                <div>
+                    <label class="block text-sm font-bold text-burgundy-950 mb-1.5">القسم المناسب</label>
+                    <select id="dhikrCategory" required class="w-full bg-cream-50 border border-burgundy-900/20 rounded-xl px-3.5 py-2.5 text-sm text-burgundy-950 focus:bg-white focus:outline-none focus:border-burgundy-800 focus:ring-2 focus:ring-burgundy-800/10 transition">
+                        <option value="morning">أذكار الصباح</option>
+                        <option value="evening">أذكار المساء</option>
+                        <option value="after_prayer">أذكار بعد الصلاة</option>
+                        <option value="sleep">أذكار قبل النوم</option>
+                        <option value="general">أدعية عامة</option>
+                    </select>
+                </div>
+
+                <!-- نص الذكر -->
+                <div>
+                    <label class="block text-sm font-bold text-burgundy-950 mb-1.5">نص الذكر أو الدعاء <span class="text-burgundy-700">*</span></label>
+                    <textarea id="dhikrText" rows="4" required placeholder="اكتب الذكر أو الدعاء هنا..." class="w-full bg-cream-50 border border-burgundy-900/20 rounded-xl p-3.5 text-base font-serif leading-relaxed text-burgundy-950 focus:bg-white focus:outline-none focus:border-burgundy-800 focus:ring-2 focus:ring-burgundy-800/10 transition"></textarea>
+                </div>
+
+                <!-- عدد التكرار والفضل -->
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                    <div>
+                        <label class="block text-sm font-bold text-burgundy-950 mb-1.5">عدد التكرار</label>
+                        <input type="number" id="dhikrCount" min="1" max="1000" value="1" required class="w-full bg-cream-50 border border-burgundy-900/20 rounded-xl px-3.5 py-2.5 text-sm text-burgundy-950 focus:bg-white focus:outline-none focus:border-burgundy-800 transition">
+                    </div>
+                    <div class="sm:col-span-2">
+                        <label class="block text-sm font-bold text-burgundy-950 mb-1.5">الفضل أو المصدر (اختياري)</label>
+                        <input type="text" id="dhikrVirtue" placeholder="مثال: رواه مسلم، أو من قالها كفته..." class="w-full bg-cream-50 border border-burgundy-900/20 rounded-xl px-3.5 py-2.5 text-sm text-burgundy-950 focus:bg-white focus:outline-none focus:border-burgundy-800 transition">
+                    </div>
+                </div>
+
+                <!-- أزرار الحفظ والإلغاء -->
+                <div class="pt-3 flex items-center justify-end gap-2.5 border-t border-burgundy-900/10">
+                    <button type="button" onclick="closeAddModal()" class="px-4 py-2.5 rounded-xl bg-cream-200 hover:bg-cream-300 text-burgundy-950 text-sm font-semibold transition">
+                        إلغاء
+                    </button>
+                    <button type="submit" id="submitBtn" class="px-6 py-2.5 rounded-xl bg-burgundy-900 hover:bg-burgundy-800 text-cream-50 border border-gold-400/40 text-sm font-bold shadow-sm flex items-center gap-2 transition">
+                        <i class="fa-solid fa-check"></i>
+                        <span>حفظ ونشر الذكر</span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- نافذة تأكيد الحذف المخصصة (بديل confirm) -->
+    <div id="deleteModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-burgundy-950/65 backdrop-blur-xs">
+        <div class="bg-cream-100 rounded-3xl max-w-sm w-full p-6 shadow-2xl border border-gold-400/50 text-center">
+            <div class="w-12 h-12 rounded-2xl bg-burgundy-900 text-gold-300 border border-gold-400/40 flex items-center justify-center mx-auto mb-3">
+                <i class="fa-solid fa-trash-can text-xl"></i>
+            </div>
+            <h3 class="text-lg font-bold text-burgundy-950 mb-1">حذف هذا الذكر؟</h3>
+            <p class="text-sm text-burgundy-800/80 mb-5">سيتم إزالة هذا الذكر من القائمة للجميع. هل أنت متأكد؟</p>
+            <div class="flex items-center justify-center gap-2.5">
+                <button onclick="closeDeleteModal()" class="flex-1 py-2.5 rounded-xl bg-cream-200 hover:bg-cream-300 text-burgundy-950 text-sm font-semibold transition">تراجع</button>
+                <button onclick="confirmDeleteDhikr()" class="flex-1 py-2.5 rounded-xl bg-burgundy-900 hover:bg-burgundy-800 text-cream-50 border border-gold-400/40 text-sm font-bold transition">نعم، احذف</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- إشعار منبثق (Toast Notification) -->
+    <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 translate-y-4 transition-all duration-300">
+        <div class="bg-burgundy-950 text-cream-50 border border-gold-400/50 px-4 py-2.5 rounded-2xl shadow-lg text-sm font-medium flex items-center gap-2.5">
+            <i id="toastIcon" class="fa-solid fa-circle-check text-gold-400"></i>
+            <span id="toastMessage">تمت العملية بنجاح</span>
+        </div>
+    </div>
+
+    <!-- المنطق البرمجي والتكامل السحابي -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, collection, addDoc, deleteDoc, doc, onSnapshot, getDocs } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        // تعريف الأقسام المتاحة
+        const CATEGORIES = [
+            { id: 'all', name: 'الكل', icon: 'fa-layer-group' },
+            { id: 'morning', name: 'أذكار الصباح', icon: 'fa-sun' },
+            { id: 'evening', name: 'أذكار المساء', icon: 'fa-moon' },
+            { id: 'after_prayer', name: 'أذكار بعد الصلاة', icon: 'fa-hands-praying' },
+            { id: 'sleep', name: 'أذكار قبل النوم', icon: 'fa-bed' },
+            { id: 'general', name: 'أدعية عامة', icon: 'fa-heart' }
+        ];
+
+        // قائمة الأذكار الافتراضية الأساسية (تُضاف تلقائياً عند أول تشغيل)
+        const DEFAULT_ADHKAR = [
+            {
+                category: 'morning',
+                text: 'أَصْبَحْنَا وَأَصْبَحَ الْمُلْكُ لِلَّهِ، وَالْحَمْدُ لِلَّهِ، لاَ إِلَهَ إِلاَّ اللَّهُ وَحْدَهُ لاَ شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ، رَبِّ أَسْأَلُكَ خَيْرَ مَا فِي هَذَا الْيَوْمِ وَخَيْرَ مَا بَعْدَهُ، وَأَعُوذُ بِكَ مِنْ شَرِّ مَا فِي هَذَا الْيَوْمِ وَشَرِّ مَا بَعْدَهُ.',
+                targetCount: 1,
+                virtue: 'رواه مسلم - من أذكار الصباح الثابتة',
+                isDefault: true
+            },
+            {
+                category: 'morning',
+                text: 'اللَّهُمَّ بِكَ أَصْبَحْنَا، وَبِكَ أَمْسَيْنَا، وَبِكَ نَحْيَا، وَبِكَ نَمُوتُ، وَإِلَيْكَ النُّشُورُ.',
+                targetCount: 1,
+                virtue: 'رواه الترمذي وصححه الألباني',
+                isDefault: true
+            },
+            {
+                category: 'morning',
+                text: 'سُبْحَانَ اللَّهِ وَبِحَمْدِهِ.',
+                targetCount: 100,
+                virtue: 'من قالها حين يصبح وحين يمسي مائة مرة لم يأت أحد يوم القيامة بأفضل مما جاء به إلا أحد قال مثل ما قال أو زاد عليه.',
+                isDefault: true
+            },
+            {
+                category: 'evening',
+                text: 'أَمْسَيْنَا وَأَمْسَى الْمُلْكُ لِلَّهِ، وَالْحَمْدُ لِلَّهِ، لاَ إِلَهَ إِلاَّ اللَّهُ وَحْدَهُ لاَ شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ، رَبِّ أَسْأَلُكَ خَيْرَ مَا فِي هَذِهِ اللَّيْلَةِ وَخَيْرَ مَا بَعْدَهَا، وَأَعُوذُ بِكَ مِنْ شَرِّ مَا فِي هَذِهِ اللَّيْلَةِ وَشَرِّ مَا بَعْدَهَا.',
+                targetCount: 1,
+                virtue: 'رواه مسلم',
+                isDefault: true
+            },
+            {
+                category: 'evening',
+                text: 'بِسْمِ اللَّهِ الَّذِي لاَ يَضُرُّ مَعَ اسْمِهِ شَيْءٌ فِي الأَرْضِ وَلاَ فِي السَّمَاءِ وَهُوَ السَّمِيعُ الْعَلِيمُ.',
+                targetCount: 3,
+                virtue: 'من قالها ثلاثاً إذا أمسى لم تصبه فجأة بلاء حتى يصبح.',
+                isDefault: true
+            },
+            {
+                category: 'after_prayer',
+                text: 'أَسْتَغْفِرُ اللَّهَ (ثلاثاً) اللَّهُمَّ أَنْتَ السَّلاَمُ، وَمِنْكَ السَّلاَمُ، تَبَارَكْتَ يَا ذَا الْجَلاَلِ وَالإِكْرَامِ.',
+                targetCount: 1,
+                virtue: 'كان النبي ﷺ إذا انصرف من صلاته استغفر ثلاثاً وقال هذا الذكر (رواه مسلم).',
+                isDefault: true
+            },
+            {
+                category: 'after_prayer',
+                text: 'سُبْحَانَ اللَّهِ، وَالْحَمْدُ لِلَّهِ، وَاللَّهُ أَكْبَرُ.',
+                targetCount: 33,
+                virtue: 'من سبح الله في دبر كل صلاة ثلاثاً وثلاثين، وحمد الله ثلاثاً وثلاثين، وكبر الله ثلاثاً وثلاثين، ثم قال تمام المائة لا إله إلا الله وحده لا شريك له... غفرت خطاياه وإن كانت مثل زبد البحر.',
+                isDefault: true
+            },
+            {
+                category: 'sleep',
+                text: 'بِاسْمِكَ اللَّهُمَّ أَمُوتُ وَأَحْيَا.',
+                targetCount: 1,
+                virtue: 'كان النبي ﷺ إذا أخذ مضجعه من الليل قال هذا الذكر (رواه البخاري).',
+                isDefault: true
+            },
+            {
+                category: 'sleep',
+                text: 'اللَّهُمَّ قِنِي عَذَابَكَ يَوْمَ تَبْعَثُ عِبَادَكَ.',
+                targetCount: 3,
+                virtue: 'كان النبي ﷺ إذا أراد أن يرقد وضع يده اليمنى تحت خده ثم يقول هذا الدعاء ثلاث مرات.',
+                isDefault: true
+            },
+            {
+                category: 'general',
+                text: 'رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ.',
+                targetCount: 3,
+                virtue: 'من أكثر أدعية النبي ﷺ الجامعة لخيري الدنيا والآخرة.',
+                isDefault: true
+            },
+            {
+                category: 'general',
+                text: 'يَا حَيُّ يَا قَيُّومُ بِرَحْمَتِكَ أَسْتَغِيثُ أَصْلِحْ لِي شَأْنِي كُلَّهُ وَلاَ تَكِلْنِي إِلَى نَفْسِي طَرْفَةَ عَيْنٍ.',
+                targetCount: 3,
+                virtue: 'دعاء الكرب والتفويض إلى الله تعالى.',
+                isDefault: true
+            }
+        ];
+
+        // متغيرات حالة التطبيق
+        let adhkarItems = [];
+        let currentCategory = 'morning'; // القسم الافتراضي عند الفتح
+        let searchQuery = '';
+        let userCounters = {}; // لتتبع تقدم المستخدم الحالي في الجلسة لكل ذكر { id: count }
+        let fontSizeLevel = 1; // 0: صغير، 1: متوسط، 2: كبير، 3: كبير جداً
+        let itemToDeleteId = null;
+
+        // إعداد Firebase
+        let db = null;
+        let auth = null;
+        let currentUser = null;
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'wisal-adhkar-shared-app';
+
+        // تهيئة التطبيق والاتصال بقاعدة البيانات
+        async function initApp() {
+            renderCategories();
+            
+            try {
+                if (typeof __firebase_config !== 'undefined') {
+                    const firebaseConfig = JSON.parse(__firebase_config);
+                    const app = initializeApp(firebaseConfig);
+                    auth = getAuth(app);
+                    db = getFirestore(app);
+
+                    // المصادقة أولاً حسب القواعد الإلزامية
+                    if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+                        await signInWithCustomToken(auth, __initial_auth_token);
+                    } else {
+                        await signInAnonymously(auth);
+                    }
+
+                    onAuthStateChanged(auth, async (user) => {
+                        if (user) {
+                            currentUser = user;
+                            await seedDefaultAdhkarIfEmpty();
+                            subscribeToAdhkar();
+                        }
+                    });
+                } else {
+                    // وضع التشغيل المستقل في الذاكرة إذا لم تتوفر إعدادات السحابة
+                    loadFallbackMemoryMode();
+                }
+            } catch (error) {
+                console.error("خطأ في التهيئة:", error);
+                loadFallbackMemoryMode();
+            }
+        }
+
+        // وضع احتياطي في الذاكرة لضمان عمل التطبيق دائماً بدون أخطاء
+        function loadFallbackMemoryMode() {
+            adhkarItems = DEFAULT_ADHKAR.map((item, idx) => ({
+                id: 'local_' + idx,
+                ...item,
+                createdAt: Date.now() - idx * 1000
+            }));
+            document.getElementById('loadingState').classList.add('hidden');
+            renderAdhkar();
+        }
+
+        // تعبئة الأذكار الافتراضية مرة واحدة فقط إذا كانت قاعدة البيانات فارغة تماماً
+        async function seedDefaultAdhkarIfEmpty() {
+            if (!db || !currentUser) return;
+            try {
+                const publicCol = collection(db, 'artifacts', appId, 'public', 'data', 'adhkar');
+                const snapshot = await getDocs(publicCol);
+                if (snapshot.empty) {
+                    for (let i = 0; i < DEFAULT_ADHKAR.length; i++) {
+                        await addDoc(publicCol, {
+                            ...DEFAULT_ADHKAR[i],
+                            createdAt: Date.now() + i
+                        });
+                    }
+                }
+            } catch (err) {
+                console.error("خطأ أثناء تهيئة الأذكار الأساسية:", err);
+            }
+        }
+
+        // الاستماع الفوري للتحديثات في قاعدة البيانات العامة (ليراها كل من يفتح الرابط)
+        function subscribeToAdhkar() {
+            if (!db || !currentUser) return;
+            const publicCol = collection(db, 'artifacts', appId, 'public', 'data', 'adhkar');
+            
+            onSnapshot(publicCol, (snapshot) => {
+                const items = [];
+                snapshot.forEach((docSnap) => {
+                    items.push({
+                        id: docSnap.id,
+                        ...docSnap.data()
+                    });
+                });
+                
+                // ترتيب الأذكار: الأحدث إضافة في الأعلى أو حسب الترتيب الزمني
+                items.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+                adhkarItems = items;
+                
+                document.getElementById('loadingState').classList.add('hidden');
+                renderAdhkar();
+            }, (error) => {
+                console.error("خطأ في جلب الأذكار:", error);
+                showToast("تعذر الاتصال بالسحابة، يتم العرض محلياً", true);
+                if (adhkarItems.length === 0) loadFallbackMemoryMode();
+            });
+        }
+
+        // رسم أزرار الأقسام
+        window.renderCategories = function() {
+            const container = document.getElementById('categoriesContainer');
+            container.innerHTML = CATEGORIES.map(cat => {
+                const isActive = cat.id === currentCategory;
+                return `
+                    <button onclick="selectCategory('${cat.id}')" 
+                        class="shrink-0 px-4 py-2 rounded-xl text-sm font-bold flex items-center gap-2 transition-all ${
+                            isActive 
+                            ? 'bg-cream-100 text-burgundy-950 border border-gold-400 shadow-xs' 
+                            : 'bg-burgundy-900/80 text-cream-100 hover:bg-burgundy-950 border border-gold-400/20'
+                        }">
+                        <i class="fa-solid ${cat.icon} ${isActive ? 'text-burgundy-800' : 'text-gold-300'}"></i>
+                        <span>${cat.name}</span>
+                    </button>
+                `;
+            }).join('');
+        };
+
+        // تغيير القسم المختار
+        window.selectCategory = function(catId) {
+            currentCategory = catId;
+            renderCategories();
+            renderAdhkar();
+        };
+
+        // البحث
+        window.handleSearch = function(val) {
+            searchQuery = val.trim().toLowerCase();
+            renderAdhkar();
+        };
+
+        // تغيير حجم خط القراءة
+        window.changeFontSize = function(delta) {
+            fontSizeLevel = Math.max(0, Math.min(3, fontSizeLevel + delta));
+            renderAdhkar();
+            const labels = ['صغير', 'متوسط', 'كبير', 'كبير جداً'];
+            showToast(`حجم الخط: ${labels[fontSizeLevel]}`);
+        };
+
+        // الحصول على فئة حجم الخط المناسبة
+        function getFontSizeClass() {
+            switch (fontSizeLevel) {
+                case 0: return 'text-lg sm:text-xl leading-loose';
+                case 1: return 'text-xl sm:text-2xl leading-[2.1]';
+                case 2: return 'text-2xl sm:text-3xl leading-[2.2]';
+                case 3: return 'text-3xl sm:text-4xl leading-[2.3]';
+                default: return 'text-xl sm:text-2xl leading-[2.1]';
+            }
+        }
+
+        // عرض قائمة الأذكار المفلترة بتقسيم برغندي غامق وسكري ملامسين في كل بطاقة
+        window.renderAdhkar = function() {
+            const listEl = document.getElementById('adhkarList');
+            const emptyEl = document.getElementById('emptyState');
+            const titleEl = document.getElementById('currentCategoryTitle');
+
+            // تحديث عنوان القسم الحالي
+            const catObj = CATEGORIES.find(c => c.id === currentCategory);
+            titleEl.textContent = catObj ? catObj.name : 'الأذكار';
+
+            // تصفية العناصر حسب القسم والبحث
+            const filtered = adhkarItems.filter(item => {
+                const matchesCat = currentCategory === 'all' || item.category === currentCategory;
+                const matchesSearch = !searchQuery || 
+                    (item.text && item.text.toLowerCase().includes(searchQuery)) ||
+                    (item.virtue && item.virtue.toLowerCase().includes(searchQuery));
+                return matchesCat && matchesSearch;
+            });
+
+            // حساب التقدم الإجمالي للقسم الحالي
+            updateOverallProgress(filtered);
+
+            if (filtered.length === 0) {
+                listEl.classList.add('hidden');
+                emptyEl.classList.remove('hidden');
+                return;
+            }
+
+            emptyEl.classList.add('hidden');
+            listEl.classList.remove('hidden');
+
+            const fontClass = getFontSizeClass();
+
+            listEl.innerHTML = filtered.map(item => {
+                const currentCount = userCounters[item.id] || 0;
+                const target = item.targetCount || 1;
+                const isCompleted = currentCount >= target;
+                const progressPercent = Math.min(100, Math.round((currentCount / target) * 100));
+                const categoryInfo = CATEGORIES.find(c => c.id === item.category);
+
+                return `
+                    <article id="card-${item.id}" class="dhikr-split-card ${isCompleted ? 'completed-card' : ''} group relative rounded-3xl transition-all duration-200 overflow-hidden">
+                        <!-- شريط التقدم العلوي للبطاقة -->
+                        <div class="w-full h-1.5 bg-burgundy-950">
+                            <div class="h-full transition-all duration-300 bg-gold-400" style="width: ${progressPercent}%"></div>
+                        </div>
+
+                        <!-- النصف العلوي: برغندي غامق ملامس مباشرة للنصف السفلي السكري -->
+                        <div class="bg-burgundy-900 text-cream-50 p-5 sm:p-7 pb-5 border-b border-gold-400/45">
+                            <!-- رأس البطاقة: وسم القسم + أدوات النسخ والحذف -->
+                            <div class="flex items-center justify-between gap-2 mb-4">
+                                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-cream-100 text-burgundy-950 border border-gold-400/50">
+                                    <i class="fa-solid ${categoryInfo ? categoryInfo.icon : 'fa-bookmark'} text-burgundy-800"></i>
+                                    ${categoryInfo ? categoryInfo.name : 'ذكر'}
+                                </span>
+
+                                <div class="flex items-center gap-1">
+                                    <button onclick="copyDhikrText('${item.id}')" title="نسخ نص الذكر" class="w-8 h-8 rounded-xl text-cream-100/80 hover:text-burgundy-950 hover:bg-cream-100 flex items-center justify-center transition">
+                                        <i class="fa-regular fa-copy text-sm"></i>
+                                    </button>
+                                    <button onclick="resetSingleCounter('${item.id}')" title="إعادة العداد للصفر" class="w-8 h-8 rounded-xl text-cream-100/80 hover:text-burgundy-950 hover:bg-cream-100 flex items-center justify-center transition">
+                                        <i class="fa-solid fa-rotate-left text-sm"></i>
+                                    </button>
+                                    <button onclick="askDeleteDhikr('${item.id}')" title="حذف الذكر" class="w-8 h-8 rounded-xl text-cream-100/80 hover:text-burgundy-950 hover:bg-cream-100 flex items-center justify-center transition">
+                                        <i class="fa-regular fa-trash-can text-sm"></i>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- نص الذكر القابل للنقر للعدّ على البرغندي الغامق -->
+                            <div onclick="incrementCounter('${item.id}', ${target})" class="cursor-pointer select-none">
+                                <p class="font-serif ${fontClass} text-cream-50 text-justify transition-colors ${isCompleted ? 'text-gold-300' : ''}">
+                                    ${escapeHTML(item.text)}
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- النصف السفلي: سكري دافئ ملامس مباشرة للبرغندي الغامق -->
+                        <div class="bg-cream-100 text-burgundy-950 p-5 sm:p-7 pt-4">
+                            ${item.virtue ? `
+                                <div onclick="incrementCounter('${item.id}', ${target})" class="cursor-pointer bg-cream-50 border border-burgundy-900/15 rounded-2xl px-4 py-2.5 text-xs sm:text-sm text-burgundy-900 leading-relaxed mb-4 flex items-start gap-2">
+                                    <i class="fa-solid fa-circle-info text-burgundy-800 mt-1 shrink-0"></i>
+                                    <span>${escapeHTML(item.virtue)}</span>
+                                </div>
+                            ` : ''}
+
+                            <!-- زر العداد التفاعلي الكبير -->
+                            <button onclick="incrementCounter('${item.id}', ${target})" 
+                                class="w-full py-3.5 px-5 rounded-2xl font-bold text-sm sm:text-base flex items-center justify-between transition-all active:scale-[0.99] ${
+                                    isCompleted
+                                    ? 'bg-cream-200 text-burgundy-950 border border-burgundy-900/30'
+                                    : 'bg-burgundy-900 hover:bg-burgundy-800 text-cream-50 border border-gold-400/40 shadow-sm'
+                                }">
+                                <span class="flex items-center gap-2">
+                                    ${isCompleted 
+                                        ? '<i class="fa-solid fa-circle-check text-burgundy-900 text-lg"></i> <span>تم إتمام الذكر بحمد الله</span>' 
+                                        : '<i class="fa-solid fa-fingerprint text-gold-300 text-lg"></i> <span>اضغط للتسبيح والعدّ</span>'
+                                    }
+                                </span>
+
+                                <div class="flex items-center gap-2 ${isCompleted ? 'bg-burgundy-900 text-cream-50' : 'bg-cream-100 text-burgundy-950'} px-3.5 py-1 rounded-xl font-extrabold">
+                                    <span class="text-base sm:text-lg">${currentCount}</span>
+                                    <span class="opacity-75 text-xs">/ ${target}</span>
+                                </div>
+                            </button>
+                        </div>
+                    </article>
+                `;
+            }).join('');
+        };
+
+        // تحديث شريط التقدم الإجمالي أعلى الصفحة
+        function updateOverallProgress(filteredItems) {
+            const total = filteredItems.length;
+            const completed = filteredItems.filter(item => (userCounters[item.id] || 0) >= (item.targetCount || 1)).length;
+            const percent = total === 0 ? 0 : Math.round((completed / total) * 100);
+
+            document.getElementById('overallProgressText').textContent = `${completed} / ${total} مكتمل`;
+            document.getElementById('overallProgressBar').style.width = `${percent}%`;
+        }
+
+        // زيادة عداد الذكر عند النقر
+        window.incrementCounter = function(id, target) {
+            const current = userCounters[id] || 0;
+            if (current < target) {
+                userCounters[id] = current + 1;
+                
+                // اهتزاز خفيف على الهواتف الذكية عند الإتمام
+                if (userCounters[id] === target && navigator.vibrate) {
+                    navigator.vibrate(40);
+                }
+                
+                renderAdhkar();
+                
+                // إضافة حركة نبض للبطاقة
+                const card = document.getElementById(`card-${id}`);
+                if (card) {
+                    card.classList.remove('animate-tap');
+                    void card.offsetWidth;
+                    card.classList.add('animate-tap');
+                }
+            }
+        };
+
+        // إعادة ضبط عداد ذكر واحد
+        window.resetSingleCounter = function(id) {
+            userCounters[id] = 0;
+            renderAdhkar();
+            showToast("تمت إعادة العداد للصفر");
+        };
+
+        // إعادة ضبط جميع العدادات
+        window.resetAllCounters = function() {
+            userCounters = {};
+            renderAdhkar();
+            showToast("تم تصفير جميع العدادات");
+        };
+
+        // فتح نافذة إضافة ذكر جديد
+        window.openAddModal = function() {
+            const modal = document.getElementById('addModal');
+            // تعيين القسم المختار حالياً في القائمة المنسدلة إذا لم يكن "الكل"
+            if (currentCategory !== 'all') {
+                document.getElementById('dhikrCategory').value = currentCategory;
+            }
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            document.getElementById('dhikrText').focus();
+        };
+
+        // إغلاق نافذة الإضافة
+        window.closeAddModal = function() {
+            const modal = document.getElementById('addModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            document.getElementById('addDhikrForm').reset();
+        };
+
+        // حفظ الذكر الجديد ونشره
+        window.submitNewDhikr = async function(e) {
+            e.preventDefault();
+            const category = document.getElementById('dhikrCategory').value;
+            const text = document.getElementById('dhikrText').value.trim();
+            const targetCount = parseInt(document.getElementById('dhikrCount').value, 10) || 1;
+            const virtue = document.getElementById('dhikrVirtue').value.trim();
+
+            if (!text) return;
+
+            const submitBtn = document.getElementById('submitBtn');
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = '<i class="fa-solid fa-spinner animate-spin"></i> <span>جاري الحفظ...</span>';
+
+            const newEntry = {
+                category,
+                text,
+                targetCount: Math.max(1, targetCount),
+                virtue,
+                createdAt: Date.now()
+            };
+
+            try {
+                if (db && currentUser) {
+                    const publicCol = collection(db, 'artifacts', appId, 'public', 'data', 'adhkar');
+                    await addDoc(publicCol, newEntry);
+                } else {
+                    // إضافة في الذاكرة المحلية في حال عدم توفر السحابة
+                    adhkarItems.unshift({
+                        id: 'local_' + Date.now(),
+                        ...newEntry
+                    });
+                    renderAdhkar();
+                }
+
+                closeAddModal();
+                selectCategory(category);
+                showToast("تمت إضافة الذكر وحفظه بنجاح!");
+            } catch (err) {
+                console.error("خطأ في الحفظ:", err);
+                showToast("حدث خطأ أثناء الحفظ، حاول مرة أخرى", true);
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = '<i class="fa-solid fa-check"></i> <span>حفظ ونشر الذكر</span>';
+            }
+        };
+
+        // فتح نافذة تأكيد الحذف
+        window.askDeleteDhikr = function(id) {
+            itemToDeleteId = id;
+            const modal = document.getElementById('deleteModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        };
+
+        // إغلاق نافذة الحذف
+        window.closeDeleteModal = function() {
+            itemToDeleteId = null;
+            const modal = document.getElementById('deleteModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        };
+
+        // تنفيذ الحذف الفعلي
+        window.confirmDeleteDhikr = async function() {
+            if (!itemToDeleteId) return;
+            const id = itemToDeleteId;
+            closeDeleteModal();
+
+            try {
+                if (db && currentUser && !id.startsWith('local_')) {
+                    const docRef = doc(db, 'artifacts', appId, 'public', 'data', 'adhkar', id);
+                    await deleteDoc(docRef);
+                } else {
+                    adhkarItems = adhkarItems.filter(item => item.id !== id);
+                    renderAdhkar();
+                }
+                showToast("تم حذف الذكر بنجاح");
+            } catch (err) {
+                console.error("خطأ في الحذف:", err);
+                showToast("تعذر حذف العنصر", true);
+            }
+        };
+
+        // نسخ نص الذكر إلى الحافظة
+        window.copyDhikrText = function(id) {
+            const item = adhkarItems.find(i => i.id === id);
+            if (!item) return;
+            const textToCopy = item.virtue ? `${item.text}\n(${item.virtue})` : item.text;
+            copyToClipboard(textToCopy, "تم نسخ الذكر إلى الحافظة");
+        };
+
+        // نسخ رابط الصفحة لمشاركته مع الآخرين
+        window.copyPageLink = function() {
+            copyToClipboard(window.location.href, "تم نسخ رابط موقع وِصـال لمشاركته!");
+        };
+
+        // دالة النسخ المتوافقة مع جميع المتصفحات والإطارات
+        function copyToClipboard(text, successMsg) {
+            const textarea = document.createElement('textarea');
+            textarea.value = text;
+            textarea.style.position = 'fixed';
+            textarea.style.opacity = '0';
+            document.body.appendChild(textarea);
+            textarea.select();
+            try {
+
+        
+                document.execCommand('copy');
+                showToast(successMsg);
+            } catch (err) {
+                showToast("تعذر النسخ التلقائي", true);
+            }
+            document.body.removeChild(textarea);
+        }
+
+        // إظهار الإشعار المنبثق
+        let toastTimeout;
+        function showToast(message, isError = false) {
+            const toast = document.getElementById('toast');
+            const msgEl = document.getElementById('toastMessage');
+            const iconEl = document.getElementById('toastIcon');
+
+            msgEl.textContent = message;
+            iconEl.className = isError 
+                ? 'fa-solid fa-circle-exclamation text-rose-400' 
+                : 'fa-solid fa-circle-check text-emerald-400';
+
+            toast.classList.remove('opacity-0', 'translate-y-4');
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-4');
+            }, 2800);
+        }
+
+        // حماية النصوص المدخلة من XSS
+        function escapeHTML(str) {
+            if (!str) return '';
+            return str
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#039;");
+        }
+
+        // إغلاق النوافذ عند النقر على الخلفية
+        document.getElementById('addModal').addEventListener('click', closeAddModal);
+        document.getElementById('deleteModal').addEventListener('click', closeDeleteModal);
+
+        // بدء التشغيل عند تحميل الصفحة
+        window.addEventListener('DOMContentLoaded', initApp);
+    </script>
+</body>
+</html>
