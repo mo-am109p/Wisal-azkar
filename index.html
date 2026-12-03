@@ -1184,7 +1184,16 @@
       const banner = document.querySelector(".prayer-banner");
       if (banner) banner.remove();
     });
-  </script>
+  </script> 
+<script>
+  window.addEventListener("DOMContentLoaded", function () {
+    const banner = document.querySelector(".prayer-banner");
+    if (banner) banner.remove();
+
+    const ownerBtn = document.getElementById("ownerToggleBtn");
+    if (ownerBtn) ownerBtn.style.display = "none";
+  });
+</script>
 
 </body>
 </html>
