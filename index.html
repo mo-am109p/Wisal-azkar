@@ -907,6 +907,256 @@
 
         // بدء التشغيل عند تحميل الصفحة
         window.addEventListener('DOMContentLoaded', initApp);
-    </script>
-</body>
+    </script><!-- قسم أوقات الصلاة -->
+<section id="prayer-times-section" dir="rtl" class="max-w-2xl mx-auto my-6 p-5 rounded-2xl bg-[#f6ebd9] text-[#5c1123] shadow-md border border-[#5c1123]/15">
+  <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+    <div>
+      <h2 class="text-xl font-bold flex items-center gap-2">
+        <i class="fa-solid fa-mosque"></i>
+        <span>أوقات الصلاة</span>
+      </h2>
+      <p id="prayer-location-label" class="text-xs opacity-80 mt-1">جاري تحديد الموقع...</p>
+    </div>
+
+    <div class="flex items-center gap-2">
+      <button type="button" id="detect-location-btn" onclick="detectUserLocation()" class="px-3 py-1.5 text-xs font-semibold rounded-lg bg-[#5c1123] text-[#f6ebd9] hover:opacity-90 transition">
+        تحديد موقعي
+      </button>
+      <button type="button" onclick="togglePrayerSettings()" class="px-3 py-1.5 text-xs font-semibold rounded-lg border border-[#5c1123]/30 bg-white/70 text-[#5c1123] hover:bg-white transition">
+        ضبط الموقع والمواقيت
+      </button>
+    </div>
+  </div>
+
+  <!-- لوحة ضبط الموقع وطريقة الحساب -->
+  <div id="prayer-settings-panel" class="hidden mb-4 p-4 rounded-xl bg-white/80 border border-[#5c1123]/20 space-y-3 text-sm">
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+      <div>
+        <label class="block text-xs font-semibold mb-1">المدينة</label>
+        <input type="text" id="prayer-city-input" placeholder="مثال: الرياض، جدة، عمّان" class="w-full px-3 py-2 rounded-lg border border-[#5c1123]/25 bg-white text-[#5c1123] text-sm" />
+      </div>
+      <div>
+        <label class="block text-xs font-semibold mb-1">الدولة</label>
+        <input type="text" id="prayer-country-input" placeholder="مثال: Saudi Arabia، Jordan" class="w-full px-3 py-2 rounded-lg border border-[#5c1123]/25 bg-white text-[#5c1123] text-sm" />
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+      <div>
+        <label class="block text-xs font-semibold mb-1">طريقة الحساب</label>
+        <select id="prayer-method-select" class="w-full px-3 py-2 rounded-lg border border-[#5c1123]/25 bg-white text-[#5c1123] text-sm">
+          <option value="4">أم القرى (مكة المكرمة)</option>
+          <option value="2">الجمعية الإسلامية لأمريكا الشمالية (ISNA)</option>
+          <option value="3">رابطة العالم الإسلامي</option>
+          <option value="5">الهيئة العامة المصرية للمساحة</option>
+          <option value="8">منطقة الخليج</option>
+        </select>
+      </div>
+      <div>
+        <label class="block text-xs font-semibold mb-1">تعديل بالدقائق (تقديم/تأخير)</label>
+        <input type="number" id="prayer-offset-input" value="0" min="-60" max="60" class="w-full px-3 py-2 rounded-lg border border-[#5c1123]/25 bg-white text-[#5c1123] text-sm" />
+      </div>
+    </div>
+
+    <div class="flex justify-end gap-2 pt-1">
+      <button type="button" onclick="saveManualPrayerSettings()" class="px-4 py-1.5 text-xs font-bold rounded-lg bg-[#5c1123] text-[#f6ebd9] hover:opacity-90 transition">
+        حفظ وتحديث المواقيت
+      </button>
+    </div>
+  </div>
+
+  <!-- شبكة عرض الصلوات -->
+  <div id="prayer-times-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-3"></div>
+  <p id="prayer-status-msg" class="text-xs mt-3 opacity-75"></p>
+</section>
+
+<script>
+  const PRAYER_STORAGE_KEY = "wisal_prayer_settings_v1";
+
+  const PRAYER_NAMES_AR = {
+    Fajr: "الفجر",
+    Sunrise: "الشروق",
+    Dhuhr: "الظهر",
+    Asr: "العصر",
+    Maghrib: "المغرب",
+    Isha: "العشاء"
+  };
+
+  function getPrayerSettings() {
+    try {
+      const saved = JSON.parse(localStorage.getItem(PRAYER_STORAGE_KEY) || "{}");
+      return {
+        mode: saved.mode || "city", // "coords" أو "city"
+        lat: saved.lat || null,
+        lng: saved.lng || null,
+        city: saved.city || "مكة المكرمة",
+        country: saved.country || "Saudi Arabia",
+        method: saved.method || "4",
+        offsetMinutes: Number(saved.offsetMinutes || 0)
+      };
+    } catch {
+      return {
+        mode: "city",
+        lat: null,
+        lng: null,
+        city: "مكة المكرمة",
+        country: "Saudi Arabia",
+        method: "4",
+        offsetMinutes: 0
+      };
+    }
+  }
+
+  function savePrayerSettings(settings) {
+    localStorage.setItem(PRAYER_STORAGE_KEY, JSON.stringify(settings));
+  }
+
+  function syncSettingsInputs() {
+    const s = getPrayerSettings();
+    const cityEl = document.getElementById("prayer-city-input");
+    const countryEl = document.getElementById("prayer-country-input");
+    const methodEl = document.getElementById("prayer-method-select");
+    const offsetEl = document.getElementById("prayer-offset-input");
+    if (cityEl) cityEl.value = s.city;
+    if (countryEl) countryEl.value = s.country;
+    if (methodEl) methodEl.value = String(s.method);
+    if (offsetEl) offsetEl.value = String(s.offsetMinutes);
+  }
+
+  function togglePrayerSettings() {
+    syncSettingsInputs();
+    const panel = document.getElementById("prayer-settings-panel");
+    if (panel) panel.classList.toggle("hidden");
+  }
+
+  function applyMinuteOffset(timeStr, offsetMinutes) {
+    if (!timeStr || !offsetMinutes) return timeStr;
+    const clean = timeStr.split(" ")[0];
+    const parts = clean.split(":");
+    if (parts.length < 2) return clean;
+    let totalMins = parseInt(parts[0], 10) * 60 + parseInt(parts[1], 10) + offsetMinutes;
+    totalMins = ((totalMins % 1440) + 1440) % 1440;
+    const hh = String(Math.floor(totalMins / 60)).padStart(2, "0");
+    const mm = String(totalMins % 60).padStart(2, "0");
+    return `${hh}:${mm}`;
+  }
+
+  function format12HourAr(hhmm) {
+    const [hStr, mStr] = hhmm.split(":");
+    let h = parseInt(hStr, 10);
+    const period = h >= 12 ? "م" : "ص";
+    h = h % 12;
+    if (h === 0) h = 12;
+    return `${h}:${mStr} ${period}`;
+  }
+
+  function renderPrayerTimings(timings, locationLabelText, offsetMinutes) {
+    const grid = document.getElementById("prayer-times-grid");
+    const locLabel = document.getElementById("prayer-location-label");
+    if (locLabel) locLabel.textContent = locationLabelText;
+    if (!grid) return;
+
+    const order = ["Fajr", "Sunrise", "Dhuhr", "Asr", "Maghrib", "Isha"];
+    grid.innerHTML = order.map((key) => {
+      const raw = (timings[key] || "--:--").split(" ")[0];
+      const adjusted = applyMinuteOffset(raw, offsetMinutes);
+      return `
+        <div class="p-3.5 rounded-xl bg-white/85 border border-[#5c1123]/15 flex flex-col justify-between">
+          <span class="text-xs font-semibold opacity-75">${PRAYER_NAMES_AR[key]}</span>
+          <span class="text-lg font-bold mt-1">${format12HourAr(adjusted)}</span>
+          <span class="text-[11px] opacity-60 mt-0.5">${adjusted}</span>
+        </div>
+      `;
+    }).join("");
+  }
+
+  async function fetchPrayerTimes() {
+    const s = getPrayerSettings();
+    const statusEl = document.getElementById("prayer-status-msg");
+    if (statusEl) statusEl.textContent = "جاري جلب أوقات الصلاة...";
+
+    try {
+      let url = "";
+      let label = "";
+
+      if (s.mode === "coords" && s.lat != null && s.lng != null) {
+        url = `https://api.aladhan.com/v1/timings?latitude=${encodeURIComponent(s.lat)}&longitude=${encodeURIComponent(s.lng)}&method=${encodeURIComponent(s.method)}`;
+        label = `الموقع المحدد تلقائياً (${Number(s.lat).toFixed(2)}, ${Number(s.lng).toFixed(2)})`;
+      } else {
+        url = `https://api.aladhan.com/v1/timingsByCity?city=${encodeURIComponent(s.city)}&country=${encodeURIComponent(s.country)}&method=${encodeURIComponent(s.method)}`;
+        label = `${s.city}${s.country ? " — " + s.country : ""}`;
+      }
+
+      const res = await fetch(url);
+      const data = await res.json();
+      if (!data || data.code !== 200 || !data.data || !data.data.timings) {
+        throw new Error("تعذر قراءة المواقيت");
+      }
+
+      renderPrayerTimings(data.data.timings, label, s.offsetMinutes);
+      if (statusEl) {
+        statusEl.textContent = s.offsetMinutes !== 0
+          ? `تم تطبيق تعديل ${s.offsetMinutes > 0 ? "+" + s.offsetMinutes : s.offsetMinutes} دقيقة`
+          : "المواقيت محدثة حسب الموقع المختار";
+      }
+    } catch (err) {
+      if (statusEl) statusEl.textContent = "تعذر جلب أوقات الصلاة حالياً، تحقق من الاتصال أو اسم المدينة.";
+    }
+  }
+
+  function detectUserLocation() {
+    const statusEl = document.getElementById("prayer-status-msg");
+    if (!navigator.geolocation) {
+      if (statusEl) statusEl.textContent = "متصفحك لا يدعم تحديد الموقع التلقائي، يمكنك إدخال المدينة يدوياً.";
+      return;
+    }
+
+    if (statusEl) statusEl.textContent = "يرجى السماح بالوصول إلى الموقع لتحديد المواقيت...";
+    navigator.geolocation.getCurrentPosition(
+      (pos) => {
+        const current = getPrayerSettings();
+        const updated = {
+          ...current,
+          mode: "coords",
+          lat: pos.coords.latitude,
+          lng: pos.coords.longitude
+        };
+        savePrayerSettings(updated);
+        fetchPrayerTimes();
+      },
+      () => {
+        if (statusEl) statusEl.textContent = "تم رفض إذن الموقع أو تعذر تحديده؛ يمكنك اختيار المدينة يدوياً من الإعدادات.";
+      },
+      { enableHighAccuracy: false, timeout: 10000 }
+    );
+  }
+
+  function saveManualPrayerSettings() {
+    const city = (document.getElementById("prayer-city-input")?.value || "").trim() || "مكة المكرمة";
+    const country = (document.getElementById("prayer-country-input")?.value || "").trim() || "Saudi Arabia";
+    const method = document.getElementById("prayer-method-select")?.value || "4";
+    const offsetMinutes = parseInt(document.getElementById("prayer-offset-input")?.value || "0", 10) || 0;
+
+    const current = getPrayerSettings();
+    savePrayerSettings({
+      ...current,
+      mode: "city",
+      city,
+      country,
+      method,
+      offsetMinutes
+    });
+
+    const panel = document.getElementById("prayer-settings-panel");
+    if (panel) panel.classList.add("hidden");
+    fetchPrayerTimes();
+  }
+
+  document.addEventListener("DOMContentLoaded", () => {
+    syncSettingsInputs();
+    fetchPrayerTimes();
+  });
+</script>
+
+</body> 
 </html>
