@@ -1350,15 +1350,14 @@
         if (splash && splash.parentNode) {
           splash.parentNode.removeChild(splash);
         }
-      }, 700);
-    }
+   }, 
+                  }, 600);
+  }
 
-    // إخفاء تدريجي بعد اكتمال التحميل أو بعد حد أقصى آمن
-    window.addEventListener("load", () => {
-      setTimeout(hideSplash, 1100);
-    });
-    setTimeout(hideSplash, 2200);
-  })();
+  setTimeout(hideSplash, 1500);
+  window.addEventListener("load", () => setTimeout(hideSplash, 900));
+})();
+   
 </script>
 
 </html>
