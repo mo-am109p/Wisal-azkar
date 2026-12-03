@@ -1179,5 +1179,12 @@
     checkUpcomingPrayer();
     setInterval(checkUpcomingPrayer, 30000);
   </script>
+    <script>
+    window.addEventListener("DOMContentLoaded", function () {
+      const banner = document.querySelector(".prayer-banner");
+      if (banner) banner.remove();
+    });
+  </script>
+
 </body>
 </html>
