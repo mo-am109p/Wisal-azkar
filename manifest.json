@@ -1,0 +1,13 @@
+{
+  "name": "وِصال - أذكار ومواقيت الصلاة",
+  "short_name": "وِصال",
+  "description": "تطبيق صدقة جارية للأذكار والأدعية والسبحة ومواقيت الصلاة",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "dir": "rtl",
+  "lang": "ar",
+  "background_color": "#f6efe6",
+  "theme_color": "#5c0f24"
+}
