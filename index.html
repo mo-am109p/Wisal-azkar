@@ -1244,6 +1244,63 @@
   })();
 </script>
 
+<!-- شاشة افتتاحية بتأثير ظهور تدريجي لاسم وِصال ومئذنة -->
+<div id="wisal-splash-screen" dir="rtl" aria-hidden="true" style="position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;background:#f6ebd9;color:#5c1123;opacity:1;transition:opacity 0.65s ease,visibility 0.65s ease;">
+  <div id="wisal-splash-content" style="display:flex;flex-direction:column;align-items:center;gap:14px;opacity:0;transform:translateY(10px) scale(0.97);transition:opacity 0.8s ease,transform 0.8s ease;">
+    <!-- أيقونة مئذنة -->
+    <svg width="74" height="96" viewBox="0 0 74 96" fill="none" xmlns="http://www.w3.org/2000/svg" style="color:#5c1123;">
+      <path d="M37 4L42 15H32L37 4Z" fill="currentColor"/>
+      <path d="M37 15C32.5 19 30 23.5 30 28H44C44 23.5 41.5 19 37 15Z" fill="currentColor"/>
+      <rect x="33" y="28" width="8" height="10" rx="1.5" fill="currentColor"/>
+      <rect x="27" y="38" width="20" height="4" rx="2" fill="currentColor"/>
+      <path d="M29 42H45L47 78H27L29 42Z" fill="currentColor" fill-opacity="0.92"/>
+      <path d="M33 78V64C33 61.5 34.8 59.5 37 59.5C39.2 59.5 41 61.5 41 64V78H33Z" fill="#f6ebd9"/>
+      <rect x="18" y="78" width="38" height="6" rx="2" fill="currentColor"/>
+      <rect x="13" y="84" width="48" height="5" rx="2" fill="currentColor" fill-opacity="0.85"/>
+    </svg>
+
+    <!-- اسم وِصال -->
+    <div style="font-size:2.1rem;font-weight:800;letter-spacing:0.02em;line-height:1.2;">
+      وِصال
+    </div>
+    <div style="width:46px;height:2px;background:currentColor;opacity:0.35;border-radius:999px;"></div>
+  </div>
+</div>
+
+<script>
+  (function initWisalSplashScreen() {
+    const splash = document.getElementById("wisal-splash-screen");
+    const content = document.getElementById("wisal-splash-content");
+    if (!splash || !content) return;
+
+    // ظهور تدريجي للمئذنة واسم وِصال
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        content.style.opacity = "1";
+        content.style.transform = "translateY(0) scale(1)";
+      });
+    });
+
+    let dismissed = false;
+    function hideSplash() {
+      if (dismissed) return;
+      dismissed = true;
+      splash.style.opacity = "0";
+      splash.style.visibility = "hidden";
+      setTimeout(() => {
+        if (splash && splash.parentNode) {
+          splash.parentNode.removeChild(splash);
+        }
+      }, 700);
+    }
+
+    // إخفاء تدريجي بعد اكتمال التحميل أو بعد حد أقصى آمن
+    window.addEventListener("load", () => {
+      setTimeout(hideSplash, 1100);
+    });
+    setTimeout(hideSplash, 2200);
+  })();
+</script>
 
 </body> 
 </html>
