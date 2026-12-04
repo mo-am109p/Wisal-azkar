@@ -1,6 +1,8 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
-<head>
+<head> <link rel="manifest" href="./manifest.json">
+<meta name="theme-color" content="#5c0f24">
+
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>وِصال | الأذكار والأدعية والسبحة والصلوات</title>
@@ -1192,6 +1194,52 @@
 
     const ownerBtn = document.getElementById("ownerToggleBtn");
     if (ownerBtn) ownerBtn.style.display = "none";
+  });
+</script>
+<script>
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", function () {
+      navigator.serviceWorker.register("./sw.js").catch(function () {});
+    });
+  }
+
+  let deferredInstallPrompt = null;
+
+  window.addEventListener("beforeinstallprompt", function (e) {
+    e.preventDefault();
+    deferredInstallPrompt = e;
+
+    if (!document.getElementById("wisalInstallBtn")) {
+      const btn = document.createElement("button");
+      btn.id = "wisalInstallBtn";
+      btn.type = "button";
+      btn.textContent = "تثبيت التطبيق";
+      btn.style.cssText = [
+        "position:fixed",
+        "bottom:16px",
+        "left:16px",
+        "z-index:9999",
+        "background:#5c0f24",
+        "color:#fff",
+        "border:none",
+        "border-radius:999px",
+        "padding:10px 16px",
+        "font-family:inherit",
+        "font-size:14px",
+        "box-shadow:0 4px 12px rgba(0,0,0,0.2)",
+        "cursor:pointer"
+      ].join(";");
+
+      btn.addEventListener("click", async function () {
+        if (!deferredInstallPrompt) return;
+        deferredInstallPrompt.prompt();
+        await deferredInstallPrompt.userChoice;
+        deferredInstallPrompt = null;
+        btn.remove();
+      });
+
+      document.body.appendChild(btn);
+    }
   });
 </script>
 
