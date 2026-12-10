@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -218,7 +219,7 @@ body:not(.owner-unlocked) .owner-only{display:none!important}
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/13.5.0/firebase-app.js";
 import {getAuth,signInWithEmailAndPassword,signOut,onAuthStateChanged} from "https://www.gstatic.com/firebasejs/13.5.0/firebase-auth.js";
-import {getFirestore,collection,doc,setDoc,deleteDoc,onSnapshot,writeBatch,increment} from "https://www.gstatic.com/firebasejs/13.5.0/firebase-firestore.js";
+import {getFirestore,collection,doc,setDoc,updateDoc,deleteDoc,onSnapshot,writeBatch,increment} from "https://www.gstatic.com/firebasejs/13.5.0/firebase-firestore.js";
 
 const firebaseConfig={
 apiKey:"AIzaSyAhG3ZpLTQMnNX8neu0dddzlIx1-rnhtok",
@@ -271,31 +272,39 @@ let prayersList=[],locationLabel="لم يتم تحديد المدينة";
 let prayerTimezone=Intl.DateTimeFormat().resolvedOptions().timeZone;
 let prayerLocationSource=null,prayerDateKey="",locationRequestInProgress=false,prayerDataLoaded=false;
 
-/* عداد الزيارات */
+/* عداد زيارات وِصال */
 let visitCountAttempted=false;
 let statsUnsubscribe=null;
 
 function registerVisitor(){
-setDoc(doc(db,"stats","visitors"),{
-visits:increment(1)
-},{merge:true}).catch(error=>{
+updateDoc(doc(db,"siteStats","visits"),{
+count:increment(1)
+}).catch(error=>{
 console.error("Visitor counter error:",error);
 });
 }
 
 function startOwnerStats(){
 if(statsUnsubscribe)return;
-statsUnsubscribe=onSnapshot(doc(db,"stats","visitors"),snapshot=>{
-const count=snapshot.exists()?Number(snapshot.data().visits||0):0;
+statsUnsubscribe=onSnapshot(
+doc(db,"siteStats","visits"),
+snapshot=>{
+const count=snapshot.exists()
+?Number(snapshot.data().count||0)
+:0;
 document.getElementById("visitorCount").textContent=count.toLocaleString("en-US");
-},error=>{
+},
+error=>{
 console.error("Stats error:",error);
 document.getElementById("visitorCount").textContent="تعذر تحميل الإحصائية";
 });
 }
 
 function stopOwnerStats(){
-if(statsUnsubscribe){statsUnsubscribe();statsUnsubscribe=null;}
+if(statsUnsubscribe){
+statsUnsubscribe();
+statsUnsubscribe=null;
+}
 }
 
 function showToast(message){
