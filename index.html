@@ -1,464 +1,207 @@
+
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
-<head> <link rel="manifest" href="./manifest.json">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#5c0f24">
+<link rel="manifest" href="./manifest.json">
+<title>وِصال | الأذكار والأدعية والسبحة والصلوات</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
 
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>وِصال | الأذكار والأدعية والسبحة والصلوات</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet" />
-  <style>
-    :root {
-      --bg-cream: #f6ebd9;
-      --bg-card: #fffaf0;
-      --accent-burgundy: #5c1123;
-      --accent-burgundy-dark: #420b18;
-      --accent-soft: #efe0c6;
-      --text-main: #2b1419;
-      --text-muted: #6e4f56;
-      --border-soft: #e2cfb2;
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    body {
-      background-color: var(--bg-cream);
-      color: var(--text-main);
-      font-family: 'Tajawal', sans-serif;
-      min-height: 100vh;
-      line-height: 1.75;
-    }
-
-    /* شاشة افتتاحية مع المئذنة تختفي تلقائياً ولا تعلق أبداً */
-    #wisal-splash-screen {
-      position: fixed;
-      inset: 0;
-      z-index: 9999;
-      background-color: var(--bg-cream);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 12px;
-      opacity: 1;
-      transition: opacity 0.45s ease;
-      pointer-events: auto;
-    }
-
-    #wisal-splash-screen.hide {
-      opacity: 0;
-      pointer-events: none;
-    }
-
-    #wisal-splash-screen.removed {
-      display: none !important;
-    }
-
-    .splash-minaret {
-      width: 68px;
-      height: 68px;
-      color: var(--accent-burgundy);
-    }
-
-    .splash-title {
-      font-family: 'Amiri', serif;
-      font-size: 2.9rem;
-      font-weight: 700;
-      color: var(--accent-burgundy);
-      line-height: 1.2;
-    }
-
-    .splash-sub {
-      font-size: 1rem;
-      color: var(--text-muted);
-    }
-
-    header {
-      background-color: var(--accent-burgundy);
-      color: #fffaf0;
-      padding: 16px 20px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-      box-shadow: 0 2px 10px rgba(66, 11, 24, 0.16);
-    }
-
-    .brand-wrap {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .header-minaret {
-      width: 30px;
-      height: 30px;
-      color: #f6ebd9;
-      flex-shrink: 0;
-    }
-
-    .brand {
-      font-family: 'Amiri', serif;
-      font-size: 1.85rem;
-      font-weight: 700;
-      line-height: 1;
-    }
-
-    .header-actions {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    button {
-      font-family: 'Tajawal', sans-serif;
-      cursor: pointer;
-      border: none;
-      border-radius: 10px;
-      padding: 9px 14px;
-      font-size: 0.92rem;
-      font-weight: 600;
-      transition: transform 0.12s ease, opacity 0.2s ease, background-color 0.2s ease;
-    }
-
-    button:active {
-      transform: scale(0.97);
-    }
-
-    .btn-primary {
-      background-color: var(--accent-burgundy);
-      color: #fffaf0;
-    }
-
-    .btn-primary:hover {
-      background-color: var(--accent-burgundy-dark);
-    }
-
-    .btn-light {
-      background-color: #fffaf0;
-      color: var(--accent-burgundy);
-    }
-
-    .btn-outline {
-      background-color: transparent;
-      color: var(--accent-burgundy);
-      border: 1.5px solid var(--accent-burgundy);
-    }
-
-    .container {
-      max-width: 820px;
-      margin: 22px auto;
-      padding: 0 16px 52px;
-    }
-
-    .prayer-banner {
-      background-color: var(--bg-card);
-      border: 1px solid var(--border-soft);
-      border-right: 5px solid var(--accent-burgundy);
-      border-radius: 14px;
-      padding: 14px 16px;
-      margin-bottom: 18px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-
-    .prayer-info {
-      display: flex;
-      flex-direction: column;
-      gap: 3px;
-    }
-
-    .prayer-sub {
-      font-size: 0.85rem;
-      color: var(--text-muted);
-    }
-
-    .tabs {
-      display: flex;
-      gap: 8px;
-      overflow-x: auto;
-      padding-bottom: 8px;
-      margin-bottom: 18px;
-    }
-
-    .tab-btn {
-      background-color: var(--bg-card);
-      color: var(--accent-burgundy);
-      border: 1px solid var(--border-soft);
-      white-space: nowrap;
-    }
-
-    .tab-btn.active {
-      background-color: var(--accent-burgundy);
-      color: #fffaf0;
-      border-color: var(--accent-burgundy);
-    }
-
-    .zekr-card {
-      background-color: var(--bg-card);
-      border: 1px solid var(--border-soft);
-      border-radius: 16px;
-      padding: 18px;
-      margin-bottom: 14px;
-      box-shadow: 0 2px 8px rgba(92, 17, 35, 0.05);
-    }
-
-    .zekr-text {
-      font-family: 'Amiri', serif;
-      font-size: 1.48rem;
-      color: var(--text-main);
-      margin-bottom: 10px;
-      white-space: pre-line;
-    }
-
-    .zekr-source {
-      font-size: 0.85rem;
-      color: var(--text-muted);
-      margin-bottom: 14px;
-    }
-
-    .zekr-footer {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    .counter-group {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .counter-btn {
-      background-color: var(--accent-burgundy);
-      color: #fffaf0;
-      min-width: 125px;
-    }
-
-    .counter-btn.done {
-      background-color: #2e6f40;
-    }
-
-    .reset-btn {
-      background-color: transparent;
-      color: var(--text-muted);
-      border: 1px solid var(--border-soft);
-      padding: 8px 11px;
-      font-size: 0.85rem;
-    }
-
-    .owner-controls {
-      display: flex;
-      gap: 6px;
-    }
-
-    body:not(.owner-unlocked) .owner-only {
-      display: none !important;
-    }
-
-    .tasbeeh-box {
-      text-align: center;
-    }
-
-    .phrase-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      justify-content: center;
-      margin-bottom: 14px;
-    }
-
-    .chip {
-      border: 1px solid var(--border-soft);
-      background: var(--bg-cream);
-      color: var(--text-main);
-      padding: 7px 13px;
-      border-radius: 999px;
-      font-size: 0.9rem;
-      font-weight: 600;
-    }
-
-    .chip.active {
-      background: var(--accent-burgundy);
-      border-color: var(--accent-burgundy);
-      color: #fffaf0;
-    }
-
-    .tasbeeh-phrase {
-      font-family: 'Amiri', serif;
-      font-size: 1.75rem;
-      font-weight: 700;
-      color: var(--accent-burgundy);
-      margin-bottom: 6px;
-    }
-
-    .tasbeeh-number {
-      font-size: 3.1rem;
-      font-weight: 800;
-      margin: 8px 0 18px;
-      color: var(--text-main);
-    }
-
-    .big-tap {
-      width: 100%;
-      padding: 17px;
-      font-size: 1.15rem;
-      font-weight: 700;
-      border-radius: 14px;
-      background: var(--accent-burgundy);
-      color: #fffaf0;
-      margin-bottom: 12px;
-    }
-
-    .big-tap:hover {
-      background: var(--accent-burgundy-dark);
-    }
-
-    .prayer-header-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      flex-wrap: wrap;
-      margin-bottom: 14px;
-    }
-
-    .prayer-location-badge {
-      background: var(--accent-soft);
-      color: var(--accent-burgundy);
-      padding: 6px 12px;
-      border-radius: 999px;
-      font-size: 0.86rem;
-      font-weight: 700;
-    }
-
-    .prayer-list {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .prayer-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 12px 14px;
-      border-radius: 12px;
-      background: var(--bg-cream);
-      border: 1px solid var(--border-soft);
-    }
-
-    .prayer-row.next {
-      border-color: var(--accent-burgundy);
-      background: var(--accent-soft);
-    }
-
-    .prayer-name {
-      font-weight: 700;
-      font-size: 1.05rem;
-      color: var(--text-main);
-    }
-
-    .prayer-time {
-      font-weight: 700;
-      font-size: 1.05rem;
-      color: var(--accent-burgundy);
-      direction: ltr;
-    }
-
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.45);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-      z-index: 5000;
-    }
-
-    .modal-backdrop.open {
-      display: flex;
-    }
-
-    .modal {
-      background: var(--bg-card);
-      border-radius: 16px;
-      padding: 20px;
-      width: 100%;
-      max-width: 430px;
-      border: 1px solid var(--border-soft);
-    }
-
-    .modal h3 {
-      color: var(--accent-burgundy);
-      margin-bottom: 12px;
-    }
-
-    .modal label {
-      display: block;
-      font-size: 0.9rem;
-      margin-bottom: 4px;
-      color: var(--text-muted);
-    }
-
-    .modal input,
-    .modal textarea,
-    .modal select {
-      width: 100%;
-      padding: 10px 12px;
-      border-radius: 10px;
-      border: 1px solid var(--border-soft);
-      background: #fff;
-      font-family: 'Tajawal', sans-serif;
-      margin-bottom: 12px;
-      font-size: 0.95rem;
-    }
-
-    .modal-actions {
-      display: flex;
-      justify-content: flex-end;
-      gap: 8px;
-    }
-
-    .toast {
-      position: fixed;
-      bottom: 20px;
-      left: 50%;
-      transform: translateX(-50%);
-      background: var(--accent-burgundy-dark);
-      color: #fffaf0;
-      padding: 10px 18px;
-      border-radius: 12px;
-      font-size: 0.92rem;
-      z-index: 6000;
-      display: none;
-      text-align: center;
-      max-width: 90%;
-    }
-
-    .toast.show {
-      display: block;
-    }
-  </style>
+<style>
+:root {
+  --bg-cream:#f6ebd9;
+  --bg-card:#fffaf0;
+  --accent-burgundy:#5c1123;
+  --accent-burgundy-dark:#420b18;
+  --accent-soft:#efe0c6;
+  --text-main:#2b1419;
+  --text-muted:#6e4f56;
+  --border-soft:#e2cfb2;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  background:var(--bg-cream);
+  color:var(--text-main);
+  font-family:'Tajawal',sans-serif;
+  min-height:100vh;
+  line-height:1.75;
+}
+#wisal-splash-screen{
+  position:fixed;inset:0;z-index:9999;
+  background:var(--bg-cream);
+  display:flex;flex-direction:column;
+  align-items:center;justify-content:center;gap:12px;
+  transition:opacity .45s ease;
+}
+#wisal-splash-screen.hide{opacity:0;pointer-events:none}
+.splash-minaret{width:68px;height:68px;color:var(--accent-burgundy)}
+.splash-title{
+  font-family:'Amiri',serif;font-size:2.9rem;
+  font-weight:700;color:var(--accent-burgundy)
+}
+.splash-sub{color:var(--text-muted)}
+header{
+  background:var(--accent-burgundy);color:#fffaf0;
+  padding:16px 20px;display:flex;align-items:center;
+  justify-content:space-between;gap:12px;flex-wrap:wrap;
+  box-shadow:0 2px 10px rgba(66,11,24,.16)
+}
+.brand-wrap{display:flex;align-items:center;gap:10px}
+.header-minaret{width:30px;height:30px;color:#f6ebd9}
+.brand{font-family:'Amiri',serif;font-size:1.85rem;font-weight:700}
+.header-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+button{
+  font-family:'Tajawal',sans-serif;cursor:pointer;
+  border:0;border-radius:10px;padding:9px 14px;
+  font-size:.92rem;font-weight:600;
+  transition:transform .12s,background .2s
+}
+button:active{transform:scale(.97)}
+.btn-primary{background:var(--accent-burgundy);color:#fffaf0}
+.btn-primary:hover{background:var(--accent-burgundy-dark)}
+.btn-light{background:#fffaf0;color:var(--accent-burgundy)}
+.btn-outline{
+  background:transparent;color:var(--accent-burgundy);
+  border:1.5px solid var(--accent-burgundy)
+}
+.container{max-width:820px;margin:22px auto;padding:0 16px 52px}
+.prayer-banner{display:none}
+.tabs{
+  display:flex;gap:8px;overflow-x:auto;
+  padding-bottom:8px;margin-bottom:18px
+}
+.tab-btn{
+  background:var(--bg-card);color:var(--accent-burgundy);
+  border:1px solid var(--border-soft);white-space:nowrap
+}
+.tab-btn.active{
+  background:var(--accent-burgundy);color:#fffaf0;
+  border-color:var(--accent-burgundy)
+}
+.zekr-card{
+  background:var(--bg-card);border:1px solid var(--border-soft);
+  border-radius:16px;padding:18px;margin-bottom:14px;
+  box-shadow:0 2px 8px rgba(92,17,35,.05)
+}
+.zekr-text{
+  font-family:'Amiri',serif;font-size:1.48rem;
+  color:var(--text-main);margin-bottom:10px;white-space:pre-line
+}
+.zekr-source{font-size:.85rem;color:var(--text-muted);margin-bottom:14px}
+.zekr-footer{
+  display:flex;align-items:center;justify-content:space-between;
+  gap:10px;flex-wrap:wrap
+}
+.counter-group{display:flex;align-items:center;gap:8px}
+.counter-btn{
+  background:var(--accent-burgundy);color:#fffaf0;min-width:125px
+}
+.counter-btn.done{background:#2e6f40}
+.reset-btn{
+  background:transparent;color:var(--text-muted);
+  border:1px solid var(--border-soft);padding:8px 11px;font-size:.85rem
+}
+.owner-controls{display:flex;gap:6px}
+body:not(.owner-unlocked) .owner-only{display:none!important}
+.tasbeeh-box{text-align:center}
+.phrase-row{
+  display:flex;flex-wrap:wrap;gap:8px;
+  justify-content:center;margin-bottom:14px
+}
+.chip{
+  border:1px solid var(--border-soft);background:var(--bg-cream);
+  color:var(--text-main);padding:7px 13px;
+  border-radius:999px;font-size:.9rem;font-weight:600
+}
+.chip.active{
+  background:var(--accent-burgundy);
+  border-color:var(--accent-burgundy);color:#fffaf0
+}
+.tasbeeh-phrase{
+  font-family:'Amiri',serif;font-size:1.75rem;
+  font-weight:700;color:var(--accent-burgundy);margin-bottom:6px
+}
+.tasbeeh-number{font-size:3.1rem;font-weight:800;margin:8px 0 18px}
+.big-tap{
+  width:100%;padding:17px;font-size:1.15rem;
+  font-weight:700;border-radius:14px;
+  background:var(--accent-burgundy);color:#fffaf0;margin-bottom:12px
+}
+.prayer-header-row{
+  display:flex;align-items:center;justify-content:space-between;
+  gap:10px;flex-wrap:wrap;margin-bottom:14px
+}
+.prayer-location-badge{
+  background:var(--accent-soft);color:var(--accent-burgundy);
+  padding:6px 12px;border-radius:999px;font-size:.86rem;font-weight:700
+}
+.prayer-list{display:flex;flex-direction:column;gap:10px}
+.prayer-row{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:12px 14px;border-radius:12px;
+  background:var(--bg-cream);border:1px solid var(--border-soft)
+}
+.prayer-row.next{border-color:var(--accent-burgundy);background:var(--accent-soft)}
+.prayer-name,.prayer-time{font-weight:700;font-size:1.05rem}
+.prayer-time{color:var(--accent-burgundy);direction:ltr}
+.modal-backdrop{
+  position:fixed;inset:0;background:rgba(0,0,0,.45);
+  display:none;align-items:center;justify-content:center;
+  padding:16px;z-index:5000
+}
+.modal-backdrop.open{display:flex}
+.modal{
+  background:var(--bg-card);border-radius:16px;padding:20px;
+  width:100%;max-width:430px;border:1px solid var(--border-soft);
+  max-height:90vh;overflow-y:auto
+}
+.modal h3{color:var(--accent-burgundy);margin-bottom:12px}
+.modal label{
+  display:block;font-size:.9rem;margin-bottom:4px;color:var(--text-muted)
+}
+.modal input,.modal textarea,.modal select{
+  width:100%;padding:10px 12px;border-radius:10px;
+  border:1px solid var(--border-soft);background:#fff;
+  font-family:'Tajawal',sans-serif;margin-bottom:12px;font-size:.95rem
+}
+.modal-actions{display:flex;justify-content:flex-end;gap:8px}
+.toast{
+  position:fixed;bottom:20px;left:50%;transform:translateX(-50%);
+  background:var(--accent-burgundy-dark);color:#fffaf0;
+  padding:10px 18px;border-radius:12px;font-size:.92rem;
+  z-index:6000;display:none;text-align:center;max-width:90%
+}
+.toast.show{display:block}
+.sync-status{
+  text-align:center;color:var(--text-muted);
+  font-size:.85rem;margin:0 0 12px
+}
+</style>
 </head>
+
 <body>
-  <!-- شاشة افتتاحية بالمئذنة تختفي تلقائياً -->
-  <div id="wisal-splash-screen" role="status" aria-live="polite">
-    <svg class="splash-minaret" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+
+<div id="wisal-splash-screen">
+  <svg class="splash-minaret" viewBox="0 0 64 64" fill="none">
+    <path d="M32 4C33.5 7 35 8.5 35 10.5C35 12.2 33.7 13.5 32 13.5C30.3 13.5 29 12.2 29 10.5C29 8.5 30.5 7 32 4Z" fill="currentColor"/>
+    <path d="M26 20C26 16.5 28.7 14 32 14C35.3 14 38 16.5 38 20H26Z" fill="currentColor"/>
+    <rect x="24" y="21" width="16" height="4" rx="1.5" fill="currentColor"/>
+    <rect x="27" y="26" width="10" height="12" fill="currentColor"/>
+    <rect x="23" y="39" width="18" height="4" rx="1.5" fill="currentColor"/>
+    <rect x="25" y="44" width="14" height="14" fill="currentColor"/>
+    <rect x="20" y="58" width="24" height="3" rx="1.5" fill="currentColor"/>
+  </svg>
+  <div class="splash-title">وِصال</div>
+  <div class="splash-sub">أذكار وأدعية وسبحة ومواقيت صلاة</div>
+</div>
+
+<header>
+  <div class="brand-wrap">
+    <svg class="header-minaret" viewBox="0 0 64 64" fill="none">
       <path d="M32 4C33.5 7 35 8.5 35 10.5C35 12.2 33.7 13.5 32 13.5C30.3 13.5 29 12.2 29 10.5C29 8.5 30.5 7 32 4Z" fill="currentColor"/>
       <path d="M26 20C26 16.5 28.7 14 32 14C35.3 14 38 16.5 38 20H26Z" fill="currentColor"/>
       <rect x="24" y="21" width="16" height="4" rx="1.5" fill="currentColor"/>
@@ -467,789 +210,622 @@
       <rect x="25" y="44" width="14" height="14" fill="currentColor"/>
       <rect x="20" y="58" width="24" height="3" rx="1.5" fill="currentColor"/>
     </svg>
-    <div class="splash-title">وِصال</div>
-    <div class="splash-sub">أذكار وأدعية وسبحة ومواقيت صلاة</div>
+    <div class="brand">وِصال</div>
   </div>
+  <div class="header-actions">
+    <button class="btn-light owner-only" onclick="openZekrModal()">+ إضافة ذكر</button>
+    <button class="btn-light" id="ownerToggleBtn" onclick="handleOwnerButton()">وضع المالك</button>
+  </div>
+</header>
 
-  <header>
-    <div class="brand-wrap">
-      <svg class="header-minaret" viewBox="0 0 64 64" fill="none" aria-hidden="true">
-        <path d="M32 4C33.5 7 35 8.5 35 10.5C35 12.2 33.7 13.5 32 13.5C30.3 13.5 29 12.2 29 10.5C29 8.5 30.5 7 32 4Z" fill="currentColor"/>
-        <path d="M26 20C26 16.5 28.7 14 32 14C35.3 14 38 16.5 38 20H26Z" fill="currentColor"/>
-        <rect x="24" y="21" width="16" height="4" rx="1.5" fill="currentColor"/>
-        <rect x="27" y="26" width="10" height="12" fill="currentColor"/>
-        <rect x="23" y="39" width="18" height="4" rx="1.5" fill="currentColor"/>
-        <rect x="25" y="44" width="14" height="14" fill="currentColor"/>
-        <rect x="20" y="58" width="24" height="3" rx="1.5" fill="currentColor"/>
-      </svg>
-      <div class="brand">وِصال</div>
-    </div>
-    <div class="header-actions">
-      <button type="button" class="btn-light owner-only" onclick="openZekrModal()">+ إضافة ذكر</button>
-      <button type="button" class="btn-light" id="ownerToggleBtn" onclick="handleOwnerButton()">وضع المالك</button>
-    </div>
-  </header>
+<main class="container">
+  <div class="sync-status" id="syncStatus">جاري الاتصال...</div>
+  <div class="tabs" id="categoryTabs"></div>
+  <div id="azkarList"></div>
+</main>
 
-  <main class="container">
-    <div class="prayer-banner">
-      <div class="prayer-info">
-        <strong id="prayerStatusText">تنبيه الصلاة: مفعّل داخل الصفحة قبل الصلاة بـ 5 دقائق</strong>
-        <span class="prayer-sub" id="prayerSubText">جاري تحديد الموقع تلقائياً لجلب أوقات الصلاة...</span>
-      </div>
-      <button type="button" class="btn-outline" onclick="requestPrayerNotifications()">إشعارات النظام</button>
-    </div>
-
-    <div class="tabs" id="categoryTabs"></div>
-    <div id="azkarList"></div>
-  </main>
-
-  <!-- نافذة إضافة / تعديل ذكر -->
-  <div class="modal-backdrop" id="zekrModal">
-    <div class="modal">
-      <h3 id="zekrModalTitle">إضافة ذكر جديد</h3>
-      <label for="zekrCategorySelect">القسم</label>
-      <select id="zekrCategorySelect">
-        <option value="الصباح">الصباح</option>
-        <option value="المساء">المساء</option>
-        <option value="قبل النوم">قبل النوم</option>
-        <option value="أدعية">أدعية</option>
-      </select>
-      <label for="zekrTextInput">نص الذكر أو الدعاء</label>
-      <textarea id="zekrTextInput" rows="4" placeholder="اكتب النص هنا..."></textarea>
-      <label for="zekrSourceInput">المصدر (اختياري)</label>
-      <input type="text" id="zekrSourceInput" placeholder="مثال: صحيح مسلم / القرآن الكريم" />
-      <label for="zekrCountInput">عدد التكرار</label>
-      <input type="number" id="zekrCountInput" min="1" value="3" />
-      <div class="modal-actions">
-        <button type="button" class="btn-outline" onclick="closeZekrModal()">إلغاء</button>
-        <button type="button" class="btn-primary" onclick="saveZekr()">حفظ</button>
-      </div>
+<div class="modal-backdrop" id="zekrModal">
+  <div class="modal">
+    <h3 id="zekrModalTitle">إضافة ذكر جديد</h3>
+    <label for="zekrCategorySelect">القسم</label>
+    <select id="zekrCategorySelect">
+      <option value="الصباح">الصباح</option>
+      <option value="المساء">المساء</option>
+      <option value="قبل النوم">قبل النوم</option>
+      <option value="أدعية">أدعية</option>
+    </select>
+    <label for="zekrTextInput">نص الذكر أو الدعاء</label>
+    <textarea id="zekrTextInput" rows="4" placeholder="اكتب النص هنا..."></textarea>
+    <label for="zekrSourceInput">المصدر (اختياري)</label>
+    <input id="zekrSourceInput" type="text" placeholder="مثال: صحيح مسلم / القرآن الكريم">
+    <label for="zekrCountInput">عدد التكرار</label>
+    <input id="zekrCountInput" type="number" min="1" value="3">
+    <div class="modal-actions">
+      <button class="btn-outline" onclick="closeZekrModal()">إلغاء</button>
+      <button class="btn-primary" onclick="saveZekr()">حفظ</button>
     </div>
   </div>
+</div>
 
-  <!-- نافذة قفل المالك -->
-  <div class="modal-backdrop" id="pinModal">
-    <div class="modal">
-      <h3>تفعيل وضع المالك</h3>
-      <input type="password" id="ownerPinInput" placeholder="أدخل رمز المالك" />
-      <div class="modal-actions">
-        <button type="button" class="btn-outline" onclick="closePinModal()">إلغاء</button>
-        <button type="button" class="btn-primary" onclick="verifyOwnerPin()">دخول</button>
-      </div>
+<div class="modal-backdrop" id="pinModal">
+  <div class="modal">
+    <h3>تسجيل دخول المالك</h3>
+    <label for="ownerEmailInput">البريد الإلكتروني</label>
+    <input type="email" id="ownerEmailInput" value="mohammedalokla35@gmail.com" readonly>
+    <label for="ownerPinInput">كلمة المرور</label>
+    <input type="password" id="ownerPinInput" placeholder="أدخل كلمة المرور">
+    <div class="modal-actions">
+      <button class="btn-outline" onclick="closePinModal()">إلغاء</button>
+      <button class="btn-primary" id="loginBtn" onclick="verifyOwnerPin()">دخول</button>
     </div>
   </div>
-
-  <div class="toast" id="toastBox"></div>
-
-  <script>
-    (function initWisalSplashScreen() {
-      const splash = document.getElementById("wisal-splash-screen");
-      if (!splash) return;
-
-      let finished = false;
-      function dismissSplash() {
-        if (finished) return;
-        finished = true;
-        splash.classList.add("hide");
-        setTimeout(() => {
-          splash.classList.add("removed");
-          splash.remove();
-        }, 450);
-      }
-
-      setTimeout(dismissSplash, 1100);
-      window.addEventListener("load", () => setTimeout(dismissSplash, 450), { once: true });
-    })();
-
-    const OWNER_STORAGE_KEY = "wisal_owner_mode_v1";
-    const AZKAR_STORAGE_KEY = "wisal_azkar_items_v2";
-    const TASBEEH_STORAGE_KEY = "wisal_tasbeeh_v2";
-    const PRAYERS_CACHE_KEY = "wisal_prayers_cache_v1";
-    const OWNER_PIN = "1099";
-
-    const CATEGORIES = ["الصباح", "المساء", "قبل النوم", "أدعية", "السبحة", "الصلوات"];
-    let activeCategory = "الصباح";
-    let editingId = null;
-
-    const DEFAULT_AZKAR = [
-      {
-        id: "m1",
-        category: "الصباح",
-        text: "أَصْبَحْنَا وَأَصْبَحَ الْمُلْكُ لِلَّهِ، وَالْحَمْدُ لِلَّهِ، لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ.",
-        source: "صحيح مسلم",
-        target: 1,
-        count: 0
-      },
-      {
-        id: "m2",
-        category: "الصباح",
-        text: "اللَّهُمَّ بِكَ أَصْبَحْنَا، وَبِكَ أَمْسَيْنَا، وَبِكَ نَحْيَا، وَبِكَ نَمُوتُ وَإِلَيْكَ النُّشُورُ.",
-        source: "سنن الترمذي / صحيح",
-        target: 1,
-        count: 0
-      },
-      {
-        id: "m3",
-        category: "الصباح",
-        text: "سُبْحَانَ اللَّهِ وَبِحَمْدِهِ.",
-        source: "صحيح مسلم",
-        target: 100,
-        count: 0
-      },
-      {
-        id: "e1",
-        category: "المساء",
-        text: "أَمْسَيْنَا وَأَمْسَى الْمُلْكُ لِلَّهِ، وَالْحَمْدُ لِلَّهِ، لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ.",
-        source: "صحيح مسلم",
-        target: 1,
-        count: 0
-      },
-      {
-        id: "e2",
-        category: "المساء",
-        text: "اللَّهُمَّ بِكَ أَمْسَيْنَا، وَبِكَ أَصْبَحْنَا، وَبِكَ نَحْيَا، وَبِكَ نَمُوتُ وَإِلَيْكَ الْمَصِيرُ.",
-        source: "سنن الترمذي / صحيح",
-        target: 1,
-        count: 0
-      },
-      {
-        id: "e3",
-        category: "المساء",
-        text: "أَعُوذُ بِكَلِمَاتِ اللَّهِ التَّامَّاتِ مِنْ شَرِّ مَا خَلَقَ.",
-        source: "صحيح مسلم",
-        target: 3,
-        count: 0
-      },
-      {
-        id: "s1",
-        category: "قبل النوم",
-        text: "بِاسْمِكَ اللَّهُمَّ أَمُوتُ وَأَحْيَا.",
-        source: "صحيح البخاري",
-        target: 1,
-        count: 0
-      },
-      {
-        id: "s2",
-        category: "قبل النوم",
-        text: "سورة الإخلاص: قُلْ هُوَ اللَّهُ أَحَدٌ ۝ اللَّهُ الصَّمَدُ ۝ لَمْ يَلِدْ وَلَمْ يُولَدْ ۝ وَلَمْ يَكُنْ لَهُ كُفُوًا أَحَدٌ.",
-        source: "القرآن الكريم / صحيح البخاري",
-        target: 3,
-        count: 0
-      },
-      {
-        id: "s3",
-        category: "قبل النوم",
-        text: "سورة الفلق: قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ ۝ مِنْ شَرِّ مَا خَلَقَ ۝ وَمِنْ شَرِّ غَاسِقٍ إِذَا وَقَبَ ۝ وَمِنْ شَرِّ النَّفَّاثَاتِ فِي الْعُقَدِ ۝ وَمِنْ شَرِّ حَاسِدٍ إِذَا حَسَدَ.",
-        source: "القرآن الكريم / صحيح البخاري",
-        target: 3,
-        count: 0
-      },
-      {
-        id: "s4",
-        category: "قبل النوم",
-        text: "سورة الناس: قُلْ أَعُوذُ بِرَبِّ النَّاسِ ۝ مَلِكِ النَّاسِ ۝ إِلَهِ النَّاسِ ۝ مِنْ شَرِّ الْوَسْوَاسِ الْخَنَّاسِ ۝ الَّذِي يُوَسْوِسُ فِي صُدُورِ النَّاسِ ۝ مِنَ الْجِنَّةِ وَالنَّاسِ.",
-        source: "القرآن الكريم / صحيح البخاري",
-        target: 3,
-        count: 0
-      },
-            {
-        id: "s5",
-        category: "قبل النوم",
-        text: `﴿ اللَّهُ لَا إِلَهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ لَا تَأْخُذُهُ سِنَةٌ وَلَا نَوْمٌ لَهُ مَا فِي السَّمَاوَاتِ وَمَا فِي الْأَرْضِ مَنْ ذَا الَّذِي يَشْفَعُ عِنْدَهُ إِلَّا بِإِذْنِهِ يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ وَلَا يُحِيطُونَ بِشَيْءٍ مِنْ عِلْمِهِ إِلَّا بِمَا شَاءَ وَسِعَ كُرْسِيُّهُ السَّمَاوَاتِ وَالْأَرْضَ وَلاَ يَؤُودُهُ حِفْظُهُمَا وَهُوَ الْعَلِيُّ الْعَظِيمُ ﴾ [البقرة: 255]`,
-        source: "سورة البقرة: 255",
-        target: 1,
-        count: 0
-      },
-      {
-        id: "d1",
-        category: "أدعية",
-        text: "اللَّهُمَّ إِنِّي أَسْأَلُكَ الْهُدَى وَالتُّقَى وَالْعَفَافَ وَالْغِنَى.",
-        source: "صحيح مسلم",
-        target: 3,
-        count: 0
-      },
-      {
-        id: "d2",
-        category: "أدعية",
-        text: "رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ.",
-        source: "سورة البقرة: 201",
-        target: 3,
-        count: 0
-      },
-      {
-        id: "d3",
-        category: "أدعية",
-        text: "اللَّهُمَّ اغْفِرْ لِي وَارْحَمْنِي وَاهْدِنِي وَعَافِنِي وَارْزُقْنِي.",
-        source: "صحيح مسلم",
-        target: 3,
-        count: 0
-      },
-      {
-        id: "d4",
-        category: "أدعية",
-        text: "اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْهَمِّ وَالْحَزَنِ، وَالْعَجْزِ وَالْكَسَلِ، وَالْبُخْلِ وَالْجُبْنِ، وَضَلَعِ الدَّيْنِ، وَغَلَبَةِ الرِّجَالِ.",
-        source: "صحيح البخاري",
-        target: 3,
-        count: 0
-      },
-      {
-        id: "d5",
-        category: "أدعية",
-        text: "اللَّهُمَّ عَافِنِي فِي بَدَنِي، اللَّهُمَّ عَافِنِي فِي سَمْعِي، اللَّهُمَّ عَافِنِي فِي بَصَرِي، لَا إِلَهَ إِلَّا أَنْتَ.",
-        source: "سنن أبي داود / حسن",
-        target: 3,
-        count: 0
-      },
-      {
-        id: "d6",
-        category: "أدعية",
-        text: "اللَّهُمَّ اكْفِنِي بِحَلَالِكَ عَنْ حَرَامِكَ، وَأَغْنِنِي بِفَضْلِكَ عَمَّنْ سِوَاكَ.",
-        source: "سنن الترمذي / حسن",
-        target: 3,
-        count: 0
-      },
-      {
-        id: "d7",
-        category: "أدعية",
-        text: "اللَّهُمَّ اهْدِنِي لِأَحْسَنِ الْأَخْلَاقِ لَا يَهْدِي لِأَحْسَنِهَا إِلَّا أَنْتَ، وَاصْرِفْ عَنِّي سَيِّئَهَا لَا يَصْرِفُ عَنِّي سَيِّئَهَا إِلَّا أَنْتَ.",
-        source: "صحيح مسلم",
-        target: 3,
-        count: 0
-      },
-      {
-        id: "d8",
-        category: "أدعية",
-        text: "رَبِّ اغْفِرْ لِي وَلِوَالِدَيَّ وَلِلْمُؤْمِنِينَ يَوْمَ يَقُومُ الْحِسَابُ.",
-        source: "سورة إبراهيم: 41",
-        target: 3,
-        count: 0
-      }
-    ];
-
-    const TASBEEH_PHRASES = [
-      "سُبْحَانَ اللَّهِ",
-      "الْحَمْدُ لِلَّهِ",
-      "اللَّهُ أَكْبَرُ",
-      "أَسْتَغْفِرُ اللَّهَ"
-    ];
-    let activePhrase = TASBEEH_PHRASES[0];
-    let tasbeehCount = Number(localStorage.getItem(TASBEEH_STORAGE_KEY) || 0);
-
-    const FALLBACK_PRAYERS = [
-      { name: "الفجر", time: "05:55" },
-      { name: "الظهر", time: "11:50" },
-      { name: "العصر", time: "14:20" },
-      { name: "المغرب", time: "16:35" },
-      { name: "العشاء", time: "18:05" }
-    ];
-
-    let prayersList = [...FALLBACK_PRAYERS];
-    let locationLabel = "الموقع الافتراضي";
-    const notifiedPrayers = new Set();
-
-    function normalizeTime(raw) {
-      if (!raw) return "00:00";
-      const match = String(raw).match(/(\d{1,2}:\d{2})/);
-      if (!match) return "00:00";
-      const [h, m] = match[1].split(":");
-      return `${String(Number(h)).padStart(2, "0")}:${m}`;
-    }
-
-    function applyPrayerTimings(timings, label) {
-      if (!timings) return;
-      prayersList = [
-        { name: "الفجر", time: normalizeTime(timings.Fajr) },
-        { name: "الظهر", time: normalizeTime(timings.Dhuhr) },
-        { name: "العصر", time: normalizeTime(timings.Asr) },
-        { name: "المغرب", time: normalizeTime(timings.Maghrib) },
-        { name: "العشاء", time: normalizeTime(timings.Isha) }
-      ];
-      locationLabel = label || "حسب موقعك";
-      document.getElementById("prayerSubText").textContent =
-        `الموقع: ${locationLabel} — التنبيه داخل الصفحة شغال تلقائياً قبل الصلاة بـ 5 دقائق`;
-      if (activeCategory === "الصلوات") {
-        renderAzkar();
-      }
-      checkUpcomingPrayer();
-    }
-
-    async function fetchPrayersByCoords(lat, lon) {
-      const today = new Date();
-      const dd = String(today.getDate()).padStart(2, "0");
-      const mm = String(today.getMonth() + 1).padStart(2, "0");
-      const yyyy = today.getFullYear();
-      const url = `https://api.aladhan.com/v1/timings/${dd}-${mm}-${yyyy}?latitude=${encodeURIComponent(lat)}&longitude=${encodeURIComponent(lon)}&method=2`;
-
-      const res = await fetch(url);
-      if (!res.ok) throw new Error("Prayer API failed");
-      const data = await res.json();
-      const timings = data && data.data && data.data.timings;
-      if (!timings) throw new Error("No timings");
-
-      const tz = data.data.meta && data.data.meta.timezone ? data.data.meta.timezone : `${lat.toFixed(2)}, ${lon.toFixed(2)}`;
-      localStorage.setItem(
-        PRAYERS_CACHE_KEY,
-        JSON.stringify({ date: `${yyyy}-${mm}-${dd}`, timings, label: tz })
-      );
-      applyPrayerTimings(timings, tz);
-    }
-
-    function autoDetectLocationAndPrayers() {
-      const todayKey = new Date().toISOString().slice(0, 10);
-      try {
-        const cached = JSON.parse(localStorage.getItem(PRAYERS_CACHE_KEY) || "null");
-        if (cached && cached.date === todayKey && cached.timings) {
-          applyPrayerTimings(cached.timings, cached.label);
-        }
-      } catch (e) {}
-
-      if (!("geolocation" in navigator)) {
-        document.getElementById("prayerSubText").textContent =
-          "الموقع الجغرافي غير متاح في هذا المتصفح — يُعرض الجدول التقديري والتنبيه داخل الصفحة شغال";
-        return;
-      }
-
-      navigator.geolocation.getCurrentPosition(
-        async (pos) => {
-          try {
-            await fetchPrayersByCoords(pos.coords.latitude, pos.coords.longitude);
-          } catch (e) {
-            document.getElementById("prayerSubText").textContent =
-              "تعذر تحديث المواقيت من الشبكة حالياً — يُعرض الجدول المحفوظ والتنبيه شغال";
-          }
-        },
-        () => {
-          document.getElementById("prayerSubText").textContent =
-            "لم يُمنح إذن الموقع — يُعرض الجدول الافتراضي والتنبيه داخل الصفحة شغال تلقائياً";
-        },
-        { enableHighAccuracy: false, timeout: 8000, maximumAge: 3600000 }
-      );
-    }
-
-    function showToast(msg) {
-      const box = document.getElementById("toastBox");
-      box.textContent = msg;
-      box.classList.add("show");
-      clearTimeout(showToast._t);
-      showToast._t = setTimeout(() => box.classList.remove("show"), 2800);
-    }
-
-    function isOwnerMode() {
-      return localStorage.getItem(OWNER_STORAGE_KEY) === "true";
-    }
-
-    function syncOwnerUI() {
-      const unlocked = isOwnerMode();
-      document.body.classList.toggle("owner-unlocked", unlocked);
-      const btn = document.getElementById("ownerToggleBtn");
-      btn.textContent = unlocked ? "قفل وضع المالك" : "وضع المالك";
-    }
-
-    function handleOwnerButton() {
-      if (isOwnerMode()) {
-        localStorage.removeItem(OWNER_STORAGE_KEY);
-        syncOwnerUI();
-        renderAzkar();
-        showToast("تم قفل وضع المالك (وضع الزائر مفعل)");
-      } else {
-        document.getElementById("ownerPinInput").value = "";
-        document.getElementById("pinModal").classList.add("open");
-      }
-    }
-
-    function closePinModal() {
-      document.getElementById("pinModal").classList.remove("open");
-    }
-
-    function verifyOwnerPin() {
-      const val = document.getElementById("ownerPinInput").value.trim();
-      if (val === OWNER_PIN) {
-        localStorage.setItem(OWNER_STORAGE_KEY, "true");
-        closePinModal();
-        syncOwnerUI();
-        renderAzkar();
-        showToast("تم تفعيل وضع المالك");
-      } else {
-        showToast("الرمز غير صحيح");
-      }
-    }
-
-    function loadAzkar() {
-      try {
-        const saved = JSON.parse(localStorage.getItem(AZKAR_STORAGE_KEY));
-        if (Array.isArray(saved) && saved.length > 0) return saved;
-      } catch (e) {}
-      return DEFAULT_AZKAR;
-    }
-
-    function saveAzkarList(list) {
-      localStorage.setItem(AZKAR_STORAGE_KEY, JSON.stringify(list));
-    }
-
-    let azkarItems = loadAzkar();
-
-    function renderTabs() {
-      const tabsEl = document.getElementById("categoryTabs");
-      tabsEl.innerHTML = "";
-      CATEGORIES.forEach((cat) => {
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "tab-btn" + (cat === activeCategory ? " active" : "");
-        btn.textContent = cat;
-        btn.onclick = () => {
-          activeCategory = cat;
-          renderTabs();
-          renderAzkar();
-        };
-        tabsEl.appendChild(btn);
-      });
-    }
-
-    function renderTasbeehTab(listEl) {
-      const box = document.createElement("div");
-      box.className = "zekr-card tasbeeh-box";
-      box.innerHTML = `
-        <div class="phrase-row">
-          ${TASBEEH_PHRASES.map(
-            (p) => `<button type="button" class="chip ${p === activePhrase ? "active" : ""}" data-phrase="${p}">${p}</button>`
-          ).join("")}
-        </div>
-        <div class="tasbeeh-phrase">${activePhrase}</div>
-        <div class="tasbeeh-number" id="t-num">${tasbeehCount}</div>
-        <button type="button" class="big-tap" id="t-inc">+ سبّح</button>
-        <button type="button" class="reset-btn" id="t-reset">إعادة العداد إلى 0</button>
-      `;
-
-      box.querySelectorAll(".chip").forEach((chip) => {
-        chip.onclick = () => {
-          activePhrase = chip.dataset.phrase;
-          renderAzkar();
-        };
-      });
-
-      box.querySelector("#t-inc").onclick = () => {
-        tasbeehCount += 1;
-        localStorage.setItem(TASBEEH_STORAGE_KEY, String(tasbeehCount));
-        box.querySelector("#t-num").textContent = tasbeehCount;
-      };
-
-      box.querySelector("#t-reset").onclick = () => {
-        tasbeehCount = 0;
-        localStorage.setItem(TASBEEH_STORAGE_KEY, "0");
-        box.querySelector("#t-num").textContent = tasbeehCount;
-      };
-
-      listEl.appendChild(box);
-    }
-
-    function renderPrayersTab(listEl) {
-      const now = new Date();
-      const nowMins = now.getHours() * 60 + now.getMinutes();
-
-      let nextIndex = -1;
-      for (let i = 0; i < prayersList.length; i += 1) {
-        const [h, m] = prayersList[i].time.split(":").map(Number);
-        if (h * 60 + m >= nowMins) {
-          nextIndex = i;
-          break;
-        }
-      }
-
-      const card = document.createElement("div");
-      card.className = "zekr-card";
-      card.innerHTML = `
-        <div class="prayer-header-row">
-          <h3 style="color: var(--accent-burgundy);">مواقيت الصلاة اليوم</h3>
-          <span class="prayer-location-badge">${locationLabel}</span>
-        </div>
-        <div class="prayer-list">
-          ${prayersList
-            .map(
-              (p, idx) => `
-            <div class="prayer-row ${idx === nextIndex ? "next" : ""}">
-              <span class="prayer-name">${p.name}${idx === nextIndex ? " (القادمة)" : ""}</span>
-              <span class="prayer-time">${p.time}</span>
-            </div>
-          `
-            )
-            .join("")}
-        </div>
-      `;
-      listEl.appendChild(card);
-    }
-
-    function renderAzkar() {
-      const listEl = document.getElementById("azkarList");
-      listEl.innerHTML = "";
-
-      if (activeCategory === "السبحة") {
-        renderTasbeehTab(listEl);
-        return;
-      }
-
-      if (activeCategory === "الصلوات") {
-        renderPrayersTab(listEl);
-        return;
-      }
-
-      const filtered = azkarItems.filter((item) => item.category === activeCategory);
-
-      if (filtered.length === 0) {
-        listEl.innerHTML = '<div class="zekr-card">لا توجد أذكار في هذا القسم حالياً.</div>';
-        return;
-      }
-
-      filtered.forEach((item) => {
-        const card = document.createElement("div");
-        card.className = "zekr-card";
-
-        const textEl = document.createElement("p");
-        textEl.className = "zekr-text";
-        textEl.textContent = item.text;
-
-        const sourceEl = document.createElement("div");
-        sourceEl.className = "zekr-source";
-        sourceEl.textContent = item.source ? `المصدر: ${item.source}` : "";
-
-        const footer = document.createElement("div");
-        footer.className = "zekr-footer";
-
-        const counterGroup = document.createElement("div");
-        counterGroup.className = "counter-group";
-
-        const isDone = item.count >= item.target;
-        const counterBtn = document.createElement("button");
-        counterBtn.type = "button";
-        counterBtn.className = "counter-btn" + (isDone ? " done" : "");
-        counterBtn.textContent = isDone ? `مكتمل (${item.count} / ${item.target})` : `العدّاد: ${item.count} / ${item.target}`;
-        counterBtn.onclick = () => {
-          if (item.count < item.target) {
-            item.count += 1;
-            saveAzkarList(azkarItems);
-            renderAzkar();
-          }
-        };
-
-        const resetBtn = document.createElement("button");
-        resetBtn.type = "button";
-        resetBtn.className = "reset-btn";
-        resetBtn.textContent = "تصفير";
-        resetBtn.onclick = () => {
-          item.count = 0;
-          saveAzkarList(azkarItems);
-          renderAzkar();
-        };
-
-        counterGroup.appendChild(counterBtn);
-        counterGroup.appendChild(resetBtn);
-        footer.appendChild(counterGroup);
-
-        const ownerBox = document.createElement("div");
-        ownerBox.className = "owner-controls owner-only";
-
-        const editBtn = document.createElement("button");
-        editBtn.type = "button";
-        editBtn.className = "btn-outline";
-        editBtn.textContent = "تعديل";
-        editBtn.onclick = () => openZekrModal(item);
-
-        const delBtn = document.createElement("button");
-        delBtn.type = "button";
-        delBtn.className = "btn-outline";
-        delBtn.textContent = "حذف";
-        delBtn.onclick = () => {
-          if (!isOwnerMode()) return;
-          azkarItems = azkarItems.filter((z) => z.id !== item.id);
-          saveAzkarList(azkarItems);
-          renderAzkar();
-          showToast("تم حذف الذكر");
-        };
-
-        ownerBox.appendChild(editBtn);
-        ownerBox.appendChild(delBtn);
-        footer.appendChild(ownerBox);
-
-        card.appendChild(textEl);
-        if (item.source) card.appendChild(sourceEl);
-        card.appendChild(footer);
-        listEl.appendChild(card);
-      });
-    }
-
-    function openZekrModal(item = null) {
-      if (!isOwnerMode()) {
-        showToast("هذا الإجراء متاح للمالك فقط");
-        return;
-      }
-      editingId = item ? item.id : null;
-      const defaultCat = ["الصباح", "المساء", "قبل النوم", "أدعية"].includes(activeCategory)
-        ? activeCategory
-        : "الصباح";
-      document.getElementById("zekrModalTitle").textContent = item ? "تعديل ذكر" : "إضافة ذكر جديد";
-      document.getElementById("zekrCategorySelect").value = item ? item.category : defaultCat;
-      document.getElementById("zekrTextInput").value = item ? item.text : "";
-      document.getElementById("zekrSourceInput").value = item ? (item.source || "") : "";
-      document.getElementById("zekrCountInput").value = item ? item.target : 3;
-      document.getElementById("zekrModal").classList.add("open");
-    }
-
-    function closeZekrModal() {
-      document.getElementById("zekrModal").classList.remove("open");
-      editingId = null;
-    }
-
-    function saveZekr() {
-      if (!isOwnerMode()) return;
-      const category = document.getElementById("zekrCategorySelect").value;
-      const text = document.getElementById("zekrTextInput").value.trim();
-      const source = document.getElementById("zekrSourceInput").value.trim();
-      const target = Math.max(1, parseInt(document.getElementById("zekrCountInput").value, 10) || 1);
-
-      if (!text) {
-        showToast("اكتب نص الذكر أولاً");
-        return;
-      }
-
-      if (editingId) {
-        azkarItems = azkarItems.map((z) =>
-          z.id === editingId
-            ? { ...z, category, text, source, target, count: Math.min(z.count, target) }
-            : z
-        );
-        showToast("تم تحديث الذكر");
-      } else {
-        azkarItems.push({
-          id: "z_" + Date.now(),
-          category,
-          text,
-          source,
-          target,
-          count: 0
-        });
-        showToast("تمت إضافة الذكر");
-      }
-
-      activeCategory = category;
-      saveAzkarList(azkarItems);
-      closeZekrModal();
-      renderTabs();
-      renderAzkar();
-    }
-
-    async function requestPrayerNotifications() {
-      if (!("Notification" in window)) {
-        document.getElementById("prayerSubText").textContent =
-          "إشعارات النظام غير مدعومة في هذا المتصفح، والتنبيه داخل الصفحة مستمر تلقائياً";
-        showToast("التنبيه داخل الصفحة شغال؛ إشعارات النظام غير متاحة هنا");
-        return;
-      }
-      try {
-        const perm = await Notification.requestPermission();
-        if (perm === "granted") {
-          document.getElementById("prayerSubText").textContent =
-            `الموقع: ${locationLabel} — تنبيهات الصفحة وإشعارات النظام مفعّلة قبل الصلاة بـ 5 دقائق`;
-          showToast("تم تفعيل إشعارات النظام");
-        } else {
-          showToast("تم الإبقاء على التنبيه داخل الصفحة");
-        }
-      } catch (e) {
-        showToast("تم الإبقاء على التنبيه داخل الصفحة");
-      }
-    }
-
-    function checkUpcomingPrayer() {
-      const now = new Date();
-      const nowMins = now.getHours() * 60 + now.getMinutes();
-      const todayKey = now.toISOString().slice(0, 10);
-
-      prayersList.forEach((p) => {
-        const [h, m] = p.time.split(":").map(Number);
-        const prayerMins = h * 60 + m;
-        const diff = prayerMins - nowMins;
-        const key = `${todayKey}_${p.name}`;
-
-        if (diff > 0 && diff <= 5 && !notifiedPrayers.has(key)) {
-          notifiedPrayers.add(key);
-          const msg = `اقترب وقت الصلاة "${p.name}"`;
-          document.getElementById("prayerStatusText").textContent = msg;
-          showToast(msg);
-          if ("Notification" in window && Notification.permission === "granted") {
-            try {
-              new Notification("وِصال", { body: msg });
-            } catch (e) {}
-          }
-        }
-      });
-    }
-
-    syncOwnerUI();
-    renderTabs();
-    renderAzkar();
-    autoDetectLocationAndPrayers();
-    checkUpcomingPrayer();
-    setInterval(checkUpcomingPrayer, 30000);
-  </script>
-    <script>
-    window.addEventListener("DOMContentLoaded", function () {
-      const banner = document.querySelector(".prayer-banner");
-      if (banner) banner.remove();
-    });
-  </script> 
-<script>
-  window.addEventListener("DOMContentLoaded", function () {
-    const banner = document.querySelector(".prayer-banner");
-    if (banner) banner.remove();
-
-    const ownerBtn = document.getElementById("ownerToggleBtn");
-    if (ownerBtn) ownerBtn.style.display = "none";
-  });
-</script>
-<script>
-  if ("serviceWorker" in navigator) {
-    window.addEventListener("load", function () {
-      navigator.serviceWorker.register("./sw.js").catch(function () {});
-    });
+</div>
+
+<div class="toast" id="toastBox"></div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-app.js";
+import {
+  getAuth,
+  signInWithEmailAndPassword,
+  signOut,
+  onAuthStateChanged
+} from "https://www.gstatic.com/firebasejs/13.5.0/firebase-auth.js";
+import {
+  getFirestore,
+  collection,
+  doc,
+  setDoc,
+  deleteDoc,
+  onSnapshot,
+  writeBatch
+} from "https://www.gstatic.com/firebasejs/13.5.0/firebase-firestore.js";
+
+/* إعدادات مشروع Firebase */
+const firebaseConfig = {
+  apiKey: "AIzaSyAhG3ZpLTQMnNX8neu0dddzlIx1-rnhtok",
+  authDomain: "wisal-fc779.firebaseapp.com",
+  projectId: "wisal-fc779",
+  storageBucket: "wisal-fc779.firebasestorage.app",
+  messagingSenderId: "1052424566883",
+  appId: "1:1052424566883:web:a9f03a81e2bb19fd58a056",
+  measurementId: "G-3Q7P2ZT0E4"
+};
+
+const OWNER_EMAIL = "mohammedalokla35@gmail.com";
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+
+const CATEGORIES = ["الصباح","المساء","قبل النوم","أدعية","السبحة","الصلوات"];
+const TASBEEH_PHRASES = [
+  "سُبْحَانَ اللَّهِ",
+  "الْحَمْدُ لِلَّهِ",
+  "اللَّهُ أَكْبَرُ",
+  "أَسْتَغْفِرُ اللَّهَ"
+];
+
+const DEFAULT_AZKAR = [
+{id:"m1",category:"الصباح",text:"أَصْبَحْنَا وَأَصْبَحَ الْمُلْكُ لِلَّهِ، وَالْحَمْدُ لِلَّهِ، لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ.",source:"صحيح مسلم",target:1},
+{id:"m2",category:"الصباح",text:"اللَّهُمَّ بِكَ أَصْبَحْنَا، وَبِكَ أَمْسَيْنَا، وَبِكَ نَحْيَا، وَبِكَ نَمُوتُ وَإِلَيْكَ النُّشُورُ.",source:"سنن الترمذي / صحيح",target:1},
+{id:"m3",category:"الصباح",text:"سُبْحَانَ اللَّهِ وَبِحَمْدِهِ.",source:"صحيح مسلم",target:100},
+{id:"e1",category:"المساء",text:"أَمْسَيْنَا وَأَمْسَى الْمُلْكُ لِلَّهِ، وَالْحَمْدُ لِلَّهِ، لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ.",source:"صحيح مسلم",target:1},
+{id:"e2",category:"المساء",text:"اللَّهُمَّ بِكَ أَمْسَيْنَا، وَبِكَ أَصْبَحْنَا، وَبِكَ نَحْيَا، وَبِكَ نَمُوتُ وَإِلَيْكَ الْمَصِيرُ.",source:"سنن الترمذي / صحيح",target:1},
+{id:"e3",category:"المساء",text:"أَعُوذُ بِكَلِمَاتِ اللَّهِ التَّامَّاتِ مِنْ شَرِّ مَا خَلَقَ.",source:"صحيح مسلم",target:3},
+{id:"s1",category:"قبل النوم",text:"بِاسْمِكَ اللَّهُمَّ أَمُوتُ وَأَحْيَا.",source:"صحيح البخاري",target:1},
+{id:"s2",category:"قبل النوم",text:"سورة الإخلاص: قُلْ هُوَ اللَّهُ أَحَدٌ ۝ اللَّهُ الصَّمَدُ ۝ لَمْ يَلِدْ وَلَمْ يُولَدْ ۝ وَلَمْ يَكُنْ لَهُ كُفُوًا أَحَدٌ.",source:"القرآن الكريم / صحيح البخاري",target:3},
+{id:"s3",category:"قبل النوم",text:"سورة الفلق: قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ ۝ مِنْ شَرِّ مَا خَلَقَ ۝ وَمِنْ شَرِّ غَاسِقٍ إِذَا وَقَبَ ۝ وَمِنْ شَرِّ النَّفَّاثَاتِ فِي الْعُقَدِ ۝ وَمِنْ شَرِّ حَاسِدٍ إِذَا حَسَدَ.",source:"القرآن الكريم / صحيح البخاري",target:3},
+{id:"s4",category:"قبل النوم",text:"سورة الناس: قُلْ أَعُوذُ بِرَبِّ النَّاسِ ۝ مَلِكِ النَّاسِ ۝ إِلَهِ النَّاسِ ۝ مِنْ شَرِّ الْوَسْوَاسِ الْخَنَّاسِ ۝ الَّذِي يُوَسْوِسُ فِي صُدُورِ النَّاسِ ۝ مِنَ الْجِنَّةِ وَالنَّاسِ.",source:"القرآن الكريم / صحيح البخاري",target:3},
+{id:"s5",category:"قبل النوم",text:"﴿ اللَّهُ لَا إِلَهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ لَا تَأْخُذُهُ سِنَةٌ وَلَا نَوْمٌ لَهُ مَا فِي السَّمَاوَاتِ وَمَا فِي الْأَرْضِ مَنْ ذَا الَّذِي يَشْفَعُ عِنْدَهُ إِلَّا بِإِذْنِهِ يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ وَلَا يُحِيطُونَ بِشَيْءٍ مِنْ عِلْمِهِ إِلَّا بِمَا شَاءَ وَسِعَ كُرْسِيُّهُ السَّمَاوَاتِ وَالْأَرْضَ وَلاَ يَؤُودُهُ حِفْظُهُمَا وَهُوَ الْعَلِيُّ الْعَظِيمُ ﴾ [البقرة: 255]",source:"سورة البقرة: 255",target:1},
+{id:"d1",category:"أدعية",text:"اللَّهُمَّ إِنِّي أَسْأَلُكَ الْهُدَى وَالتُّقَى وَالْعَفَافَ وَالْغِنَى.",source:"صحيح مسلم",target:3},
+{id:"d2",category:"أدعية",text:"رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ.",source:"سورة البقرة: 201",target:3},
+{id:"d3",category:"أدعية",text:"اللَّهُمَّ اغْفِرْ لِي وَارْحَمْنِي وَاهْدِنِي وَعَافِنِي وَارْزُقْنِي.",source:"صحيح مسلم",target:3},
+{id:"d4",category:"أدعية",text:"اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْهَمِّ وَالْحَزَنِ، وَالْعَجْزِ وَالْكَسَلِ، وَالْبُخْلِ وَالْجُبْنِ، وَضَلَعِ الدَّيْنِ، وَغَلَبَةِ الرِّجَالِ.",source:"صحيح البخاري",target:3},
+{id:"d5",category:"أدعية",text:"اللَّهُمَّ عَافِنِي فِي بَدَنِي، اللَّهُمَّ عَافِنِي فِي سَمْعِي، اللَّهُمَّ عَافِنِي فِي بَصَرِي، لَا إِلَهَ إِلَّا أَنْتَ.",source:"سنن أبي داود / حسن",target:3},
+{id:"d6",category:"أدعية",text:"اللَّهُمَّ اكْفِنِي بِحَلَالِكَ عَنْ حَرَامِكَ، وَأَغْنِنِي بِفَضْلِكَ عَمَّنْ سِوَاكَ.",source:"سنن الترمذي / حسن",target:3},
+{id:"d7",category:"أدعية",text:"اللَّهُمَّ اهْدِنِي لِأَحْسَنِ الْأَخْلَاقِ لَا يَهْدِي لِأَحْسَنِهَا إِلَّا أَنْتَ، وَاصْرِفْ عَنِّي سَيِّئَهَا لَا يَصْرِفُ عَنِّي سَيِّئَهَا إِلَّا أَنْتَ.",source:"صحيح مسلم",target:3},
+{id:"d8",category:"أدعية",text:"رَبِّ اغْفِرْ لِي وَلِوَالِدَيَّ وَلِلْمُؤْمِنِينَ يَوْمَ يَقُومُ الْحِسَابُ.",source:"سورة إبراهيم: 41",target:3}
+];
+
+let activeCategory = "الصباح";
+let activePhrase = TASBEEH_PHRASES[0];
+let editingId = null;
+let azkarItems = DEFAULT_AZKAR.map(x=>({...x,count:0}));
+let currentUser = null;
+let cloudSnapshotReady = false;
+let seedingDefaults = false;
+let cloudDocuments = [];
+let tasbeehCount = Number(localStorage.getItem("wisal_tasbeeh_v2") || 0);
+
+const COUNTS_KEY = "wisal_local_counts_v1";
+let localCounts = {};
+try {
+  localCounts = JSON.parse(localStorage.getItem(COUNTS_KEY) || "{}") || {};
+} catch {
+  localCounts = {};
+}
+
+function showToast(message) {
+  const box = document.getElementById("toastBox");
+  box.textContent = message;
+  box.classList.add("show");
+  clearTimeout(showToast.timer);
+  showToast.timer = setTimeout(()=>box.classList.remove("show"),2800);
+}
+
+function localCount(id) {
+  return Math.max(0, Number(localCounts[id] || 0));
+}
+function saveLocalCounts() {
+  localStorage.setItem(COUNTS_KEY, JSON.stringify(localCounts));
+}
+function isOwnerMode() {
+  return !!currentUser && currentUser.email === OWNER_EMAIL;
+}
+function syncOwnerUI() {
+  const unlocked = isOwnerMode();
+  document.body.classList.toggle("owner-unlocked",unlocked);
+  document.getElementById("ownerToggleBtn").textContent =
+    unlocked ? "تسجيل الخروج" : "وضع المالك";
+}
+function handleOwnerButton() {
+  if (isOwnerMode()) {
+    signOut(auth).then(()=>showToast("تم تسجيل الخروج"))
+      .catch(()=>showToast("تعذر تسجيل الخروج"));
+  } else {
+    document.getElementById("ownerPinInput").value = "";
+    document.getElementById("pinModal").classList.add("open");
+  }
+}
+function closePinModal() {
+  document.getElementById("pinModal").classList.remove("open");
+}
+window.handleOwnerButton = handleOwnerButton;
+window.closePinModal = closePinModal;
+
+window.verifyOwnerPin = async function() {
+  const password = document.getElementById("ownerPinInput").value;
+  if (!password) {
+    showToast("أدخل كلمة المرور");
+    return;
+  }
+  const button = document.getElementById("loginBtn");
+  button.disabled = true;
+  button.textContent = "جاري الدخول...";
+  try {
+    await signInWithEmailAndPassword(auth,OWNER_EMAIL,password);
+    closePinModal();
+    document.getElementById("ownerPinInput").value = "";
+    showToast("تم تسجيل الدخول بنجاح");
+  } catch(error) {
+    console.error(error);
+    showToast("تعذر الدخول. تحقق من كلمة المرور.");
+  } finally {
+    button.disabled = false;
+    button.textContent = "دخول";
+  }
+};
+
+onAuthStateChanged(auth,async user=>{
+  if (user && user.email !== OWNER_EMAIL) {
+    await signOut(auth);
+    return;
+  }
+  currentUser = user;
+  syncOwnerUI();
+  renderAzkar();
+  await maybeSeedDefaults();
+});
+
+onSnapshot(collection(db,"azkar"),async snapshot=>{
+  cloudSnapshotReady = true;
+  cloudDocuments = snapshot.docs
+    .filter(d=>d.id !== "setup" && d.data().category && d.data().text)
+    .map(d=>({id:d.id,...d.data(),count:localCount(d.id)}));
+
+  if (cloudDocuments.length) {
+    azkarItems = cloudDocuments;
+    document.getElementById("syncStatus").textContent = "الأذكار متزامنة ومحدّثة";
+  } else {
+    azkarItems = DEFAULT_AZKAR.map(x=>({...x,count:localCount(x.id)}));
+    document.getElementById("syncStatus").textContent =
+      "الأذكار الافتراضية ظاهرة — بانتظار تجهيز قاعدة البيانات";
   }
 
-  let deferredInstallPrompt = null;
+  renderAzkar();
+  await maybeSeedDefaults();
+},error=>{
+  console.error(error);
+  document.getElementById("syncStatus").textContent =
+    "تعذر الاتصال بقاعدة البيانات. تحقق من اتصال الإنترنت.";
+  showToast("حدث خطأ في تحميل الأذكار");
+});
 
-  window.addEventListener("beforeinstallprompt", function (e) {
-    e.preventDefault();
-    deferredInstallPrompt = e;
+async function maybeSeedDefaults() {
+  if (!cloudSnapshotReady || !currentUser || seedingDefaults) return;
+  if (cloudDocuments.length > 0) return;
 
-    if (!document.getElementById("wisalInstallBtn")) {
-      const btn = document.createElement("button");
-      btn.id = "wisalInstallBtn";
-      btn.type = "button";
-      btn.textContent = "تثبيت التطبيق";
-      btn.style.cssText = [
-        "position:fixed",
-        "bottom:16px",
-        "left:16px",
-        "z-index:9999",
-        "background:#5c0f24",
-        "color:#fff",
-        "border:none",
-        "border-radius:999px",
-        "padding:10px 16px",
-        "font-family:inherit",
-        "font-size:14px",
-        "box-shadow:0 4px 12px rgba(0,0,0,0.2)",
-        "cursor:pointer"
-      ].join(";");
-
-      btn.addEventListener("click", async function () {
-        if (!deferredInstallPrompt) return;
-        deferredInstallPrompt.prompt();
-        await deferredInstallPrompt.userChoice;
-        deferredInstallPrompt = null;
-        btn.remove();
+  seedingDefaults = true;
+  try {
+    const batch = writeBatch(db);
+    DEFAULT_AZKAR.forEach(item=>{
+      const ref = doc(db,"azkar",item.id);
+      batch.set(ref,{
+        category:item.category,
+        text:item.text,
+        source:item.source,
+        target:item.target
       });
+    });
+    await batch.commit();
+    showToast("تم تجهيز الأذكار في قاعدة البيانات");
+  } catch(error) {
+    console.error(error);
+    showToast("تعذر تجهيز الأذكار. تحقق من صلاحيات Firebase.");
+  } finally {
+    seedingDefaults = false;
+  }
+}
 
-      document.body.appendChild(btn);
-    }
+function renderTabs() {
+  const tabs = document.getElementById("categoryTabs");
+  tabs.innerHTML = "";
+  CATEGORIES.forEach(category=>{
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "tab-btn" +
+      (category === activeCategory ? " active" : "");
+    button.textContent = category;
+    button.onclick = ()=>{
+      activeCategory = category;
+      renderTabs();
+      renderAzkar();
+    };
+    tabs.appendChild(button);
   });
-</script>
+}
 
+function renderTasbeehTab(list) {
+  const box = document.createElement("div");
+  box.className = "zekr-card tasbeeh-box";
+
+  const phraseRow = document.createElement("div");
+  phraseRow.className = "phrase-row";
+
+  TASBEEH_PHRASES.forEach(phrase=>{
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "chip" + (phrase===activePhrase?" active":"");
+    button.textContent = phrase;
+    button.onclick = ()=>{
+      activePhrase = phrase;
+      renderAzkar();
+    };
+    phraseRow.appendChild(button);
+  });
+
+  const phrase = document.createElement("div");
+  phrase.className = "tasbeeh-phrase";
+  phrase.textContent = activePhrase;
+
+  const number = document.createElement("div");
+  number.className = "tasbeeh-number";
+  number.textContent = tasbeehCount;
+
+  const add = document.createElement("button");
+  add.className = "big-tap";
+  add.textContent = "+ سبّح";
+  add.onclick = ()=>{
+    tasbeehCount++;
+    localStorage.setItem("wisal_tasbeeh_v2",String(tasbeehCount));
+    number.textContent = tasbeehCount;
+  };
+
+  const reset = document.createElement("button");
+  reset.className = "reset-btn";
+  reset.textContent = "إعادة العداد إلى 0";
+  reset.onclick = ()=>{
+    tasbeehCount = 0;
+    localStorage.setItem("wisal_tasbeeh_v2","0");
+    number.textContent = "0";
+  };
+
+  box.append(phraseRow,phrase,number,add,reset);
+  list.appendChild(box);
+}
+
+const FALLBACK_PRAYERS = [
+  {name:"الفجر",time:"05:55"},
+  {name:"الظهر",time:"11:50"},
+  {name:"العصر",time:"14:20"},
+  {name:"المغرب",time:"16:35"},
+  {name:"العشاء",time:"18:05"}
+];
+let prayersList = [...FALLBACK_PRAYERS];
+let locationLabel = "الموقع الافتراضي";
+
+function renderPrayersTab(list) {
+  const now = new Date();
+  const nowMins = now.getHours()*60+now.getMinutes();
+  let nextIndex = prayersList.findIndex(p=>{
+    const [h,m]=p.time.split(":").map(Number);
+    return h*60+m>=nowMins;
+  });
+
+  const card = document.createElement("div");
+  card.className = "zekr-card";
+
+  const heading = document.createElement("div");
+  heading.className = "prayer-header-row";
+  const title = document.createElement("h3");
+  title.textContent = "مواقيت الصلاة اليوم";
+  title.style.color = "var(--accent-burgundy)";
+  const location = document.createElement("span");
+  location.className = "prayer-location-badge";
+  location.textContent = locationLabel;
+  heading.append(title,location);
+
+  const rows = document.createElement("div");
+  rows.className = "prayer-list";
+  prayersList.forEach((prayer,index)=>{
+    const row = document.createElement("div");
+    row.className = "prayer-row" + (index===nextIndex?" next":"");
+    const name = document.createElement("span");
+    name.className = "prayer-name";
+    name.textContent = prayer.name+(index===nextIndex?" (القادمة)":"");
+    const time = document.createElement("span");
+    time.className = "prayer-time";
+    time.textContent = prayer.time;
+    row.append(name,time);
+    rows.appendChild(row);
+  });
+
+  card.append(heading,rows);
+  list.appendChild(card);
+}
+
+function renderAzkar() {
+  const list = document.getElementById("azkarList");
+  list.innerHTML = "";
+
+  if (activeCategory==="السبحة") {
+    renderTasbeehTab(list);
+    return;
+  }
+  if (activeCategory==="الصلوات") {
+    renderPrayersTab(list);
+    return;
+  }
+
+  const filtered = azkarItems.filter(item=>item.category===activeCategory);
+  if (!filtered.length) {
+    list.textContent = "لا توجد أذكار في هذا القسم حالياً.";
+    return;
+  }
+
+  filtered.forEach(item=>{
+    const card = document.createElement("div");
+    card.className = "zekr-card";
+
+    const text = document.createElement("p");
+    text.className = "zekr-text";
+    text.textContent = item.text;
+
+    const source = document.createElement("div");
+    source.className = "zekr-source";
+    source.textContent = item.source ? "المصدر: "+item.source : "";
+
+    const footer = document.createElement("div");
+    footer.className = "zekr-footer";
+    const group = document.createElement("div");
+    group.className = "counter-group";
+
+    const count = localCount(item.id);
+    const target = Math.max(1,Number(item.target)||1);
+
+    const counter = document.createElement("button");
+    counter.className = "counter-btn"+(count>=target?" done":"");
+    counter.textContent = count>=target
+      ? `مكتمل (${count} / ${target})`
+      : `العدّاد: ${count} / ${target}`;
+    counter.onclick = ()=>{
+      if (localCount(item.id)<target) {
+        localCounts[item.id]=localCount(item.id)+1;
+        saveLocalCounts();
+        renderAzkar();
+      }
+    };
+
+    const reset = document.createElement("button");
+    reset.className = "reset-btn";
+    reset.textContent = "تصفير";
+    reset.onclick = ()=>{
+      localCounts[item.id]=0;
+      saveLocalCounts();
+      renderAzkar();
+    };
+
+    group.append(counter,reset);
+    footer.appendChild(group);
+
+    if (isOwnerMode()) {
+      const ownerBox = document.createElement("div");
+      ownerBox.className = "owner-controls";
+
+      const edit = document.createElement("button");
+      edit.className = "btn-outline";
+      edit.textContent = "تعديل";
+      edit.onclick = ()=>openZekrModal(item);
+
+      const del = document.createElement("button");
+      del.className = "btn-outline";
+      del.textContent = "حذف";
+      del.onclick = async ()=>{
+        if (!isOwnerMode()) return;
+        if (!confirm("هل تريد حذف هذا الذكر؟")) return;
+        try {
+          await deleteDoc(doc(db,"azkar",item.id));
+          delete localCounts[item.id];
+          saveLocalCounts();
+          showToast("تم حذف الذكر");
+        } catch(error) {
+          console.error(error);
+          showToast("تعذر الحذف");
+        }
+      };
+
+      ownerBox.append(edit,del);
+      footer.appendChild(ownerBox);
+    }
+
+    card.append(text);
+    if (item.source) card.append(source);
+    card.append(footer);
+    list.appendChild(card);
+  });
+}
+
+window.openZekrModal = function(item=null) {
+  if (!isOwnerMode()) {
+    showToast("هذا الإجراء متاح للمالك فقط");
+    return;
+  }
+  editingId = item ? item.id : null;
+  const defaultCategory = ["الصباح","المساء","قبل النوم","أدعية"].includes(activeCategory)
+    ? activeCategory : "الصباح";
+
+  document.getElementById("zekrModalTitle").textContent =
+    item ? "تعديل ذكر" : "إضافة ذكر جديد";
+  document.getElementById("zekrCategorySelect").value =
+    item ? item.category : defaultCategory;
+  document.getElementById("zekrTextInput").value = item ? item.text : "";
+  document.getElementById("zekrSourceInput").value = item ? (item.source||"") : "";
+  document.getElementById("zekrCountInput").value = item ? item.target : 3;
+  document.getElementById("zekrModal").classList.add("open");
+};
+
+window.closeZekrModal = function() {
+  document.getElementById("zekrModal").classList.remove("open");
+  editingId = null;
+};
+
+window.saveZekr = async function() {
+  if (!isOwnerMode()) {
+    showToast("سجّل دخول المالك أولاً");
+    return;
+  }
+
+  const category = document.getElementById("zekrCategorySelect").value;
+  const text = document.getElementById("zekrTextInput").value.trim();
+  const source = document.getElementById("zekrSourceInput").value.trim();
+  const target = Math.max(1,parseInt(document.getElementById("zekrCountInput").value,10)||1);
+
+  if (!text) {
+    showToast("اكتب نص الذكر أولاً");
+    return;
+  }
+
+  const id = editingId || ("z_"+Date.now());
+  try {
+    await setDoc(doc(db,"azkar",id),{
+      category,text,source,target
+    });
+    activeCategory = category;
+    closeZekrModal();
+    renderTabs();
+    showToast(editingId ? "تم تحديث الذكر" : "تمت إضافة الذكر");
+  } catch(error) {
+    console.error(error);
+    showToast("تعذر الحفظ. تحقق من تسجيل الدخول.");
+  }
+};
+
+function normalizeTime(raw) {
+  const match = String(raw||"").match(/(\d{1,2}:\d{2})/);
+  if (!match) return "00:00";
+  const [h,m] = match[1].split(":");
+  return `${String(Number(h)).padStart(2,"0")}:${m}`;
+}
+
+async function fetchPrayers(lat,lon) {
+  const now = new Date();
+  const dd = String(now.getDate()).padStart(2,"0");
+  const mm = String(now.getMonth()+1).padStart(2,"0");
+  const yyyy = now.getFullYear();
+  const url = `https://api.aladhan.com/v1/timings/${dd}-${mm}-${yyyy}?latitude=${lat}&longitude=${lon}&method=2`;
+  const response = await fetch(url);
+  if (!response.ok) throw new Error("Prayer API error");
+  const result = await response.json();
+  const timings = result?.data?.timings;
+  if (!timings) throw new Error("No timings");
+
+  prayersList = [
+    {name:"الفجر",time:normalizeTime(timings.Fajr)},
+    {name:"الظهر",time:normalizeTime(timings.Dhuhr)},
+    {name:"العصر",time:normalizeTime(timings.Asr)},
+    {name:"المغرب",time:normalizeTime(timings.Maghrib)},
+    {name:"العشاء",time:normalizeTime(timings.Isha)}
+  ];
+  locationLabel = result.data.meta?.timezone || "حسب موقعك";
+  if (activeCategory==="الصلوات") renderAzkar();
+}
+
+function autoDetectLocation() {
+  if (!navigator.geolocation) return;
+  navigator.geolocation.getCurrentPosition(async position=>{
+    try {
+      await fetchPrayers(position.coords.latitude,position.coords.longitude);
+    } catch(error) {
+      console.error(error);
+    }
+  },()=>{}, {enableHighAccuracy:false,timeout:8000,maximumAge:3600000});
+}
+
+renderTabs();
+renderAzkar();
+syncOwnerUI();
+autoDetectLocation();
+
+setInterval(()=>{
+  if (activeCategory==="الصلوات") renderAzkar();
+},60000);
+
+/* إخفاء شاشة البداية */
+setTimeout(()=>{
+  const splash = document.getElementById("wisal-splash-screen");
+  if (splash) {
+    splash.classList.add("hide");
+    setTimeout(()=>splash.remove(),450);
+  }
+},1100);
+
+/* تثبيت التطبيق */
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load",()=>{
+    navigator.serviceWorker.register("./sw.js").catch(console.error);
+  });
+}
+
+let deferredInstallPrompt = null;
+window.addEventListener("beforeinstallprompt",event=>{
+  event.preventDefault();
+  deferredInstallPrompt = event;
+  if (document.getElementById("wisalInstallBtn")) return;
+
+  const button = document.createElement("button");
+  button.id = "wisalInstallBtn";
+  button.textContent = "تثبيت التطبيق";
+  button.style.cssText =
+    "position:fixed;bottom:16px;left:16px;z-index:9999;background:#5c0f24;color:#fff;border:0;border-radius:999px;padding:10px 16px;font-family:inherit;font-size:14px;box-shadow:0 4px 12px rgba(0,0,0,.2)";
+  button.onclick = async()=>{
+    if (!deferredInstallPrompt) return;
+    deferredInstallPrompt.prompt();
+    await deferredInstallPrompt.userChoice;
+    deferredInstallPrompt = null;
+    button.remove();
+  };
+  document.body.appendChild(button);
+});
+</script>
 </body>
 </html>
