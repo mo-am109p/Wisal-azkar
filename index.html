@@ -88,16 +88,21 @@ body:not(.owner-unlocked) .owner-only{display:none!important}
 .prayer-row.next{border-color:var(--accent-burgundy);background:var(--accent-soft)}
 .prayer-name,.prayer-time{font-weight:700;font-size:1.05rem}
 .prayer-time{color:var(--accent-burgundy);direction:ltr}
+.prayer-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
 .modal-backdrop{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;align-items:center;justify-content:center;padding:16px;z-index:5000}
 .modal-backdrop.open{display:flex}
 .modal{background:var(--bg-card);border-radius:16px;padding:20px;width:100%;max-width:430px;border:1px solid var(--border-soft);max-height:90vh;overflow-y:auto}
 .modal h3{color:var(--accent-burgundy);margin-bottom:12px}
 .modal label{display:block;font-size:.9rem;margin-bottom:4px;color:var(--text-muted)}
 .modal input,.modal textarea,.modal select{width:100%;padding:10px 12px;border-radius:10px;border:1px solid var(--border-soft);background:#fff;font-family:'Tajawal',sans-serif;margin-bottom:12px;font-size:.95rem}
-.modal-actions{display:flex;justify-content:flex-end;gap:8px}
+.modal-actions{display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap}
+.location-description{color:var(--text-muted);font-size:.95rem;margin-bottom:16px}
+.location-note{font-size:.85rem;color:var(--text-muted);margin-top:12px}
+.location-status{font-size:.9rem;color:var(--accent-burgundy);margin-top:10px;min-height:24px}
 .toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--accent-burgundy-dark);color:#fffaf0;padding:10px 18px;border-radius:12px;font-size:.92rem;z-index:6000;display:none;text-align:center;max-width:90%}
 .toast.show{display:block}
 .sync-status{text-align:center;color:var(--text-muted);font-size:.85rem;margin:0 0 12px}
+[hidden]{display:none!important}
 </style>
 </head>
 
@@ -165,7 +170,6 @@ body:not(.owner-unlocked) .owner-only{display:none!important}
   </div>
 </div>
 
-<!-- نافذة دخول المالك: لا تعرض البريد الإلكتروني -->
 <div class="modal-backdrop" id="pinModal">
   <div class="modal">
     <h3>تسجيل دخول المالك</h3>
@@ -176,6 +180,41 @@ body:not(.owner-unlocked) .owner-only{display:none!important}
       <button class="btn-outline" onclick="closePinModal()">إلغاء</button>
       <button class="btn-primary" id="loginBtn" onclick="verifyOwnerPin()">دخول</button>
     </div>
+  </div>
+</div>
+
+<!-- لوحة الموقع التي تظهر تلقائياً عند فتح الموقع -->
+<div class="modal-backdrop" id="locationModal">
+  <div class="modal">
+    <h3>مرحباً بك في وِصال</h3>
+    <p class="location-description">
+      حتى نعرض مواقيت الصلاة الصحيحة لمدينتك، نحتاج إلى معرفة موقعك التقريبي.
+      لن نحفظ إحداثيات موقعك في التطبيق.
+    </p>
+
+    <div class="modal-actions">
+      <button class="btn-outline" onclick="closeLocationModal()">ليس الآن</button>
+      <button class="btn-outline" onclick="showCityForm()">اختيار المدينة</button>
+      <button class="btn-primary" id="locationButton" onclick="requestUserLocation()">تحديد موقعي</button>
+    </div>
+
+    <div id="cityForm" hidden style="margin-top:18px">
+      <label for="cityInput">المدينة</label>
+      <input id="cityInput" type="text" placeholder="مثال: Rochester">
+
+      <label for="countryInput">الدولة</label>
+      <input id="countryInput" type="text" placeholder="مثال: United States">
+
+      <div class="modal-actions">
+        <button class="btn-outline" onclick="hideCityForm()">رجوع</button>
+        <button class="btn-primary" id="citySubmitButton" onclick="fetchCityPrayers()">عرض المواقيت</button>
+      </div>
+    </div>
+
+    <p class="location-status" id="locationStatus" role="status"></p>
+    <p class="location-note">
+      يمكنك اختيار «ليس الآن» واستخدام الموقع، ثم تحديد مدينتك لاحقاً من قسم الصلوات.
+    </p>
   </div>
 </div>
 
@@ -225,7 +264,7 @@ const DEFAULT_AZKAR = [
 {id:"s2",category:"قبل النوم",text:"سورة الإخلاص: قُلْ هُوَ اللَّهُ أَحَدٌ ۝ اللَّهُ الصَّمَدُ ۝ لَمْ يَلِدْ وَلَمْ يُولَدْ ۝ وَلَمْ يَكُنْ لَهُ كُفُوًا أَحَدٌ.",source:"القرآن الكريم / صحيح البخاري",target:3},
 {id:"s3",category:"قبل النوم",text:"سورة الفلق: قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ ۝ مِنْ شَرِّ مَا خَلَقَ ۝ وَمِنْ شَرِّ غَاسِقٍ إِذَا وَقَبَ ۝ وَمِنْ شَرِّ النَّفَّاثَاتِ فِي الْعُقَدِ ۝ وَمِنْ شَرِّ حَاسِدٍ إِذَا حَسَدَ.",source:"القرآن الكريم / صحيح البخاري",target:3},
 {id:"s4",category:"قبل النوم",text:"سورة الناس: قُلْ أَعُوذُ بِرَبِّ النَّاسِ ۝ مَلِكِ النَّاسِ ۝ إِلَهِ النَّاسِ ۝ مِنْ شَرِّ الْوَسْوَاسِ الْخَنَّاسِ ۝ الَّذِي يُوَسْوِسُ فِي صُدُورِ النَّاسِ ۝ مِنَ الْجِنَّةِ وَالنَّاسِ.",source:"القرآن الكريم / صحيح البخاري",target:3},
-{id:"s5",category:"قبل النوم",text:"﴿ اللَّهُ لَا إِلَهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ لَا تَأْخُذُهُ سِنَةٌ وَلَا نَوْمٌ لَهُ مَا فِي السَّمَاوَاتِ وَمَا فِي الْأَرْضِ مَنْ ذَا الَّذِي يَشْفَعُ عِنْدَهُ إِلَّا بِإِذْنِهِ يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ وَلَا يُحِيطُونَ بِشَيْءٍ مِنْ عِلْمِهِ إِلَّا بِمَا شَاءَ وَسِعَ كُرْسِيُّهُ السَّمَاوَاتِ وَالْأَرْضَ وَلاَ يَؤُودُهُ حِفْظُهُمَا وَهُوَ الْعَلِيُّ الْعَظِيمُ ﴾ [البقرة: 255]",source:"سورة البقرة: 255",target:1},
+{id:"s5",category:"قبل النوم",text:"﴿ اللَّهُ لَا إِلَهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ لَا تَأْخُذُهُ سِنَةٌ وَلَا نَوْمٌ لَهُ مَا فِي السَّمَاوَاتِ وَمَا فِي الْأَرْضِ مَنْ ذَا الَّذِي يَشْفَعُ عِنْدَهُ إِلَّا بِإِذْنِهِ يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ وَلَا يُحِيطُونَ بِشَيْءٍ مِنْ عِلْمِهِ إِلَّا بِمَا شَاءَ وَسِعَ كُرْسِيُّهُ السَّمَاوَاتَ وَالْأَرْضَ وَلاَ يَؤُودُهُ حِفْظُهُمَا وَهُوَ الْعَلِيُّ الْعَظِيمُ ﴾ [البقرة: 255]",source:"سورة البقرة: 255",target:1},
 {id:"d1",category:"أدعية",text:"اللَّهُمَّ إِنِّي أَسْأَلُكَ الْهُدَى وَالتُّقَى وَالْعَفَافَ وَالْغِنَى.",source:"صحيح مسلم",target:3},
 {id:"d2",category:"أدعية",text:"رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ.",source:"سورة البقرة: 201",target:3},
 {id:"d3",category:"أدعية",text:"اللَّهُمَّ اغْفِرْ لِي وَارْحَمْنِي وَاهْدِنِي وَعَافِنِي وَارْزُقْنِي.",source:"صحيح مسلم",target:3},
@@ -253,6 +292,15 @@ try {
 } catch {
   localCounts = {};
 }
+
+/* إعدادات مواقيت الصلاة */
+let prayersList = [];
+let locationLabel = "لم يتم تحديد المدينة";
+let prayerTimezone = Intl.DateTimeFormat().resolvedOptions().timeZone;
+let prayerLocationSource = null;
+let prayerDateKey = "";
+let locationRequestInProgress = false;
+let prayerDataLoaded = false;
 
 function showToast(message) {
   const box = document.getElementById("toastBox");
@@ -444,53 +492,117 @@ function renderTasbeehTab(list) {
   list.appendChild(box);
 }
 
-const FALLBACK_PRAYERS = [
-  {name:"الفجر",time:"05:55"},
-  {name:"الظهر",time:"11:50"},
-  {name:"العصر",time:"14:20"},
-  {name:"المغرب",time:"16:35"},
-  {name:"العشاء",time:"18:05"}
-];
-let prayersList = [...FALLBACK_PRAYERS];
-let locationLabel = "الموقع الافتراضي";
+/* تحويل الوقت إلى دقائق حسب المنطقة الزمنية */
+function getCurrentMinutesInTimezone(timeZone) {
+  try {
+    const parts = new Intl.DateTimeFormat("en-GB",{
+      timeZone,
+      hour:"2-digit",
+      minute:"2-digit",
+      hourCycle:"h23"
+    }).formatToParts(new Date());
+
+    const hour = Number(parts.find(p=>p.type==="hour")?.value);
+    const minute = Number(parts.find(p=>p.type==="minute")?.value);
+    return hour*60+minute;
+  } catch {
+    return new Date().getHours()*60+new Date().getMinutes();
+  }
+}
+
+function getPrayerDateKey(timeZone) {
+  try {
+    const parts = new Intl.DateTimeFormat("en-CA",{
+      timeZone,
+      year:"numeric",
+      month:"2-digit",
+      day:"2-digit"
+    }).formatToParts(new Date());
+
+    const get = type=>parts.find(p=>p.type===type)?.value;
+    return `${get("year")}-${get("month")}-${get("day")}`;
+  } catch {
+    const now = new Date();
+    return `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,"0")}-${String(now.getDate()).padStart(2,"0")}`;
+  }
+}
 
 function renderPrayersTab(list) {
-  const now = new Date();
-  const nowMins = now.getHours()*60+now.getMinutes();
-  let nextIndex = prayersList.findIndex(p=>{
-    const [h,m]=p.time.split(":").map(Number);
-    return h*60+m>=nowMins;
-  });
-
   const card = document.createElement("div");
   card.className = "zekr-card";
 
   const heading = document.createElement("div");
   heading.className = "prayer-header-row";
+
   const title = document.createElement("h3");
   title.textContent = "مواقيت الصلاة اليوم";
   title.style.color = "var(--accent-burgundy)";
+
   const location = document.createElement("span");
   location.className = "prayer-location-badge";
   location.textContent = locationLabel;
+
   heading.append(title,location);
+
+  if (!prayerDataLoaded || !prayersList.length) {
+    const message = document.createElement("p");
+    message.style.color = "var(--text-muted)";
+    message.style.marginTop = "10px";
+    message.textContent = "حدّد موقعك أو اختر مدينتك لعرض مواقيت الصلاة الصحيحة.";
+
+    const actions = document.createElement("div");
+    actions.className = "prayer-actions";
+
+    const choose = document.createElement("button");
+    choose.className = "btn-primary";
+    choose.textContent = "تحديد الموقع أو المدينة";
+    choose.onclick = openLocationModal;
+
+    actions.appendChild(choose);
+    card.append(heading,message,actions);
+    list.appendChild(card);
+    return;
+  }
+
+  const nowMins = getCurrentMinutesInTimezone(prayerTimezone);
+  let nextIndex = prayersList.findIndex(p=>{
+    const [h,m]=p.time.split(":").map(Number);
+    return h*60+m>=nowMins;
+  });
+
+  const nextIsTomorrow = nextIndex === -1;
+  if (nextIsTomorrow) nextIndex = 0;
 
   const rows = document.createElement("div");
   rows.className = "prayer-list";
+
   prayersList.forEach((prayer,index)=>{
     const row = document.createElement("div");
     row.className = "prayer-row" + (index===nextIndex?" next":"");
+
     const name = document.createElement("span");
     name.className = "prayer-name";
-    name.textContent = prayer.name+(index===nextIndex?" (القادمة)":"");
+    name.textContent = prayer.name+
+      (index===nextIndex?(nextIsTomorrow?" (القادمة غداً)":" (القادمة)"):"");
+
     const time = document.createElement("span");
     time.className = "prayer-time";
     time.textContent = prayer.time;
+
     row.append(name,time);
     rows.appendChild(row);
   });
 
-  card.append(heading,rows);
+  const actions = document.createElement("div");
+  actions.className = "prayer-actions";
+
+  const changeLocation = document.createElement("button");
+  changeLocation.className = "btn-outline";
+  changeLocation.textContent = "تغيير الموقع أو المدينة";
+  changeLocation.onclick = openLocationModal;
+
+  actions.appendChild(changeLocation);
+  card.append(heading,rows,actions);
   list.appendChild(card);
 }
 
@@ -644,6 +756,7 @@ window.saveZekr = async function() {
     activeCategory = category;
     closeZekrModal();
     renderTabs();
+    renderAzkar();
     showToast(wasEditing ? "تم تحديث الذكر" : "تمت إضافة الذكر");
   } catch(error) {
     console.error(error);
@@ -651,63 +764,258 @@ window.saveZekr = async function() {
   }
 };
 
+/* لوحة الموقع */
+function openLocationModal() {
+  document.getElementById("locationModal").classList.add("open");
+  document.getElementById("locationStatus").textContent = "";
+}
+function closeLocationModal() {
+  document.getElementById("locationModal").classList.remove("open");
+}
+function showCityForm() {
+  document.getElementById("cityForm").hidden = false;
+  document.getElementById("locationStatus").textContent = "";
+}
+function hideCityForm() {
+  document.getElementById("cityForm").hidden = true;
+  document.getElementById("locationStatus").textContent = "";
+}
+window.closeLocationModal = closeLocationModal;
+window.showCityForm = showCityForm;
+window.hideCityForm = hideCityForm;
+
 function normalizeTime(raw) {
-  const match = String(raw||"").match(/(\d{1,2}:\d{2})/);
-  if (!match) return "00:00";
-  const [h,m] = match[1].split(":");
-  return `${String(Number(h)).padStart(2,"0")}:${m}`;
+  const match = String(raw||"").match(/(\d{1,2}):(\d{2})/);
+  if (!match) throw new Error("Invalid prayer time");
+  const hour = Number(match[1]);
+  const minute = Number(match[2]);
+  if (hour>23 || minute>59) throw new Error("Invalid prayer time");
+  return `${String(hour).padStart(2,"0")}:${String(minute).padStart(2,"0")}`;
 }
 
-async function fetchPrayers(lat,lon) {
-  const now = new Date();
-  const dd = String(now.getDate()).padStart(2,"0");
-  const mm = String(now.getMonth()+1).padStart(2,"0");
-  const yyyy = now.getFullYear();
-  const url = `https://api.aladhan.com/v1/timings/${dd}-${mm}-${yyyy}?latitude=${lat}&longitude=${lon}&method=2`;
-  const response = await fetch(url);
-  if (!response.ok) throw new Error("Prayer API error");
-  const result = await response.json();
-  const timings = result?.data?.timings;
-  if (!timings) throw new Error("No timings");
+function applyPrayerResult(result,label) {
+  if (result?.code !== 200 || !result?.data?.timings) {
+    throw new Error("Prayer timings unavailable");
+  }
 
-  prayersList = [
+  const timings = result.data.timings;
+  const nextPrayers = [
     {name:"الفجر",time:normalizeTime(timings.Fajr)},
     {name:"الظهر",time:normalizeTime(timings.Dhuhr)},
     {name:"العصر",time:normalizeTime(timings.Asr)},
     {name:"المغرب",time:normalizeTime(timings.Maghrib)},
     {name:"العشاء",time:normalizeTime(timings.Isha)}
   ];
-  locationLabel = result.data.meta?.timezone || "حسب موقعك";
-  if (activeCategory==="الصلوات") renderAzkar();
+
+  prayersList = nextPrayers;
+  locationLabel = label || result.data.meta?.timezone || "حسب موقعك";
+  prayerTimezone = result.data.meta?.timezone || Intl.DateTimeFormat().resolvedOptions().timeZone;
+  prayerDateKey = getPrayerDateKey(prayerTimezone);
+  prayerDataLoaded = true;
+  renderAzkar();
 }
 
-function autoDetectLocation() {
-  if (!navigator.geolocation) return;
+async function fetchPrayers(lat,lon) {
+  const date = new Date();
+  const dateString =
+    `${String(date.getDate()).padStart(2,"0")}-`+
+    `${String(date.getMonth()+1).padStart(2,"0")}-`+
+    `${date.getFullYear()}`;
+
+  const url =
+    `https://api.aladhan.com/v1/timings/${dateString}`+
+    `?latitude=${encodeURIComponent(lat)}`+
+    `&longitude=${encodeURIComponent(lon)}`+
+    `&method=2&school=0`;
+
+  const response = await fetch(url);
+  if (!response.ok) throw new Error("Prayer API error");
+
+  const result = await response.json();
+  applyPrayerResult(result,"حسب موقعك");
+}
+
+async function fetchCityPrayers() {
+  const city = document.getElementById("cityInput").value.trim();
+  const country = document.getElementById("countryInput").value.trim();
+  const status = document.getElementById("locationStatus");
+  const button = document.getElementById("citySubmitButton");
+
+  if (!city || !country) {
+    status.textContent = "اكتب اسم المدينة والدولة أولاً.";
+    return;
+  }
+
+  button.disabled = true;
+  button.textContent = "جاري جلب المواقيت...";
+  status.textContent = "يرجى الانتظار...";
+
+  try {
+    const now = new Date();
+    const dateString =
+      `${String(now.getDate()).padStart(2,"0")}-`+
+      `${String(now.getMonth()+1).padStart(2,"0")}-`+
+      `${now.getFullYear()}`;
+
+    const url =
+      `https://api.aladhan.com/v1/timingsByCity/${dateString}`+
+      `?city=${encodeURIComponent(city)}`+
+      `&country=${encodeURIComponent(country)}`+
+      `&method=2&school=0`;
+
+    const response = await fetch(url);
+    if (!response.ok) throw new Error("City request failed");
+
+    const result = await response.json();
+    applyPrayerResult(result,`${city}، ${country}`);
+
+    prayerLocationSource = {type:"city",city,country};
+    closeLocationModal();
+    hideCityForm();
+    showToast("تم تحديث مواقيت الصلاة");
+  } catch(error) {
+    console.error(error);
+    status.textContent = "لم نتمكن من العثور على مواقيت هذه المدينة. تأكد من كتابة اسم المدينة والدولة.";
+  } finally {
+    button.disabled = false;
+    button.textContent = "عرض المواقيت";
+  }
+}
+window.fetchCityPrayers = fetchCityPrayers;
+
+function requestUserLocation() {
+  if (locationRequestInProgress) return;
+
+  const status = document.getElementById("locationStatus");
+  const button = document.getElementById("locationButton");
+
+  if (!navigator.geolocation) {
+    status.textContent = "المتصفح لا يدعم تحديد الموقع. يمكنك اختيار المدينة يدوياً.";
+    return;
+  }
+
+  if (!window.isSecureContext) {
+    status.textContent = "تحديد الموقع يحتاج إلى اتصال آمن HTTPS. افتح نسخة الموقع المنشورة على GitHub Pages.";
+    return;
+  }
+
+  locationRequestInProgress = true;
+  button.disabled = true;
+  button.textContent = "جارٍ تحديد الموقع...";
+  status.textContent = "يرجى السماح للموقع بالوصول إلى موقعك عند ظهور طلب الجهاز.";
+
   navigator.geolocation.getCurrentPosition(async position=>{
     try {
-      await fetchPrayers(position.coords.latitude,position.coords.longitude);
+      await fetchPrayers(
+        position.coords.latitude,
+        position.coords.longitude
+      );
+
+      /* الإحداثيات تبقى في الذاكرة فقط ولا تُحفظ في التخزين المحلي */
+      prayerLocationSource = {
+        type:"coordinates",
+        lat:position.coords.latitude,
+        lon:position.coords.longitude
+      };
+
+      closeLocationModal();
+      showToast("تم تحديد موقعك وتحديث المواقيت");
     } catch(error) {
       console.error(error);
+      status.textContent = "تم تحديد الموقع، لكن تعذر جلب المواقيت. حاول مجدداً أو اختر المدينة يدوياً.";
+    } finally {
+      locationRequestInProgress = false;
+      button.disabled = false;
+      button.textContent = "تحديد موقعي";
     }
-  },()=>{}, {enableHighAccuracy:false,timeout:8000,maximumAge:3600000});
+  },error=>{
+    console.error(error);
+    locationRequestInProgress = false;
+    button.disabled = false;
+    button.textContent = "تحديد موقعي";
+
+    if (error.code === error.PERMISSION_DENIED) {
+      status.textContent =
+        "إذن الموقع مرفوض. فعّل إذن الموقع لوِصال من إعدادات المتصفح أو الجهاز، أو اختر المدينة يدوياً.";
+    } else if (error.code === error.POSITION_UNAVAILABLE) {
+      status.textContent =
+        "تعذر تحديد موقعك حالياً. تحقق من إعدادات الموقع أو اختر المدينة يدوياً.";
+    } else if (error.code === error.TIMEOUT) {
+      status.textContent =
+        "استغرق تحديد الموقع وقتاً طويلاً. حاول مرة أخرى أو اختر المدينة يدوياً.";
+    } else {
+      status.textContent =
+        "حدث خطأ أثناء تحديد الموقع. يمكنك اختيار المدينة يدوياً.";
+    }
+  },{
+    enableHighAccuracy:false,
+    timeout:15000,
+    maximumAge:300000
+  });
+}
+window.requestUserLocation = requestUserLocation;
+
+/* تحديث المواقيت عند تغير التاريخ في مدينة المستخدم */
+async function refreshPrayersIfNewDay() {
+  if (!prayerDataLoaded || !prayerLocationSource) return;
+
+  const currentDateKey = getPrayerDateKey(prayerTimezone);
+  if (currentDateKey === prayerDateKey) return;
+
+  try {
+    if (prayerLocationSource.type === "coordinates") {
+      await fetchPrayers(
+        prayerLocationSource.lat,
+        prayerLocationSource.lon
+      );
+    } else if (prayerLocationSource.type === "city") {
+      const {city,country} = prayerLocationSource;
+      const now = new Date();
+      const dateString =
+        `${String(now.getDate()).padStart(2,"0")}-`+
+        `${String(now.getMonth()+1).padStart(2,"0")}-`+
+        `${now.getFullYear()}`;
+
+      const url =
+        `https://api.aladhan.com/v1/timingsByCity/${dateString}`+
+        `?city=${encodeURIComponent(city)}`+
+        `&country=${encodeURIComponent(country)}`+
+        `&method=2&school=0`;
+
+      const response = await fetch(url);
+      if (!response.ok) throw new Error("Prayer refresh failed");
+
+      const result = await response.json();
+      applyPrayerResult(result,`${city}، ${country}`);
+    }
+  } catch(error) {
+    console.error("Prayer refresh error:",error);
+  }
 }
 
+/* تشغيل الصفحة */
 renderTabs();
 renderAzkar();
 syncOwnerUI();
-autoDetectLocation();
 
-setInterval(()=>{
-  if (activeCategory==="الصلوات") renderAzkar();
-},60000);
-
+/* إظهار لوحة الموقع تلقائياً بعد شاشة البداية */
 setTimeout(()=>{
   const splash = document.getElementById("wisal-splash-screen");
   if (splash) {
     splash.classList.add("hide");
     setTimeout(()=>splash.remove(),450);
   }
+
+  openLocationModal();
 },1100);
+
+setInterval(()=>{
+  refreshPrayersIfNewDay();
+
+  if (activeCategory==="الصلوات") {
+    renderAzkar();
+  }
+},60000);
 
 if ("serviceWorker" in navigator) {
   window.addEventListener("load",()=>{
