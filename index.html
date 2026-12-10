@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -103,6 +104,94 @@ body:not(.owner-unlocked) .owner-only{display:none!important}
 .toast.show{display:block}
 .sync-status{text-align:center;color:var(--text-muted);font-size:.85rem;margin:0 0 12px}
 [hidden]{display:none!important}
+
+/* الصفحة الرئيسية */
+.home-dashboard{
+  display:block;
+  animation:homeFade .35s ease;
+}
+.home-welcome{
+  background:linear-gradient(135deg,#5c1123,#420b18);
+  color:#fffaf0;
+  border-radius:20px;
+  padding:25px 20px;
+  margin-bottom:18px;
+  box-shadow:0 5px 16px rgba(66,11,24,.12);
+}
+.home-welcome h2{
+  font-family:'Amiri',serif;
+  font-size:2rem;
+  margin-bottom:5px;
+}
+.home-welcome p{
+  color:#f3dfd0;
+  font-size:.98rem;
+}
+.home-section-title{
+  color:var(--accent-burgundy);
+  font-family:'Amiri',serif;
+  font-size:1.45rem;
+  margin:20px 2px 12px;
+}
+.home-grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:12px;
+}
+.home-card{
+  background:var(--bg-card);
+  border:1px solid var(--border-soft);
+  border-radius:16px;
+  padding:18px 12px;
+  min-height:112px;
+  text-align:center;
+  color:var(--accent-burgundy);
+  box-shadow:0 2px 8px rgba(92,17,35,.05);
+}
+.home-card:active{transform:scale(.98)}
+.home-card-icon{
+  display:block;
+  font-size:1.8rem;
+  margin-bottom:5px;
+}
+.home-card-title{
+  display:block;
+  font-size:1.05rem;
+  font-weight:700;
+}
+.home-card-description{
+  display:block;
+  color:var(--text-muted);
+  font-size:.82rem;
+  margin-top:3px;
+}
+.home-quote{
+  margin-top:18px;
+  padding:17px;
+  border-radius:16px;
+  background:var(--accent-soft);
+  border:1px solid var(--border-soft);
+  text-align:center;
+  color:var(--accent-burgundy);
+  font-family:'Amiri',serif;
+  font-size:1.25rem;
+}
+.home-quote small{
+  display:block;
+  font-family:'Tajawal',sans-serif;
+  font-size:.8rem;
+  color:var(--text-muted);
+  margin-top:5px;
+}
+.home-button{margin-bottom:14px}
+@keyframes homeFade{
+  from{opacity:0;transform:translateY(8px)}
+  to{opacity:1;transform:translateY(0)}
+}
+@media(max-width:380px){
+  .home-grid{gap:9px}
+  .home-card{padding:15px 8px}
+}
 </style>
 </head>
 
@@ -143,8 +232,68 @@ body:not(.owner-unlocked) .owner-only{display:none!important}
 
 <main class="container">
   <div class="sync-status" id="syncStatus">جاري الاتصال...</div>
-  <div class="tabs" id="categoryTabs"></div>
-  <div id="azkarList"></div>
+
+  <!-- الصفحة الرئيسية -->
+  <section id="homeDashboard" class="home-dashboard">
+    <div class="home-welcome">
+      <h2>أهلاً بك في وِصال</h2>
+      <p>مساحتك اليومية للأذكار والأدعية والعبادة.</p>
+    </div>
+
+    <h3 class="home-section-title">ماذا تريد أن تقرأ اليوم؟</h3>
+
+    <div class="home-grid">
+      <button class="home-card" onclick="openCategory('الصباح')">
+        <span class="home-card-icon">🌅</span>
+        <span class="home-card-title">أذكار الصباح</span>
+        <span class="home-card-description">ابدأ يومك بذكر الله</span>
+      </button>
+
+      <button class="home-card" onclick="openCategory('المساء')">
+        <span class="home-card-icon">🌙</span>
+        <span class="home-card-title">أذكار المساء</span>
+        <span class="home-card-description">اختم يومك بالذكر</span>
+      </button>
+
+      <button class="home-card" onclick="openCategory('قبل النوم')">
+        <span class="home-card-icon">🛏️</span>
+        <span class="home-card-title">أذكار النوم</span>
+        <span class="home-card-description">أذكار ما قبل النوم</span>
+      </button>
+
+      <button class="home-card" onclick="openCategory('أدعية')">
+        <span class="home-card-icon">📖</span>
+        <span class="home-card-title">الأدعية</span>
+        <span class="home-card-description">أدعية من القرآن والسنة</span>
+      </button>
+
+      <button class="home-card" onclick="openCategory('السبحة')">
+        <span class="home-card-icon">📿</span>
+        <span class="home-card-title">السبحة</span>
+        <span class="home-card-description">سبّح واستغفر</span>
+      </button>
+
+      <button class="home-card" onclick="openCategory('الصلوات')">
+        <span class="home-card-icon">🕌</span>
+        <span class="home-card-title">مواقيت الصلاة</span>
+        <span class="home-card-description">اعرف مواقيت مدينتك</span>
+      </button>
+    </div>
+
+    <div class="home-quote">
+      ﴿ أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ ﴾
+      <small>سورة الرعد — الآية 28</small>
+    </div>
+  </section>
+
+  <!-- أقسام الموقع الحالية -->
+  <section id="contentView" hidden>
+    <button class="btn-outline home-button" type="button" onclick="goHome()">
+      ← العودة إلى الرئيسية
+    </button>
+    <div class="tabs" id="categoryTabs"></div>
+    <div id="azkarList"></div>
+  </section>
 </main>
 
 <div class="modal-backdrop" id="zekrModal">
@@ -183,7 +332,6 @@ body:not(.owner-unlocked) .owner-only{display:none!important}
   </div>
 </div>
 
-<!-- لوحة الموقع التي تظهر تلقائياً عند فتح الموقع -->
 <div class="modal-backdrop" id="locationModal">
   <div class="modal">
     <h3>مرحباً بك في وِصال</h3>
@@ -264,7 +412,7 @@ const DEFAULT_AZKAR = [
 {id:"s2",category:"قبل النوم",text:"سورة الإخلاص: قُلْ هُوَ اللَّهُ أَحَدٌ ۝ اللَّهُ الصَّمَدُ ۝ لَمْ يَلِدْ وَلَمْ يُولَدْ ۝ وَلَمْ يَكُنْ لَهُ كُفُوًا أَحَدٌ.",source:"القرآن الكريم / صحيح البخاري",target:3},
 {id:"s3",category:"قبل النوم",text:"سورة الفلق: قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ ۝ مِنْ شَرِّ مَا خَلَقَ ۝ وَمِنْ شَرِّ غَاسِقٍ إِذَا وَقَبَ ۝ وَمِنْ شَرِّ النَّفَّاثَاتِ فِي الْعُقَدِ ۝ وَمِنْ شَرِّ حَاسِدٍ إِذَا حَسَدَ.",source:"القرآن الكريم / صحيح البخاري",target:3},
 {id:"s4",category:"قبل النوم",text:"سورة الناس: قُلْ أَعُوذُ بِرَبِّ النَّاسِ ۝ مَلِكِ النَّاسِ ۝ إِلَهِ النَّاسِ ۝ مِنْ شَرِّ الْوَسْوَاسِ الْخَنَّاسِ ۝ الَّذِي يُوَسْوِسُ فِي صُدُورِ النَّاسِ ۝ مِنَ الْجِنَّةِ وَالنَّاسِ.",source:"القرآن الكريم / صحيح البخاري",target:3},
-{id:"s5",category:"قبل النوم",text:"﴿ اللَّهُ لَا إِلَهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ لَا تَأْخُذُهُ سِنَةٌ وَلَا نَوْمٌ لَهُ مَا فِي السَّمَاوَاتِ وَمَا فِي الْأَرْضِ مَنْ ذَا الَّذِي يَشْفَعُ عِنْدَهُ إِلَّا بِإِذْنِهِ يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ وَلَا يُحِيطُونَ بِشَيْءٍ مِنْ عِلْمِهِ إِلَّا بِمَا شَاءَ وَسِعَ كُرْسِيُّهُ السَّمَاوَاتَ وَالْأَرْضَ وَلاَ يَؤُودُهُ حِفْظُهُمَا وَهُوَ الْعَلِيُّ الْعَظِيمُ ﴾ [البقرة: 255]",source:"سورة البقرة: 255",target:1},
+{id:"s5",category:"قبل النوم",text:"﴿ اللَّهُ لَا إِلَهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ لَا تَأْخُذُهُ سِنَةٌ وَلَا نَوْمٌ لَهُ مَا فِي السَّمَاوَاتِ وَمَا فِي الْأَرْضِ مَنْ ذَا الَّذِي يَشْفَعُ عِنْدَهُ إِلَّا بِإِذْنِهِ يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ وَلَا يُحِيطُونَ بِشَيْءٍ مِنْ عِلْمِهِ إِلَّا بِمَا شَاءَ وَسِعَ كُرْسِيُّهُ السَّمَاوَاتِ وَالْأَرْضَ وَلاَ يَؤُودُهُ حِفْظُهُمَا وَهُوَ الْعَلِيُّ الْعَظِيمُ ﴾ [البقرة: 255]",source:"سورة البقرة: 255",target:1},
 {id:"d1",category:"أدعية",text:"اللَّهُمَّ إِنِّي أَسْأَلُكَ الْهُدَى وَالتُّقَى وَالْعَفَافَ وَالْغِنَى.",source:"صحيح مسلم",target:3},
 {id:"d2",category:"أدعية",text:"رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ.",source:"سورة البقرة: 201",target:3},
 {id:"d3",category:"أدعية",text:"اللَّهُمَّ اغْفِرْ لِي وَارْحَمْنِي وَاهْدِنِي وَعَافِنِي وَارْزُقْنِي.",source:"صحيح مسلم",target:3},
@@ -425,6 +573,26 @@ async function maybeSeedDefaults() {
     seedingDefaults = false;
   }
 }
+
+/* التنقل بين الرئيسية وأقسام الموقع */
+window.openCategory = function(category) {
+  activeCategory = category;
+
+  document.getElementById("homeDashboard").hidden = true;
+  document.getElementById("contentView").hidden = false;
+
+  renderTabs();
+  renderAzkar();
+
+  window.scrollTo({top:0,behavior:"smooth"});
+};
+
+window.goHome = function() {
+  document.getElementById("contentView").hidden = true;
+  document.getElementById("homeDashboard").hidden = false;
+
+  window.scrollTo({top:0,behavior:"smooth"});
+};
 
 function renderTabs() {
   const tabs = document.getElementById("categoryTabs");
