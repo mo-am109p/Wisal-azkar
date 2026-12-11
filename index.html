@@ -102,6 +102,40 @@ body:not(.owner-unlocked) .owner-only{display:none!important}
 .home-quote{margin-top:18px;padding:17px;border-radius:16px;background:var(--accent-soft);border:1px solid var(--border-soft);text-align:center;color:var(--accent-burgundy);font-family:'Amiri',serif;font-size:1.25rem}
 .home-quote small{display:block;font-family:'Tajawal',sans-serif;font-size:.8rem;color:var(--text-muted);margin-top:5px}
 .home-button{margin-bottom:14px}
+
+/* قسم القبلة */
+.qibla-card{background:var(--bg-card);border:1px solid var(--border-soft);border-radius:18px;padding:20px;text-align:center;margin-bottom:14px}
+.qibla-card h3{font-family:'Amiri',serif;color:var(--accent-burgundy);font-size:1.65rem}
+.qibla-description{color:var(--text-muted);font-size:.9rem;margin:6px 0 16px}
+.qibla-compass{width:240px;height:240px;max-width:75vw;max-height:75vw;margin:12px auto 18px;border:7px solid var(--border-soft);border-radius:50%;position:relative;background:var(--bg-cream);display:flex;align-items:center;justify-content:center}
+.qibla-compass:before{content:"";position:absolute;inset:9px;border:1px dashed var(--border-soft);border-radius:50%}
+.qibla-north{position:absolute;top:10px;left:50%;transform:translateX(-50%);font-weight:800;color:var(--text-muted);font-size:1rem}
+.qibla-south{position:absolute;bottom:10px;left:50%;transform:translateX(-50%);font-weight:700;color:var(--text-muted)}
+.qibla-east{position:absolute;right:13px;top:50%;transform:translateY(-50%);color:var(--text-muted)}
+.qibla-west{position:absolute;left:13px;top:50%;transform:translateY(-50%);color:var(--text-muted)}
+.qibla-needle-wrap{width:100%;height:100%;position:absolute;inset:0;display:flex;align-items:center;justify-content:center;transition:transform .25s ease}
+.qibla-needle{width:0;height:0;border-left:12px solid transparent;border-right:12px solid transparent;border-bottom:82px solid var(--accent-burgundy);position:absolute;top:28px;filter:drop-shadow(0 2px 2px #0002)}
+.qibla-center{width:18px;height:18px;border-radius:50%;background:var(--accent-burgundy);border:3px solid var(--bg-card);z-index:2}
+.qibla-angle{font-size:2rem;font-weight:800;color:var(--accent-burgundy);direction:ltr}
+.qibla-status{color:var(--text-muted);font-size:.9rem;margin:8px 0;min-height:26px}
+.qibla-colors{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:15px 0}
+.qibla-color{width:38px;height:38px;border-radius:50%;border:3px solid var(--border-soft);padding:0}
+.qibla-color.selected{outline:3px solid var(--accent-burgundy);outline-offset:3px}
+.qibla-color.black{background:#202020}
+.qibla-color.burgundy{background:#5c1123}
+.qibla-color.gold{background:#c39a43}
+.qibla-color.cream{background:#f6ebd9}
+.qibla-card.theme-black{--qibla-color:#202020;--qibla-bg:#e8e8e8;--qibla-border:#c8c8c8}
+.qibla-card.theme-burgundy{--qibla-color:#5c1123;--qibla-bg:#f6ebd9;--qibla-border:#e2cfb2}
+.qibla-card.theme-gold{--qibla-color:#a77b25;--qibla-bg:#fbf3df;--qibla-border:#dfc88f}
+.qibla-card.theme-cream{--qibla-color:#8b6d45;--qibla-bg:#fffaf0;--qibla-border:#e2cfb2}
+.qibla-card[class*="theme-"] .qibla-compass{background:var(--qibla-bg);border-color:var(--qibla-border)}
+.qibla-card[class*="theme-"] .qibla-needle{border-bottom-color:var(--qibla-color)}
+.qibla-card[class*="theme-"] .qibla-center{background:var(--qibla-color)}
+.qibla-card[class*="theme-"] .qibla-angle,.qibla-card[class*="theme-"] h3{color:var(--qibla-color)}
+.qibla-card[class*="theme-"] .qibla-compass:before{border-color:var(--qibla-border)}
+.qibla-card[class*="theme-"] .qibla-color.selected{outline-color:var(--qibla-color)}
+.qibla-actions{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:12px}
 @keyframes homeFade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
 @media(max-width:380px){.home-grid{gap:9px}.home-card{padding:15px 8px}.next-prayer-timer{font-size:1.9rem}.prayer-countdown-item{font-size:.73rem}}
 </style>
@@ -157,6 +191,7 @@ body:not(.owner-unlocked) .owner-only{display:none!important}
 <button class="home-card" onclick="openCategory('أدعية')"><span class="home-card-icon">📖</span><span class="home-card-title">الأدعية</span><span class="home-card-description">أدعية من القرآن والسنة</span></button>
 <button class="home-card" onclick="openCategory('السبحة')"><span class="home-card-icon">📿</span><span class="home-card-title">السبحة</span><span class="home-card-description">سبّح واستغفر</span></button>
 <button class="home-card" onclick="openCategory('الصلوات')"><span class="home-card-icon">🕌</span><span class="home-card-title">مواقيت الصلاة</span><span class="home-card-description">اعرف مواقيت مدينتك</span></button>
+<button class="home-card" onclick="openCategory('القبلة')"><span class="home-card-icon">🧭</span><span class="home-card-title">اتجاه القبلة</span><span class="home-card-description">اعرف اتجاه الكعبة</span></button>
 </div>
 <div class="home-quote">﴿ أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ ﴾<small>سورة الرعد — الآية 28</small></div>
 </section>
@@ -227,7 +262,7 @@ const OWNER_EMAIL="mohammedalokla35@gmail.com";
 const app=initializeApp(firebaseConfig);
 const auth=getAuth(app);
 const db=getFirestore(app);
-const CATEGORIES=["الصباح","المساء","قبل النوم","أدعية","السبحة","الصلوات"];
+const CATEGORIES=["الصباح","المساء","قبل النوم","أدعية","السبحة","الصلوات","القبلة"];
 const TASBEEH_PHRASES=["سُبْحَانَ اللَّهِ","الْحَمْدُ لِلَّهِ","اللَّهُ أَكْبَرُ","أَسْتَغْفِرُ اللَّهَ"];
 
 const DEFAULT_AZKAR=[
@@ -264,6 +299,14 @@ let prayersList=[],locationLabel="لم يتم تحديد المدينة";
 let prayerTimezone=Intl.DateTimeFormat().resolvedOptions().timeZone;
 let prayerLocationSource=null,prayerDateKey="",locationRequestInProgress=false,prayerDataLoaded=false;
 
+/* متغيرات القبلة */
+const KAABA_LAT=21.4225;
+const KAABA_LON=39.8262;
+let qiblaBearing=null;
+let deviceHeading=null;
+let qiblaOrientationHandler=null;
+let qiblaTheme=localStorage.getItem("wisal_qibla_theme")||"burgundy";
+
 function showToast(message){
 const box=document.getElementById("toastBox");box.textContent=message;box.classList.add("show");
 clearTimeout(showToast.timer);showToast.timer=setTimeout(()=>box.classList.remove("show"),2800);
@@ -291,13 +334,9 @@ catch(error){console.error(error);showToast("تعذر الدخول. تحقق م�
 finally{button.disabled=false;button.textContent="دخول";}
 };
 
-/* التحقق من حساب المالك */
 onAuthStateChanged(auth,async user=>{
 if(user&&user.email!==OWNER_EMAIL){await signOut(auth);return;}
-currentUser=user;
-syncOwnerUI();
-renderAzkar();
-await maybeSeedDefaults();
+currentUser=user;syncOwnerUI();renderAzkar();await maybeSeedDefaults();
 });
 
 onSnapshot(collection(db,"azkar"),async snapshot=>{
@@ -322,11 +361,16 @@ finally{seedingDefaults=false;}
 }
 
 window.openCategory=function(category){
-activeCategory=category;document.getElementById("homeDashboard").hidden=true;document.getElementById("contentView").hidden=false;
+activeCategory=category;
+document.getElementById("homeDashboard").hidden=true;
+document.getElementById("contentView").hidden=false;
 renderTabs();renderAzkar();window.scrollTo({top:0,behavior:"smooth"});
 };
 window.goHome=function(){
-document.getElementById("contentView").hidden=true;document.getElementById("homeDashboard").hidden=false;window.scrollTo({top:0,behavior:"smooth"});
+stopQiblaCompass();
+document.getElementById("contentView").hidden=true;
+document.getElementById("homeDashboard").hidden=false;
+window.scrollTo({top:0,behavior:"smooth"});
 };
 function renderTabs(){
 const tabs=document.getElementById("categoryTabs");tabs.innerHTML="";
@@ -470,10 +514,136 @@ card.append(heading,countdown,rows,actions);list.appendChild(card);
 updatePrayerCountdown();updatePrayerRowCountdowns();
 }
 
+/* حساب اتجاه القبلة */
+function calculateQiblaBearing(lat,lon){
+const toRad=value=>value*Math.PI/180;
+const kaabaLat=toRad(KAABA_LAT),kaabaLon=toRad(KAABA_LON);
+const userLat=toRad(lat),userLon=toRad(lon);
+const deltaLon=kaabaLon-userLon;
+const y=Math.sin(deltaLon);
+const x=Math.cos(userLat)*Math.tan(kaabaLat)-Math.sin(userLat)*Math.cos(deltaLon);
+return(Math.atan2(y,x)*180/Math.PI+360)%360;
+}
+function renderQiblaTab(list){
+stopQiblaCompass();
+const card=document.createElement("div");card.className="qibla-card theme-"+qiblaTheme;
+const title=document.createElement("h3");title.textContent="اتجاه القبلة";
+const desc=document.createElement("p");desc.className="qibla-description";desc.textContent="حدد موقعك لمعرفة زاوية اتجاه الكعبة المشرفة من الشمال.";
+const compass=document.createElement("div");compass.className="qibla-compass";
+compass.innerHTML=`
+<span class="qibla-north">شمال</span>
+<span class="qibla-south">جنوب</span>
+<span class="qibla-east">شرق</span>
+<span class="qibla-west">غرب</span>
+<div class="qibla-needle-wrap" id="qiblaNeedleWrap"><div class="qibla-needle"></div></div>
+<div class="qibla-center"></div>`;
+const angle=document.createElement("div");angle.className="qibla-angle";angle.id="qiblaAngle";
+angle.textContent=qiblaBearing===null?"—°":qiblaBearing.toFixed(1)+"°";
+const status=document.createElement("p");status.className="qibla-status";status.id="qiblaStatus";
+status.textContent=qiblaBearing===null?"لم يتم تحديد الموقع بعد.":"الزاوية محسوبة من اتجاه الشمال.";
+const colors=document.createElement("div");colors.className="qibla-colors";
+const colorOptions=[["black","أسود"],["burgundy","عنابي"],["gold","ذهبي"],["cream","سكري"]];
+colorOptions.forEach(([value,label])=>{
+const btn=document.createElement("button");btn.type="button";
+btn.className="qibla-color "+value+(qiblaTheme===value?" selected":"");
+btn.title=label;btn.setAttribute("aria-label","لون "+label);
+btn.onclick=()=>{qiblaTheme=value;localStorage.setItem("wisal_qibla_theme",value);renderAzkar();};
+colors.appendChild(btn);
+});
+const actions=document.createElement("div");actions.className="qibla-actions";
+const locate=document.createElement("button");locate.className="btn-primary";locate.textContent="تحديد موقعي وحساب القبلة";
+locate.onclick=requestQiblaLocation;
+const compassButton=document.createElement("button");compassButton.className="btn-outline";compassButton.textContent="تشغيل البوصلة";
+compassButton.onclick=startQiblaCompass;
+actions.append(locate,compassButton);
+const note=document.createElement("p");note.className="location-note";
+note.textContent="ملاحظة: دقة البوصلة تعتمد على مستشعر جهازك، وقد تتأثر بالمغناطيس والأجهزة القريبة. إذا لم تعمل البوصلة، استخدم الزاوية الرقمية كاتجاه محسوب من الشمال.";
+card.append(title,desc,compass,angle,status,colors,actions,note);
+list.appendChild(card);
+if(qiblaBearing!==null)updateQiblaDisplay();
+}
+function updateQiblaDisplay(){
+const angle=document.getElementById("qiblaAngle");
+const status=document.getElementById("qiblaStatus");
+const needle=document.getElementById("qiblaNeedleWrap");
+if(angle&&qiblaBearing!==null)angle.textContent=qiblaBearing.toFixed(1)+"°";
+if(needle){
+const rotation=deviceHeading===null?qiblaBearing:qiblaBearing-deviceHeading;
+needle.style.transform=`rotate(${rotation}deg)`;
+}
+if(status){
+if(deviceHeading===null)status.textContent="الزاوية محسوبة من الشمال. لم يتم تأكيد اتجاه الجهاز بالبوصلة.";
+else status.textContent="البوصلة تعمل. حرّك جهازك بهدوء لمتابعة اتجاه القبلة.";
+}
+}
+function requestQiblaLocation(){
+const status=document.getElementById("qiblaStatus");
+if(!navigator.geolocation){if(status)status.textContent="متصفحك لا يدعم تحديد الموقع.";return;}
+if(!window.isSecureContext){if(status)status.textContent="تحديد الموقع يحتاج إلى اتصال HTTPS.";return;}
+if(status)status.textContent="بانتظار إذن الموقع...";
+navigator.geolocation.getCurrentPosition(position=>{
+qiblaBearing=calculateQiblaBearing(position.coords.latitude,position.coords.longitude);
+updateQiblaDisplay();
+showToast("تم حساب اتجاه القبلة");
+},error=>{
+if(status){
+if(error.code===error.PERMISSION_DENIED)status.textContent="إذن الموقع مرفوض. فعّل إذن الموقع أو حاول مرة أخرى.";
+else if(error.code===error.POSITION_UNAVAILABLE)status.textContent="تعذر تحديد موقعك حالياً.";
+else if(error.code===error.TIMEOUT)status.textContent="انتهت مهلة تحديد الموقع. حاول مجدداً.";
+else status.textContent="حدث خطأ في تحديد الموقع.";
+}
+},{enableHighAccuracy:true,timeout:15000,maximumAge:300000});
+}
+function stopQiblaCompass(){
+if(qiblaOrientationHandler){
+window.removeEventListener("deviceorientation",qiblaOrientationHandler);
+window.removeEventListener("deviceorientationabsolute",qiblaOrientationHandler);
+qiblaOrientationHandler=null;
+}
+deviceHeading=null;
+}
+async function startQiblaCompass(){
+const status=document.getElementById("qiblaStatus");
+if(qiblaBearing===null){if(status)status.textContent="حدد موقعك أولاً لحساب اتجاه القبلة.";return;}
+stopQiblaCompass();
+if(!("DeviceOrientationEvent" in window)){if(status)status.textContent="هذا الجهاز لا يوفر مستشعر اتجاه متاحاً للمتصفح.";return;}
+try{
+if(typeof DeviceOrientationEvent.requestPermission==="function"){
+const permission=await DeviceOrientationEvent.requestPermission();
+if(permission!=="granted"){if(status)status.textContent="لم يتم منح إذن مستشعر الاتجاه.";return;}
+}
+let received=false;
+qiblaOrientationHandler=event=>{
+let heading=null;
+if(typeof event.webkitCompassHeading==="number"){
+heading=event.webkitCompassHeading;
+}else if(event.absolute===true&&typeof event.alpha==="number"){
+heading=(360-event.alpha)%360;
+}
+if(heading!==null&&Number.isFinite(heading)){
+received=true;deviceHeading=(heading+360)%360;updateQiblaDisplay();
+}
+};
+window.addEventListener("deviceorientation",qiblaOrientationHandler);
+window.addEventListener("deviceorientationabsolute",qiblaOrientationHandler);
+if(status)status.textContent="نحاول قراءة مستشعر البوصلة...";
+setTimeout(()=>{
+if(!received&&status&&activeCategory==="القبلة"){
+status.textContent="لم تصل قراءة موثوقة من البوصلة. يمكنك الاعتماد على الزاوية الرقمية المحسوبة من الشمال.";
+}
+},3500);
+}catch(error){
+console.error(error);
+if(status)status.textContent="تعذر تشغيل البوصلة. يمكنك استخدام الزاوية الرقمية.";
+}
+}
+
+/* عرض الأقسام */
 function renderAzkar(){
 const list=document.getElementById("azkarList");list.innerHTML="";
 if(activeCategory==="السبحة"){renderTasbeehTab(list);return;}
 if(activeCategory==="الصلوات"){renderPrayersTab(list);return;}
+if(activeCategory==="القبلة"){renderQiblaTab(list);return;}
 const filtered=azkarItems.filter(item=>item.category===activeCategory);
 if(!filtered.length){list.textContent="لا توجد أذكار في هذا القسم حالياً.";return;}
 filtered.forEach(item=>{
@@ -528,7 +698,7 @@ try{await setDoc(doc(db,"azkar",id),{category,text,source,target});activeCategor
 catch(error){console.error(error);showToast("تعذر الحفظ. تحقق من تسجيل الدخول.");}
 };
 
-/* إعداد الموقع */
+/* إعداد الموقع ومواقيت الصلاة */
 function openLocationModal(){document.getElementById("locationModal").classList.add("open");document.getElementById("locationStatus").textContent="";}
 function closeLocationModal(){document.getElementById("locationModal").classList.remove("open");}
 function showCityForm(){document.getElementById("cityForm").hidden=false;document.getElementById("locationStatus").textContent="";}
