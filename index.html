@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -13,131 +12,363 @@
 
 <style>
 :root{
---bg-cream:#f6ebd9;--bg-card:#fffaf0;--accent-burgundy:#5c1123;
---accent-burgundy-dark:#420b18;--accent-soft:#efe0c6;
---text-main:#2b1419;--text-muted:#6e4f56;--border-soft:#e2cfb2
+--bg-cream:#f6ebd9;
+--bg-card:#fffaf0;
+--accent-burgundy:#5c1123;
+--accent-burgundy-dark:#420b18;
+--accent-soft:#efe0c6;
+--text-main:#2b1419;
+--text-muted:#6e4f56;
+--border-soft:#e2cfb2
 }
 *{box-sizing:border-box;margin:0;padding:0}
-body{background:var(--bg-cream);color:var(--text-main);font-family:'Tajawal',sans-serif;min-height:100vh;line-height:1.75}
-#wisal-splash-screen{position:fixed;inset:0;z-index:9999;background:var(--bg-cream);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;transition:opacity .45s}
+body{
+background:var(--bg-cream);
+color:var(--text-main);
+font-family:'Tajawal',sans-serif;
+min-height:100vh;
+line-height:1.75
+}
+#wisal-splash-screen{
+position:fixed;inset:0;z-index:9999;
+background:var(--bg-cream);
+display:flex;flex-direction:column;
+align-items:center;justify-content:center;
+gap:12px;transition:opacity .45s
+}
 #wisal-splash-screen.hide{opacity:0;pointer-events:none}
 .splash-minaret{width:68px;height:68px;color:var(--accent-burgundy)}
-.splash-title{font-family:'Amiri',serif;font-size:2.9rem;font-weight:700;color:var(--accent-burgundy)}
+.splash-title{
+font-family:'Amiri',serif;font-size:2.9rem;
+font-weight:700;color:var(--accent-burgundy)
+}
 .splash-sub{color:var(--text-muted)}
-header{background:var(--accent-burgundy);color:#fffaf0;padding:16px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;box-shadow:0 2px 10px rgba(66,11,24,.16)}
+header{
+background:var(--accent-burgundy);color:#fffaf0;
+padding:16px 20px;display:flex;
+align-items:center;justify-content:space-between;
+gap:12px;flex-wrap:wrap;
+box-shadow:0 2px 10px rgba(66,11,24,.16)
+}
 .brand-wrap{display:flex;align-items:center;gap:10px}
 .header-minaret{width:30px;height:30px;color:#f6ebd9}
 .brand{font-family:'Amiri',serif;font-size:1.85rem;font-weight:700}
 .header-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-button{font-family:'Tajawal',sans-serif;cursor:pointer;border:0;border-radius:10px;padding:9px 14px;font-size:.92rem;font-weight:600;transition:transform .12s,background .2s}
+button{
+font-family:'Tajawal',sans-serif;cursor:pointer;
+border:0;border-radius:10px;padding:9px 14px;
+font-size:.92rem;font-weight:600;
+transition:transform .12s,background .2s
+}
 button:active{transform:scale(.97)}
 button:disabled{opacity:.6;cursor:not-allowed}
 .btn-primary{background:var(--accent-burgundy);color:#fffaf0}
 .btn-primary:hover{background:var(--accent-burgundy-dark)}
 .btn-light{background:#fffaf0;color:var(--accent-burgundy)}
-.btn-outline{background:transparent;color:var(--accent-burgundy);border:1.5px solid var(--accent-burgundy)}
+.btn-outline{
+background:transparent;color:var(--accent-burgundy);
+border:1.5px solid var(--accent-burgundy)
+}
 .container{max-width:820px;margin:22px auto;padding:0 16px 52px}
 .prayer-banner,.tabs{display:none!important}
-.tab-btn{background:var(--bg-card);color:var(--accent-burgundy);border:1px solid var(--border-soft);white-space:nowrap}
-.tab-btn.active{background:var(--accent-burgundy);color:#fffaf0;border-color:var(--accent-burgundy)}
-.zekr-card{background:var(--bg-card);border:1px solid var(--border-soft);border-radius:16px;padding:18px;margin-bottom:14px;box-shadow:0 2px 8px rgba(92,17,35,.05)}
-.zekr-text{font-family:'Amiri',serif;font-size:1.48rem;color:var(--text-main);margin-bottom:10px;white-space:pre-line}
+.tab-btn{
+background:var(--bg-card);color:var(--accent-burgundy);
+border:1px solid var(--border-soft);white-space:nowrap
+}
+.tab-btn.active{
+background:var(--accent-burgundy);
+color:#fffaf0;border-color:var(--accent-burgundy)
+}
+.zekr-card{
+background:var(--bg-card);border:1px solid var(--border-soft);
+border-radius:16px;padding:18px;margin-bottom:14px;
+box-shadow:0 2px 8px rgba(92,17,35,.05)
+}
+.zekr-text{
+font-family:'Amiri',serif;font-size:1.48rem;
+color:var(--text-main);margin-bottom:10px;white-space:pre-line
+}
 .zekr-source{font-size:.85rem;color:var(--text-muted);margin-bottom:14px}
-.zekr-footer{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.zekr-footer{
+display:flex;align-items:center;justify-content:space-between;
+gap:10px;flex-wrap:wrap
+}
 .counter-group{display:flex;align-items:center;gap:8px}
-.counter-btn{background:var(--accent-burgundy);color:#fffaf0;min-width:125px}
+.counter-btn{
+background:var(--accent-burgundy);color:#fffaf0;min-width:125px
+}
 .counter-btn.done{background:#2e6f40}
-.reset-btn{background:transparent;color:var(--text-muted);border:1px solid var(--border-soft);padding:8px 11px;font-size:.85rem}
+.reset-btn{
+background:transparent;color:var(--text-muted);
+border:1px solid var(--border-soft);padding:8px 11px;font-size:.85rem
+}
 .owner-controls{display:flex;gap:6px}
 body:not(.owner-unlocked) .owner-only{display:none!important}
 .tasbeeh-box{text-align:center}
-.phrase-row{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:14px}
-.chip{border:1px solid var(--border-soft);background:var(--bg-cream);color:var(--text-main);padding:7px 13px;border-radius:999px;font-size:.9rem;font-weight:600}
-.chip.active{background:var(--accent-burgundy);border-color:var(--accent-burgundy);color:#fffaf0}
-.tasbeeh-phrase{font-family:'Amiri',serif;font-size:1.75rem;font-weight:700;color:var(--accent-burgundy);margin-bottom:6px}
+.phrase-row{
+display:flex;flex-wrap:wrap;gap:8px;
+justify-content:center;margin-bottom:14px
+}
+.chip{
+border:1px solid var(--border-soft);
+background:var(--bg-cream);color:var(--text-main);
+padding:7px 13px;border-radius:999px;font-size:.9rem;font-weight:600
+}
+.chip.active{
+background:var(--accent-burgundy);
+border-color:var(--accent-burgundy);color:#fffaf0
+}
+.tasbeeh-phrase{
+font-family:'Amiri',serif;font-size:1.75rem;
+font-weight:700;color:var(--accent-burgundy);margin-bottom:6px
+}
 .tasbeeh-number{font-size:3.1rem;font-weight:800;margin:8px 0 18px}
-.big-tap{width:100%;padding:17px;font-size:1.15rem;font-weight:700;border-radius:14px;background:var(--accent-burgundy);color:#fffaf0;margin-bottom:12px}
-.prayer-header-row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:14px}
-.prayer-location-badge{background:var(--accent-soft);color:var(--accent-burgundy);padding:6px 12px;border-radius:999px;font-size:.86rem;font-weight:700}
+.big-tap{
+width:100%;padding:17px;font-size:1.15rem;
+font-weight:700;border-radius:14px;
+background:var(--accent-burgundy);color:#fffaf0;margin-bottom:12px
+}
+.prayer-header-row{
+display:flex;align-items:center;justify-content:space-between;
+gap:10px;flex-wrap:wrap;margin-bottom:14px
+}
+.prayer-location-badge{
+background:var(--accent-soft);color:var(--accent-burgundy);
+padding:6px 12px;border-radius:999px;font-size:.86rem;font-weight:700
+}
 .prayer-list{display:flex;flex-direction:column;gap:10px}
-.prayer-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;padding:12px 14px;border-radius:12px;background:var(--bg-cream);border:1px solid var(--border-soft);gap:8px}
+.prayer-row{
+display:flex;flex-wrap:wrap;align-items:center;
+justify-content:space-between;padding:12px 14px;
+border-radius:12px;background:var(--bg-cream);
+border:1px solid var(--border-soft);gap:8px
+}
 .prayer-row.next{border-color:var(--accent-burgundy);background:var(--accent-soft)}
-.prayer-main{width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.prayer-main{
+width:100%;display:flex;align-items:center;
+justify-content:space-between;gap:10px
+}
 .prayer-name,.prayer-time{font-weight:700;font-size:1.05rem}
 .prayer-time{color:var(--accent-burgundy);direction:ltr}
-.prayer-countdowns{width:100%;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;padding-top:7px;border-top:1px solid var(--border-soft)}
+.prayer-countdowns{
+width:100%;display:flex;justify-content:space-between;
+gap:8px;flex-wrap:wrap;padding-top:7px;
+border-top:1px solid var(--border-soft)
+}
 .prayer-countdown-item{font-size:.78rem;color:var(--text-muted)}
-.prayer-countdown-item strong{color:var(--accent-burgundy);direction:ltr;display:inline-block;font-variant-numeric:tabular-nums;margin-right:3px}
+.prayer-countdown-item strong{
+color:var(--accent-burgundy);direction:ltr;
+display:inline-block;font-variant-numeric:tabular-nums;margin-right:3px
+}
 .prayer-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
-.next-prayer-card{background:linear-gradient(135deg,#5c1123,#420b18);color:#fffaf0;border-radius:16px;padding:18px 14px;margin:14px 0;text-align:center;box-shadow:0 4px 12px rgba(66,11,24,.12)}
+.next-prayer-card{
+background:linear-gradient(135deg,#5c1123,#420b18);
+color:#fffaf0;border-radius:16px;padding:18px 14px;
+margin:14px 0;text-align:center;
+box-shadow:0 4px 12px rgba(66,11,24,.12)
+}
 .next-prayer-label{color:#f3dfd0;font-size:.9rem}
-.next-prayer-name{font-family:'Amiri',serif;font-size:1.65rem;font-weight:700;margin:3px 0}
+.next-prayer-name{
+font-family:'Amiri',serif;font-size:1.65rem;font-weight:700;margin:3px 0
+}
 .next-prayer-time{font-size:.9rem;color:#f3dfd0}
-.next-prayer-timer{direction:ltr;font-size:2.2rem;font-weight:800;letter-spacing:2px;margin-top:8px;font-variant-numeric:tabular-nums}
-.modal-backdrop{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;align-items:center;justify-content:center;padding:16px;z-index:5000}
+.next-prayer-timer{
+direction:ltr;font-size:2.2rem;font-weight:800;
+letter-spacing:2px;margin-top:8px;font-variant-numeric:tabular-nums
+}
+.modal-backdrop{
+position:fixed;inset:0;background:rgba(0,0,0,.45);
+display:none;align-items:center;justify-content:center;
+padding:16px;z-index:5000
+}
 .modal-backdrop.open{display:flex}
-.modal{background:var(--bg-card);border-radius:16px;padding:20px;width:100%;max-width:430px;border:1px solid var(--border-soft);max-height:90vh;overflow-y:auto}
+.modal{
+background:var(--bg-card);border-radius:16px;padding:20px;
+width:100%;max-width:430px;border:1px solid var(--border-soft);
+max-height:90vh;overflow-y:auto
+}
 .modal h3{color:var(--accent-burgundy);margin-bottom:12px}
-.modal label{display:block;font-size:.9rem;margin-bottom:4px;color:var(--text-muted)}
-.modal input,.modal textarea,.modal select{width:100%;padding:10px 12px;border-radius:10px;border:1px solid var(--border-soft);background:#fff;font-family:'Tajawal',sans-serif;margin-bottom:12px;font-size:.95rem}
-.modal-actions{display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap}
+.modal label{
+display:block;font-size:.9rem;margin-bottom:4px;color:var(--text-muted)
+}
+.modal input,.modal textarea,.modal select{
+width:100%;padding:10px 12px;border-radius:10px;
+border:1px solid var(--border-soft);background:#fff;
+font-family:'Tajawal',sans-serif;margin-bottom:12px;font-size:.95rem
+}
+.modal-actions{
+display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap
+}
 .location-description{color:var(--text-muted);font-size:.95rem;margin-bottom:16px}
 .location-note{font-size:.85rem;color:var(--text-muted);margin-top:12px}
 .location-status{font-size:.9rem;color:var(--accent-burgundy);margin-top:10px;min-height:24px}
-.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--accent-burgundy-dark);color:#fffaf0;padding:10px 18px;border-radius:12px;font-size:.92rem;z-index:6000;display:none;text-align:center;max-width:90%}
+.toast{
+position:fixed;bottom:20px;left:50%;transform:translateX(-50%);
+background:var(--accent-burgundy-dark);color:#fffaf0;
+padding:10px 18px;border-radius:12px;font-size:.92rem;
+z-index:6000;display:none;text-align:center;max-width:90%
+}
 .toast.show{display:block}
 .sync-status{text-align:center;color:var(--text-muted);font-size:.85rem;margin:0 0 12px}
 [hidden]{display:none!important}
 .home-dashboard{display:block;animation:homeFade .35s ease}
-.home-welcome{background:linear-gradient(135deg,#5c1123,#420b18);color:#fffaf0;border-radius:20px;padding:25px 20px;margin-bottom:18px;box-shadow:0 5px 16px rgba(66,11,24,.12)}
+.home-welcome{
+background:linear-gradient(135deg,#5c1123,#420b18);
+color:#fffaf0;border-radius:20px;padding:25px 20px;
+margin-bottom:18px;box-shadow:0 5px 16px rgba(66,11,24,.12)
+}
 .home-welcome h2{font-family:'Amiri',serif;font-size:2rem;margin-bottom:5px}
 .home-welcome p{color:#f3dfd0;font-size:.98rem}
-.home-section-title{color:var(--accent-burgundy);font-family:'Amiri',serif;font-size:1.45rem;margin:20px 2px 12px}
+.home-section-title{
+color:var(--accent-burgundy);font-family:'Amiri',serif;
+font-size:1.45rem;margin:20px 2px 12px
+}
 .home-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.home-card{background:var(--bg-card);border:1px solid var(--border-soft);border-radius:16px;padding:18px 12px;min-height:112px;text-align:center;color:var(--accent-burgundy);box-shadow:0 2px 8px rgba(92,17,35,.05)}
+.home-card{
+background:var(--bg-card);border:1px solid var(--border-soft);
+border-radius:16px;padding:18px 12px;min-height:112px;
+text-align:center;color:var(--accent-burgundy);
+box-shadow:0 2px 8px rgba(92,17,35,.05)
+}
 .home-card:active{transform:scale(.98)}
 .home-card-icon{display:block;font-size:1.8rem;margin-bottom:5px}
 .home-card-title{display:block;font-size:1.05rem;font-weight:700}
 .home-card-description{display:block;color:var(--text-muted);font-size:.82rem;margin-top:3px}
-.home-quote{margin-top:18px;padding:17px;border-radius:16px;background:var(--accent-soft);border:1px solid var(--border-soft);text-align:center;color:var(--accent-burgundy);font-family:'Amiri',serif;font-size:1.25rem}
-.home-quote small{display:block;font-family:'Tajawal',sans-serif;font-size:.8rem;color:var(--text-muted);margin-top:5px}
+.home-quote{
+margin-top:18px;padding:17px;border-radius:16px;
+background:var(--accent-soft);border:1px solid var(--border-soft);
+text-align:center;color:var(--accent-burgundy);
+font-family:'Amiri',serif;font-size:1.25rem
+}
+.home-quote small{
+display:block;font-family:'Tajawal',sans-serif;
+font-size:.8rem;color:var(--text-muted);margin-top:5px
+}
 .home-button{margin-bottom:14px}
 
-/* قسم القبلة */
-.qibla-card{background:var(--bg-card);border:1px solid var(--border-soft);border-radius:18px;padding:20px;text-align:center;margin-bottom:14px}
-.qibla-card h3{font-family:'Amiri',serif;color:var(--accent-burgundy);font-size:1.65rem}
+/* واجهة القبلة */
+.qibla-card{
+background:var(--bg-card);border:1px solid var(--border-soft);
+border-radius:18px;padding:20px;text-align:center;margin-bottom:14px
+}
+.qibla-card h3{
+font-family:'Amiri',serif;color:var(--accent-burgundy);font-size:1.65rem
+}
 .qibla-description{color:var(--text-muted);font-size:.9rem;margin:6px 0 16px}
-.qibla-compass{width:240px;height:240px;max-width:75vw;max-height:75vw;margin:12px auto 18px;border:7px solid var(--border-soft);border-radius:50%;position:relative;background:var(--bg-cream);display:flex;align-items:center;justify-content:center}
-.qibla-compass:before{content:"";position:absolute;inset:9px;border:1px dashed var(--border-soft);border-radius:50%}
-.qibla-north{position:absolute;top:10px;left:50%;transform:translateX(-50%);font-weight:800;color:var(--text-muted);font-size:1rem}
-.qibla-south{position:absolute;bottom:10px;left:50%;transform:translateX(-50%);font-weight:700;color:var(--text-muted)}
-.qibla-east{position:absolute;right:13px;top:50%;transform:translateY(-50%);color:var(--text-muted)}
-.qibla-west{position:absolute;left:13px;top:50%;transform:translateY(-50%);color:var(--text-muted)}
-.qibla-needle-wrap{width:100%;height:100%;position:absolute;inset:0;display:flex;align-items:center;justify-content:center;transition:transform .25s ease}
-.qibla-needle{width:0;height:0;border-left:12px solid transparent;border-right:12px solid transparent;border-bottom:82px solid var(--accent-burgundy);position:absolute;top:28px;filter:drop-shadow(0 2px 2px #0002)}
-.qibla-center{width:18px;height:18px;border-radius:50%;background:var(--accent-burgundy);border:3px solid var(--bg-card);z-index:2}
-.qibla-angle{font-size:2rem;font-weight:800;color:var(--accent-burgundy);direction:ltr}
-.qibla-status{color:var(--text-muted);font-size:.9rem;margin:8px 0;min-height:26px}
-.qibla-colors{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:15px 0}
-.qibla-color{width:38px;height:38px;border-radius:50%;border:3px solid var(--border-soft);padding:0}
-.qibla-color.selected{outline:3px solid var(--accent-burgundy);outline-offset:3px}
+.qibla-compass{
+width:250px;height:250px;max-width:78vw;max-height:78vw;
+margin:12px auto 18px;border:7px solid var(--border-soft);
+border-radius:50%;position:relative;background:var(--bg-cream);
+display:flex;align-items:center;justify-content:center;
+box-shadow:inset 0 0 0 5px rgba(0,0,0,.025),0 5px 15px rgba(0,0,0,.06)
+}
+.qibla-compass:before{
+content:"";position:absolute;inset:10px;
+border:1px dashed var(--border-soft);border-radius:50%
+}
+.qibla-north,.qibla-south,.qibla-east,.qibla-west{
+position:absolute;font-weight:800;color:var(--text-muted);z-index:1
+}
+.qibla-north{top:10px;left:50%;transform:translateX(-50%)}
+.qibla-south{bottom:10px;left:50%;transform:translateX(-50%)}
+.qibla-east{right:13px;top:50%;transform:translateY(-50%)}
+.qibla-west{left:13px;top:50%;transform:translateY(-50%)}
+.qibla-needle-wrap{
+width:100%;height:100%;position:absolute;inset:0;
+display:flex;align-items:center;justify-content:center;
+transition:transform .12s linear;will-change:transform
+}
+.qibla-needle{
+width:0;height:0;
+border-left:13px solid transparent;
+border-right:13px solid transparent;
+border-bottom:88px solid var(--accent-burgundy);
+position:absolute;top:28px;
+filter:drop-shadow(0 3px 3px #0003)
+}
+.qibla-center{
+width:19px;height:19px;border-radius:50%;
+background:var(--accent-burgundy);
+border:3px solid var(--bg-card);z-index:2
+}
+.qibla-angle{
+font-size:2rem;font-weight:800;
+color:var(--accent-burgundy);direction:ltr
+}
+.qibla-status{
+color:var(--text-muted);font-size:.92rem;
+margin:8px 0;min-height:28px;font-weight:600
+}
+.qibla-status.aligned{color:#287445}
+.qibla-status.error{color:#a32626}
+.qibla-colors{
+display:flex;justify-content:center;gap:13px;
+flex-wrap:wrap;margin:17px 0
+}
+.qibla-color{
+width:38px;height:38px;border-radius:50%;
+border:3px solid var(--border-soft);padding:0
+}
+.qibla-color.selected{
+outline:3px solid var(--accent-burgundy);outline-offset:3px
+}
 .qibla-color.black{background:#202020}
 .qibla-color.burgundy{background:#5c1123}
 .qibla-color.gold{background:#c39a43}
 .qibla-color.cream{background:#f6ebd9}
-.qibla-card.theme-black{--qibla-color:#202020;--qibla-bg:#e8e8e8;--qibla-border:#c8c8c8}
-.qibla-card.theme-burgundy{--qibla-color:#5c1123;--qibla-bg:#f6ebd9;--qibla-border:#e2cfb2}
-.qibla-card.theme-gold{--qibla-color:#a77b25;--qibla-bg:#fbf3df;--qibla-border:#dfc88f}
-.qibla-card.theme-cream{--qibla-color:#8b6d45;--qibla-bg:#fffaf0;--qibla-border:#e2cfb2}
-.qibla-card[class*="theme-"] .qibla-compass{background:var(--qibla-bg);border-color:var(--qibla-border)}
+.qibla-card.theme-black{
+--qibla-color:#202020;--qibla-bg:#e8e8e8;--qibla-border:#c8c8c8
+}
+.qibla-card.theme-burgundy{
+--qibla-color:#5c1123;--qibla-bg:#f6ebd9;--qibla-border:#e2cfb2
+}
+.qibla-card.theme-gold{
+--qibla-color:#a77b25;--qibla-bg:#fbf3df;--qibla-border:#dfc88f
+}
+.qibla-card.theme-cream{
+--qibla-color:#8b6d45;--qibla-bg:#fffaf0;--qibla-border:#e2cfb2
+}
+.qibla-card[class*="theme-"] .qibla-compass{
+background:var(--qibla-bg);border-color:var(--qibla-border)
+}
 .qibla-card[class*="theme-"] .qibla-needle{border-bottom-color:var(--qibla-color)}
 .qibla-card[class*="theme-"] .qibla-center{background:var(--qibla-color)}
-.qibla-card[class*="theme-"] .qibla-angle,.qibla-card[class*="theme-"] h3{color:var(--qibla-color)}
+.qibla-card[class*="theme-"] .qibla-angle,
+.qibla-card[class*="theme-"] h3{color:var(--qibla-color)}
 .qibla-card[class*="theme-"] .qibla-compass:before{border-color:var(--qibla-border)}
 .qibla-card[class*="theme-"] .qibla-color.selected{outline-color:var(--qibla-color)}
-.qibla-actions{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:12px}
-@keyframes homeFade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
-@media(max-width:380px){.home-grid{gap:9px}.home-card{padding:15px 8px}.next-prayer-timer{font-size:1.9rem}.prayer-countdown-item{font-size:.73rem}}
+.qibla-actions{
+display:flex;justify-content:center;gap:8px;
+flex-wrap:wrap;margin-top:12px
+}
+.qibla-actions button{min-width:145px}
+.qibla-live-indicator{
+display:inline-flex;align-items:center;gap:7px;
+font-size:.82rem;color:var(--text-muted);margin-top:4px
+}
+.qibla-live-dot{
+width:9px;height:9px;border-radius:50%;background:#999
+}
+.qibla-live-indicator.active .qibla-live-dot{
+background:#279b55;box-shadow:0 0 0 4px rgba(39,155,85,.12)
+}
+.qibla-live-indicator.active{color:#287445}
+.qibla-help{
+background:var(--accent-soft);border-radius:12px;
+padding:11px 13px;color:var(--text-muted);
+font-size:.84rem;margin-top:14px
+}
+@keyframes homeFade{
+from{opacity:0;transform:translateY(8px)}
+to{opacity:1;transform:translateY(0)}
+}
+@media(max-width:380px){
+.home-grid{gap:9px}
+.home-card{padding:15px 8px}
+.next-prayer-timer{font-size:1.9rem}
+.prayer-countdown-item{font-size:.73rem}
+.qibla-compass{width:225px;height:225px}
+}
 </style>
 </head>
 
@@ -207,7 +438,10 @@ body:not(.owner-unlocked) .owner-only{display:none!important}
 <h3 id="zekrModalTitle">إضافة ذكر جديد</h3>
 <label for="zekrCategorySelect">القسم</label>
 <select id="zekrCategorySelect">
-<option value="الصباح">الصباح</option><option value="المساء">المساء</option><option value="قبل النوم">قبل النوم</option><option value="أدعية">أدعية</option>
+<option value="الصباح">الصباح</option>
+<option value="المساء">المساء</option>
+<option value="قبل النوم">قبل النوم</option>
+<option value="أدعية">أدعية</option>
 </select>
 <label for="zekrTextInput">نص الذكر أو الدعاء</label>
 <textarea id="zekrTextInput" rows="4" placeholder="اكتب النص هنا..."></textarea>
@@ -215,14 +449,21 @@ body:not(.owner-unlocked) .owner-only{display:none!important}
 <input id="zekrSourceInput" type="text" placeholder="مثال: صحيح مسلم / القرآن الكريم">
 <label for="zekrCountInput">عدد التكرار</label>
 <input id="zekrCountInput" type="number" min="1" value="3">
-<div class="modal-actions"><button class="btn-outline" onclick="closeZekrModal()">إلغاء</button><button class="btn-primary" onclick="saveZekr()">حفظ</button></div>
+<div class="modal-actions">
+<button class="btn-outline" onclick="closeZekrModal()">إلغاء</button>
+<button class="btn-primary" onclick="saveZekr()">حفظ</button>
+</div>
 </div></div>
 
 <div class="modal-backdrop" id="pinModal"><div class="modal">
-<h3>تسجيل دخول المالك</h3><p style="margin-bottom:12px;color:var(--text-muted)">دخول خاص بمالك الموقع</p>
+<h3>تسجيل دخول المالك</h3>
+<p style="margin-bottom:12px;color:var(--text-muted)">دخول خاص بمالك الموقع</p>
 <label for="ownerPinInput">كلمة المرور</label>
 <input type="password" id="ownerPinInput" placeholder="أدخل كلمة المرور" autocomplete="current-password">
-<div class="modal-actions"><button class="btn-outline" onclick="closePinModal()">إلغاء</button><button class="btn-primary" id="loginBtn" onclick="verifyOwnerPin()">دخول</button></div>
+<div class="modal-actions">
+<button class="btn-outline" onclick="closePinModal()">إلغاء</button>
+<button class="btn-primary" id="loginBtn" onclick="verifyOwnerPin()">دخول</button>
+</div>
 </div></div>
 
 <div class="modal-backdrop" id="locationModal"><div class="modal">
@@ -234,9 +475,14 @@ body:not(.owner-unlocked) .owner-only{display:none!important}
 <button class="btn-primary" id="locationButton" onclick="requestUserLocation()">تحديد موقعي</button>
 </div>
 <div id="cityForm" hidden style="margin-top:18px">
-<label for="cityInput">المدينة</label><input id="cityInput" type="text" placeholder="مثال: Rochester">
-<label for="countryInput">الدولة</label><input id="countryInput" type="text" placeholder="مثال: United States">
-<div class="modal-actions"><button class="btn-outline" onclick="hideCityForm()">رجوع</button><button class="btn-primary" id="citySubmitButton" onclick="fetchCityPrayers()">عرض المواقيت</button></div>
+<label for="cityInput">المدينة</label>
+<input id="cityInput" type="text" placeholder="مثال: Rochester">
+<label for="countryInput">الدولة</label>
+<input id="countryInput" type="text" placeholder="مثال: United States">
+<div class="modal-actions">
+<button class="btn-outline" onclick="hideCityForm()">رجوع</button>
+<button class="btn-primary" id="citySubmitButton" onclick="fetchCityPrayers()">عرض المواقيت</button>
+</div>
 </div>
 <p class="location-status" id="locationStatus" role="status"></p>
 <p class="location-note">يمكنك اختيار «ليس الآن» واستخدام الموقع، ثم تحديد مدينتك لاحقاً من قسم الصلوات.</p>
@@ -263,7 +509,12 @@ const app=initializeApp(firebaseConfig);
 const auth=getAuth(app);
 const db=getFirestore(app);
 const CATEGORIES=["الصباح","المساء","قبل النوم","أدعية","السبحة","الصلوات","القبلة"];
-const TASBEEH_PHRASES=["سُبْحَانَ اللَّهِ","الْحَمْدُ لِلَّهِ","اللَّهُ أَكْبَرُ","أَسْتَغْفِرُ اللَّهَ"];
+const TASBEEH_PHRASES=[
+"سُبْحَانَ اللَّهِ",
+"الْحَمْدُ لِلَّهِ",
+"اللَّهُ أَكْبَرُ",
+"أَسْتَغْفِرُ اللَّهَ"
+];
 
 const DEFAULT_AZKAR=[
 {id:"m1",category:"الصباح",text:"أَصْبَحْنَا وَأَصْبَحَ الْمُلْكُ لِلَّهِ، وَالْحَمْدُ لِلَّهِ، لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ.",source:"صحيح مسلم",target:1},
@@ -287,7 +538,9 @@ const DEFAULT_AZKAR=[
 {id:"d8",category:"أدعية",text:"رَبِّ اغْفِرْ لِي وَلِوَالِدَيَّ وَلِلْمُؤْمِنِينَ يَوْمَ يَقُومُ الْحِسَابُ.",source:"سورة إبراهيم: 41",target:3}
 ];
 
-let activeCategory="الصباح",activePhrase=TASBEEH_PHRASES[0],editingId=null;
+let activeCategory="الصباح";
+let activePhrase=TASBEEH_PHRASES[0];
+let editingId=null;
 let azkarItems=DEFAULT_AZKAR.map(x=>({...x,count:0}));
 let currentUser=null,cloudSnapshotReady=false,seedingDefaults=false,cloudDocuments=[];
 let tasbeehCount=Number(localStorage.getItem("wisal_tasbeeh_v2")||0);
@@ -299,54 +552,90 @@ let prayersList=[],locationLabel="لم يتم تحديد المدينة";
 let prayerTimezone=Intl.DateTimeFormat().resolvedOptions().timeZone;
 let prayerLocationSource=null,prayerDateKey="",locationRequestInProgress=false,prayerDataLoaded=false;
 
-/* متغيرات القبلة */
+/* إعدادات القبلة */
 const KAABA_LAT=21.4225;
 const KAABA_LON=39.8262;
+const QIBLA_LOCATION_KEY="wisal_qibla_location_v1";
 let qiblaBearing=null;
 let deviceHeading=null;
 let qiblaOrientationHandler=null;
+let qiblaSensorTimer=null;
 let qiblaTheme=localStorage.getItem("wisal_qibla_theme")||"burgundy";
+let qiblaSensorActive=false;
+let qiblaAligned=false;
+let qiblaLastVibration=0;
+let qiblaLastSensorEvent=0;
 
 function showToast(message){
-const box=document.getElementById("toastBox");box.textContent=message;box.classList.add("show");
-clearTimeout(showToast.timer);showToast.timer=setTimeout(()=>box.classList.remove("show"),2800);
+const box=document.getElementById("toastBox");
+box.textContent=message;
+box.classList.add("show");
+clearTimeout(showToast.timer);
+showToast.timer=setTimeout(()=>box.classList.remove("show"),2800);
 }
 function localCount(id){return Math.max(0,Number(localCounts[id]||0));}
 function saveLocalCounts(){localStorage.setItem(COUNTS_KEY,JSON.stringify(localCounts));}
 function isOwnerMode(){return !!currentUser&&currentUser.email===OWNER_EMAIL;}
 function syncOwnerUI(){
-const unlocked=isOwnerMode();document.body.classList.toggle("owner-unlocked",unlocked);
+const unlocked=isOwnerMode();
+document.body.classList.toggle("owner-unlocked",unlocked);
 document.getElementById("ownerToggleBtn").textContent=unlocked?"تسجيل الخروج":"وضع المالك";
 }
 function handleOwnerButton(){
-if(isOwnerMode()){signOut(auth).then(()=>showToast("تم تسجيل الخروج")).catch(()=>showToast("تعذر تسجيل الخروج"));}
-else{document.getElementById("ownerPinInput").value="";document.getElementById("pinModal").classList.add("open");}
+if(isOwnerMode()){
+signOut(auth).then(()=>showToast("تم تسجيل الخروج")).catch(()=>showToast("تعذر تسجيل الخروج"));
+}else{
+document.getElementById("ownerPinInput").value="";
+document.getElementById("pinModal").classList.add("open");
+}
 }
 function closePinModal(){document.getElementById("pinModal").classList.remove("open");}
-window.handleOwnerButton=handleOwnerButton;window.closePinModal=closePinModal;
+window.handleOwnerButton=handleOwnerButton;
+window.closePinModal=closePinModal;
 
 window.verifyOwnerPin=async function(){
 const password=document.getElementById("ownerPinInput").value;
 if(!password){showToast("أدخل كلمة المرور");return;}
-const button=document.getElementById("loginBtn");button.disabled=true;button.textContent="جاري الدخول...";
-try{await signInWithEmailAndPassword(auth,OWNER_EMAIL,password);closePinModal();document.getElementById("ownerPinInput").value="";showToast("تم تسجيل الدخول بنجاح");}
-catch(error){console.error(error);showToast("تعذر الدخول. تحقق من كلمة المرور.");}
-finally{button.disabled=false;button.textContent="دخول";}
+const button=document.getElementById("loginBtn");
+button.disabled=true;button.textContent="جاري الدخول...";
+try{
+await signInWithEmailAndPassword(auth,OWNER_EMAIL,password);
+closePinModal();
+document.getElementById("ownerPinInput").value="";
+showToast("تم تسجيل الدخول بنجاح");
+}catch(error){
+console.error(error);showToast("تعذر الدخول. تحقق من كلمة المرور.");
+}finally{
+button.disabled=false;button.textContent="دخول";
+}
 };
 
 onAuthStateChanged(auth,async user=>{
 if(user&&user.email!==OWNER_EMAIL){await signOut(auth);return;}
-currentUser=user;syncOwnerUI();renderAzkar();await maybeSeedDefaults();
+currentUser=user;
+syncOwnerUI();
+renderAzkar();
+await maybeSeedDefaults();
 });
 
 onSnapshot(collection(db,"azkar"),async snapshot=>{
 cloudSnapshotReady=true;
-cloudDocuments=snapshot.docs.filter(d=>d.id!=="setup"&&d.data().category&&d.data().text).map(d=>({id:d.id,...d.data(),count:localCount(d.id)}));
-if(cloudDocuments.length){azkarItems=cloudDocuments;document.getElementById("syncStatus").textContent="الأذكار متزامنة ومحدّثة";}
-else{azkarItems=DEFAULT_AZKAR.map(x=>({...x,count:localCount(x.id)}));document.getElementById("syncStatus").textContent="الأذكار الافتراضية ظاهرة — بانتظار تجهيز قاعدة البيانات";}
-renderAzkar();await maybeSeedDefaults();
+cloudDocuments=snapshot.docs
+.filter(d=>d.id!=="setup"&&d.data().category&&d.data().text)
+.map(d=>({id:d.id,...d.data(),count:localCount(d.id)}));
+if(cloudDocuments.length){
+azkarItems=cloudDocuments;
+document.getElementById("syncStatus").textContent="الأذكار متزامنة ومحدّثة";
+}else{
+azkarItems=DEFAULT_AZKAR.map(x=>({...x,count:localCount(x.id)}));
+document.getElementById("syncStatus").textContent="الأذكار الافتراضية ظاهرة — بانتظار تجهيز قاعدة البيانات";
+}
+renderAzkar();
+await maybeSeedDefaults();
 },error=>{
-console.error(error);document.getElementById("syncStatus").textContent="تعذر الاتصال بقاعدة البيانات. تحقق من اتصال الإنترنت.";showToast("حدث خطأ في تحميل الأذكار");
+console.error(error);
+document.getElementById("syncStatus").textContent="تعذر الاتصال بقاعدة البيانات. تحقق من اتصال الإنترنت.";
+showToast("حدث خطأ في تحميل الأذكار");
 });
 
 async function maybeSeedDefaults(){
@@ -354,17 +643,25 @@ if(!cloudSnapshotReady||!currentUser||seedingDefaults||cloudDocuments.length>0)r
 seedingDefaults=true;
 try{
 const batch=writeBatch(db);
-DEFAULT_AZKAR.forEach(item=>batch.set(doc(db,"azkar",item.id),{category:item.category,text:item.text,source:item.source,target:item.target}));
-await batch.commit();showToast("تم تجهيز الأذكار في قاعدة البيانات");
-}catch(error){console.error(error);showToast("تعذر تجهيز الأذكار. تحقق من صلاحيات Firebase.");}
-finally{seedingDefaults=false;}
+DEFAULT_AZKAR.forEach(item=>batch.set(doc(db,"azkar",item.id),{
+category:item.category,text:item.text,source:item.source,target:item.target
+}));
+await batch.commit();
+showToast("تم تجهيز الأذكار في قاعدة البيانات");
+}catch(error){
+console.error(error);
+showToast("تعذر تجهيز الأذكار. تحقق من صلاحيات Firebase.");
+}finally{seedingDefaults=false;}
 }
 
 window.openCategory=function(category){
+stopQiblaCompass();
 activeCategory=category;
 document.getElementById("homeDashboard").hidden=true;
 document.getElementById("contentView").hidden=false;
-renderTabs();renderAzkar();window.scrollTo({top:0,behavior:"smooth"});
+renderTabs();
+renderAzkar();
+window.scrollTo({top:0,behavior:"smooth"});
 };
 window.goHome=function(){
 stopQiblaCompass();
@@ -373,49 +670,89 @@ document.getElementById("homeDashboard").hidden=false;
 window.scrollTo({top:0,behavior:"smooth"});
 };
 function renderTabs(){
-const tabs=document.getElementById("categoryTabs");tabs.innerHTML="";
+const tabs=document.getElementById("categoryTabs");
+tabs.innerHTML="";
 CATEGORIES.forEach(category=>{
-const button=document.createElement("button");button.type="button";button.className="tab-btn"+(category===activeCategory?" active":"");button.textContent=category;
-button.onclick=()=>{activeCategory=category;renderTabs();renderAzkar();};tabs.appendChild(button);
+const button=document.createElement("button");
+button.type="button";
+button.className="tab-btn"+(category===activeCategory?" active":"");
+button.textContent=category;
+button.onclick=()=>{
+stopQiblaCompass();
+activeCategory=category;
+renderTabs();
+renderAzkar();
+};
+tabs.appendChild(button);
 });
 }
 
 function renderTasbeehTab(list){
-const box=document.createElement("div");box.className="zekr-card tasbeeh-box";
-const phraseRow=document.createElement("div");phraseRow.className="phrase-row";
+const box=document.createElement("div");
+box.className="zekr-card tasbeeh-box";
+const phraseRow=document.createElement("div");
+phraseRow.className="phrase-row";
 TASBEEH_PHRASES.forEach(phrase=>{
-const button=document.createElement("button");button.type="button";button.className="chip"+(phrase===activePhrase?" active":"");button.textContent=phrase;
-button.onclick=()=>{activePhrase=phrase;renderAzkar();};phraseRow.appendChild(button);
+const button=document.createElement("button");
+button.type="button";
+button.className="chip"+(phrase===activePhrase?" active":"");
+button.textContent=phrase;
+button.onclick=()=>{activePhrase=phrase;renderAzkar();};
+phraseRow.appendChild(button);
 });
-const phrase=document.createElement("div");phrase.className="tasbeeh-phrase";phrase.textContent=activePhrase;
-const number=document.createElement("div");number.className="tasbeeh-number";number.textContent=tasbeehCount;
-const add=document.createElement("button");add.className="big-tap";add.textContent="+ سبّح";
-add.onclick=()=>{tasbeehCount++;localStorage.setItem("wisal_tasbeeh_v2",String(tasbeehCount));number.textContent=tasbeehCount;};
-const reset=document.createElement("button");reset.className="reset-btn";reset.textContent="إعادة العداد إلى 0";
-reset.onclick=()=>{tasbeehCount=0;localStorage.setItem("wisal_tasbeeh_v2","0");number.textContent="0";};
-box.append(phraseRow,phrase,number,add,reset);list.appendChild(box);
+const phrase=document.createElement("div");
+phrase.className="tasbeeh-phrase";
+phrase.textContent=activePhrase;
+const number=document.createElement("div");
+number.className="tasbeeh-number";
+number.textContent=tasbeehCount;
+const add=document.createElement("button");
+add.className="big-tap";
+add.textContent="+ سبّح";
+add.onclick=()=>{
+tasbeehCount++;
+localStorage.setItem("wisal_tasbeeh_v2",String(tasbeehCount));
+number.textContent=tasbeehCount;
+};
+const reset=document.createElement("button");
+reset.className="reset-btn";
+reset.textContent="إعادة العداد إلى 0";
+reset.onclick=()=>{
+tasbeehCount=0;
+localStorage.setItem("wisal_tasbeeh_v2","0");
+number.textContent="0";
+};
+box.append(phraseRow,phrase,number,add,reset);
+list.appendChild(box);
 }
 
 function getCurrentSecondsInTimezone(timeZone){
 try{
-const parts=new Intl.DateTimeFormat("en-GB",{timeZone,hour:"2-digit",minute:"2-digit",second:"2-digit",hourCycle:"h23"}).formatToParts(new Date());
+const parts=new Intl.DateTimeFormat("en-GB",{
+timeZone,hour:"2-digit",minute:"2-digit",second:"2-digit",hourCycle:"h23"
+}).formatToParts(new Date());
 const get=type=>Number(parts.find(p=>p.type===type)?.value||0);
 return get("hour")*3600+get("minute")*60+get("second");
 }catch{
-const now=new Date();return now.getHours()*3600+now.getMinutes()*60+now.getSeconds();
+const now=new Date();
+return now.getHours()*3600+now.getMinutes()*60+now.getSeconds();
 }
 }
-function getCurrentMinutesInTimezone(timeZone){return Math.floor(getCurrentSecondsInTimezone(timeZone)/60);}
+function getCurrentMinutesInTimezone(timeZone){
+return Math.floor(getCurrentSecondsInTimezone(timeZone)/60);
+}
 function getPrayerDateKey(timeZone){
 try{
-const parts=new Intl.DateTimeFormat("en-CA",{timeZone,year:"numeric",month:"2-digit",day:"2-digit"}).formatToParts(new Date());
+const parts=new Intl.DateTimeFormat("en-CA",{
+timeZone,year:"numeric",month:"2-digit",day:"2-digit"
+}).formatToParts(new Date());
 const get=type=>parts.find(p=>p.type===type)?.value;
 return `${get("year")}-${get("month")}-${get("day")}`;
 }catch{
-const now=new Date();return `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,"0")}-${String(now.getDate()).padStart(2,"0")}`;
+const now=new Date();
+return `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,"0")}-${String(now.getDate()).padStart(2,"0")}`;
 }
 }
-
 function getNextPrayerInfo(){
 if(!prayersList.length)return null;
 const nowSeconds=getCurrentSecondsInTimezone(prayerTimezone);
@@ -424,30 +761,43 @@ const [hour,minute]=prayer.time.split(":").map(Number);
 const prayerSeconds=hour*3600+minute*60;
 if(prayerSeconds>nowSeconds)return{prayer,remaining:prayerSeconds-nowSeconds,tomorrow:false};
 }
-const firstPrayer=prayersList[0],[hour,minute]=firstPrayer.time.split(":").map(Number);
-return{prayer:firstPrayer,remaining:86400-nowSeconds+hour*3600+minute*60,tomorrow:true};
+const firstPrayer=prayersList[0];
+const [hour,minute]=firstPrayer.time.split(":").map(Number);
+return{
+prayer:firstPrayer,
+remaining:86400-nowSeconds+hour*3600+minute*60,
+tomorrow:true
+};
 }
 function updatePrayerCountdown(){
 const nameElement=document.getElementById("nextPrayerName");
 const timeElement=document.getElementById("nextPrayerTime");
 const timerElement=document.getElementById("nextPrayerTimer");
 if(!nameElement||!timeElement||!timerElement)return;
-const info=getNextPrayerInfo();if(!info)return;
-const hours=Math.floor(info.remaining/3600),minutes=Math.floor((info.remaining%3600)/60),seconds=info.remaining%60;
+const info=getNextPrayerInfo();
+if(!info)return;
+const hours=Math.floor(info.remaining/3600);
+const minutes=Math.floor((info.remaining%3600)/60);
+const seconds=info.remaining%60;
 nameElement.textContent=info.prayer.name+(info.tomorrow?" — غداً":"");
 timeElement.textContent="موعد الصلاة: "+info.prayer.time;
-timerElement.textContent=String(hours).padStart(2,"0")+":"+String(minutes).padStart(2,"0")+":"+String(seconds).padStart(2,"0");
+timerElement.textContent=
+String(hours).padStart(2,"0")+":"+
+String(minutes).padStart(2,"0")+":"+
+String(seconds).padStart(2,"0");
 }
-
 function formatPrayerRemaining(seconds){
-const h=Math.floor(seconds/3600),m=Math.floor((seconds%3600)/60),s=seconds%60;
+const h=Math.floor(seconds/3600);
+const m=Math.floor((seconds%3600)/60);
+const s=seconds%60;
 return String(h).padStart(2,"0")+":"+String(m).padStart(2,"0")+":"+String(s).padStart(2,"0");
 }
 function updatePrayerRowCountdowns(){
 if(!prayersList.length)return;
 const now=getCurrentSecondsInTimezone(prayerTimezone);
 document.querySelectorAll(".prayer-row").forEach(row=>{
-const index=Number(row.dataset.prayerIndex),prayer=prayersList[index];
+const index=Number(row.dataset.prayerIndex);
+const prayer=prayersList[index];
 if(!prayer)return;
 const [h,m]=prayer.time.split(":").map(Number);
 const adhanSeconds=h*3600+m*60;
@@ -469,213 +819,554 @@ iqamaElement.textContent="انتهى";
 }
 
 function renderPrayersTab(list){
-const card=document.createElement("div");card.className="zekr-card";
-const heading=document.createElement("div");heading.className="prayer-header-row";
-const title=document.createElement("h3");title.textContent="مواقيت الصلاة اليوم";title.style.color="var(--accent-burgundy)";
-const location=document.createElement("span");location.className="prayer-location-badge";location.textContent=locationLabel;
+const card=document.createElement("div");
+card.className="zekr-card";
+const heading=document.createElement("div");
+heading.className="prayer-header-row";
+const title=document.createElement("h3");
+title.textContent="مواقيت الصلاة اليوم";
+title.style.color="var(--accent-burgundy)";
+const location=document.createElement("span");
+location.className="prayer-location-badge";
+location.textContent=locationLabel;
 heading.append(title,location);
 
 if(!prayerDataLoaded||!prayersList.length){
-const message=document.createElement("p");message.style.color="var(--text-muted)";message.style.marginTop="10px";message.textContent="حدّد موقعك أو اختر مدينتك لعرض مواقيت الصلاة الصحيحة.";
-const actions=document.createElement("div");actions.className="prayer-actions";
-const choose=document.createElement("button");choose.className="btn-primary";choose.textContent="تحديد الموقع أو المدينة";choose.onclick=openLocationModal;
-actions.appendChild(choose);card.append(heading,message,actions);list.appendChild(card);return;
+const message=document.createElement("p");
+message.style.color="var(--text-muted)";
+message.style.marginTop="10px";
+message.textContent="حدّد موقعك أو اختر مدينتك لعرض مواقيت الصلاة الصحيحة.";
+const actions=document.createElement("div");
+actions.className="prayer-actions";
+const choose=document.createElement("button");
+choose.className="btn-primary";
+choose.textContent="تحديد الموقع أو المدينة";
+choose.onclick=openLocationModal;
+actions.appendChild(choose);
+card.append(heading,message,actions);
+list.appendChild(card);
+return;
 }
 
 const nowMins=getCurrentMinutesInTimezone(prayerTimezone);
-let nextIndex=prayersList.findIndex(p=>{const [h,m]=p.time.split(":").map(Number);return h*60+m>nowMins;});
-const nextIsTomorrow=nextIndex===-1;if(nextIsTomorrow)nextIndex=0;
+let nextIndex=prayersList.findIndex(p=>{
+const [h,m]=p.time.split(":").map(Number);
+return h*60+m>nowMins;
+});
+const nextIsTomorrow=nextIndex===-1;
+if(nextIsTomorrow)nextIndex=0;
 
-const countdown=document.createElement("div");countdown.className="next-prayer-card";
+const countdown=document.createElement("div");
+countdown.className="next-prayer-card";
 countdown.innerHTML=`
 <div class="next-prayer-label">الصلاة القادمة</div>
 <div class="next-prayer-name" id="nextPrayerName">جاري الحساب...</div>
 <div class="next-prayer-time" id="nextPrayerTime"></div>
 <div class="next-prayer-timer" id="nextPrayerTimer">00:00:00</div>`;
 
-const rows=document.createElement("div");rows.className="prayer-list";
+const rows=document.createElement("div");
+rows.className="prayer-list";
 prayersList.forEach((prayer,index)=>{
-const row=document.createElement("div");row.className="prayer-row"+(index===nextIndex?" next":"");row.dataset.prayerIndex=index;
-const name=document.createElement("span");name.className="prayer-name";
+const row=document.createElement("div");
+row.className="prayer-row"+(index===nextIndex?" next":"");
+row.dataset.prayerIndex=index;
+const name=document.createElement("span");
+name.className="prayer-name";
 name.textContent=prayer.name+(index===nextIndex?(nextIsTomorrow?" (القادمة غداً)":" (القادمة)"):"");
-const time=document.createElement("span");time.className="prayer-time";time.textContent=prayer.time;
-const main=document.createElement("div");main.className="prayer-main";main.append(name,time);
-const countdowns=document.createElement("div");countdowns.className="prayer-countdowns";
+const time=document.createElement("span");
+time.className="prayer-time";
+time.textContent=prayer.time;
+const main=document.createElement("div");
+main.className="prayer-main";
+main.append(name,time);
+const countdowns=document.createElement("div");
+countdowns.className="prayer-countdowns";
 countdowns.innerHTML=`
 <div class="prayer-countdown-item">الأذان: <strong class="adhan-countdown">جاري الحساب...</strong></div>
 <div class="prayer-countdown-item">الإقامة: <strong class="iqama-countdown">جاري الحساب...</strong></div>`;
-row.append(main,countdowns);rows.appendChild(row);
+row.append(main,countdowns);
+rows.appendChild(row);
 });
 
-const actions=document.createElement("div");actions.className="prayer-actions";
-const changeLocation=document.createElement("button");changeLocation.className="btn-outline";changeLocation.textContent="تغيير الموقع أو المدينة";changeLocation.onclick=openLocationModal;
+const actions=document.createElement("div");
+actions.className="prayer-actions";
+const changeLocation=document.createElement("button");
+changeLocation.className="btn-outline";
+changeLocation.textContent="تغيير الموقع أو المدينة";
+changeLocation.onclick=openLocationModal;
 actions.appendChild(changeLocation);
-card.append(heading,countdown,rows,actions);list.appendChild(card);
-updatePrayerCountdown();updatePrayerRowCountdowns();
+card.append(heading,countdown,rows,actions);
+list.appendChild(card);
+updatePrayerCountdown();
+updatePrayerRowCountdowns();
 }
 
 /* حساب اتجاه القبلة */
 function calculateQiblaBearing(lat,lon){
 const toRad=value=>value*Math.PI/180;
-const kaabaLat=toRad(KAABA_LAT),kaabaLon=toRad(KAABA_LON);
-const userLat=toRad(lat),userLon=toRad(lon);
+const kaabaLat=toRad(KAABA_LAT);
+const kaabaLon=toRad(KAABA_LON);
+const userLat=toRad(lat);
+const userLon=toRad(lon);
 const deltaLon=kaabaLon-userLon;
 const y=Math.sin(deltaLon);
 const x=Math.cos(userLat)*Math.tan(kaabaLat)-Math.sin(userLat)*Math.cos(deltaLon);
 return(Math.atan2(y,x)*180/Math.PI+360)%360;
 }
+
+function getSavedQiblaLocation(){
+try{
+const saved=JSON.parse(localStorage.getItem(QIBLA_LOCATION_KEY)||"null");
+if(
+saved&&
+Number.isFinite(saved.lat)&&
+Number.isFinite(saved.lon)&&
+Math.abs(saved.lat)<=90&&
+Math.abs(saved.lon)<=180
+)return saved;
+}catch(error){console.warn("Saved qibla location error",error);}
+return null;
+}
+
+function saveQiblaLocation(lat,lon){
+const data={lat,lon,savedAt:Date.now()};
+try{localStorage.setItem(QIBLA_LOCATION_KEY,JSON.stringify(data));}
+catch(error){console.warn("Could not save qibla location",error);}
+}
+
+function setQiblaLocation(lat,lon){
+if(!Number.isFinite(lat)||!Number.isFinite(lon))return false;
+qiblaBearing=calculateQiblaBearing(lat,lon);
+saveQiblaLocation(lat,lon);
+updateQiblaDisplay();
+return true;
+}
+
 function renderQiblaTab(list){
 stopQiblaCompass();
-const card=document.createElement("div");card.className="qibla-card theme-"+qiblaTheme;
-const title=document.createElement("h3");title.textContent="اتجاه القبلة";
-const desc=document.createElement("p");desc.className="qibla-description";desc.textContent="حدد موقعك لمعرفة زاوية اتجاه الكعبة المشرفة من الشمال.";
-const compass=document.createElement("div");compass.className="qibla-compass";
+
+const card=document.createElement("div");
+card.className="qibla-card theme-"+qiblaTheme;
+
+const title=document.createElement("h3");
+title.textContent="اتجاه القبلة";
+
+const desc=document.createElement("p");
+desc.className="qibla-description";
+desc.textContent="وجّه هاتفك بشكل مسطح تقريباً، ثم لفّه بهدوء حتى يشير السهم إلى اتجاه القبلة.";
+
+const compass=document.createElement("div");
+compass.className="qibla-compass";
 compass.innerHTML=`
 <span class="qibla-north">شمال</span>
 <span class="qibla-south">جنوب</span>
 <span class="qibla-east">شرق</span>
 <span class="qibla-west">غرب</span>
-<div class="qibla-needle-wrap" id="qiblaNeedleWrap"><div class="qibla-needle"></div></div>
+<div class="qibla-needle-wrap" id="qiblaNeedleWrap">
+<div class="qibla-needle"></div>
+</div>
 <div class="qibla-center"></div>`;
-const angle=document.createElement("div");angle.className="qibla-angle";angle.id="qiblaAngle";
+
+const angle=document.createElement("div");
+angle.className="qibla-angle";
+angle.id="qiblaAngle";
 angle.textContent=qiblaBearing===null?"—°":qiblaBearing.toFixed(1)+"°";
-const status=document.createElement("p");status.className="qibla-status";status.id="qiblaStatus";
-status.textContent=qiblaBearing===null?"لم يتم تحديد الموقع بعد.":"الزاوية محسوبة من اتجاه الشمال.";
-const colors=document.createElement("div");colors.className="qibla-colors";
-const colorOptions=[["black","أسود"],["burgundy","عنابي"],["gold","ذهبي"],["cream","سكري"]];
+
+const status=document.createElement("p");
+status.className="qibla-status";
+status.id="qiblaStatus";
+status.textContent=qiblaBearing===null?
+"حدد موقعك أولاً لحساب اتجاه القبلة.":
+"الزاوية محسوبة من الشمال. شغّل البوصلة للحركة المباشرة.";
+
+const live=document.createElement("div");
+live.className="qibla-live-indicator";
+live.id="qiblaLiveIndicator";
+live.innerHTML='<span class="qibla-live-dot"></span><span id="qiblaLiveText">البوصلة الحية غير مشغّلة</span>';
+
+const colors=document.createElement("div");
+colors.className="qibla-colors";
+const colorOptions=[
+["black","أسود"],
+["burgundy","عنابي"],
+["gold","ذهبي"],
+["cream","سكري"]
+];
 colorOptions.forEach(([value,label])=>{
-const btn=document.createElement("button");btn.type="button";
+const btn=document.createElement("button");
+btn.type="button";
 btn.className="qibla-color "+value+(qiblaTheme===value?" selected":"");
-btn.title=label;btn.setAttribute("aria-label","لون "+label);
-btn.onclick=()=>{qiblaTheme=value;localStorage.setItem("wisal_qibla_theme",value);renderAzkar();};
+btn.title=label;
+btn.setAttribute("aria-label","لون "+label);
+btn.onclick=()=>{
+qiblaTheme=value;
+localStorage.setItem("wisal_qibla_theme",value);
+renderAzkar();
+};
 colors.appendChild(btn);
 });
-const actions=document.createElement("div");actions.className="qibla-actions";
-const locate=document.createElement("button");locate.className="btn-primary";locate.textContent="تحديد موقعي وحساب القبلة";
+
+const actions=document.createElement("div");
+actions.className="qibla-actions";
+
+const locate=document.createElement("button");
+locate.className="btn-primary";
+locate.id="qiblaLocateButton";
+locate.textContent=getSavedQiblaLocation()?"تحديث موقعي":"تحديد موقعي وحساب القبلة";
 locate.onclick=requestQiblaLocation;
-const compassButton=document.createElement("button");compassButton.className="btn-outline";compassButton.textContent="تشغيل البوصلة";
+
+const compassButton=document.createElement("button");
+compassButton.className="btn-outline";
+compassButton.id="qiblaCompassButton";
+compassButton.textContent="تشغيل البوصلة";
 compassButton.onclick=startQiblaCompass;
+
 actions.append(locate,compassButton);
-const note=document.createElement("p");note.className="location-note";
-note.textContent="ملاحظة: دقة البوصلة تعتمد على مستشعر جهازك، وقد تتأثر بالمغناطيس والأجهزة القريبة. إذا لم تعمل البوصلة، استخدم الزاوية الرقمية كاتجاه محسوب من الشمال.";
-card.append(title,desc,compass,angle,status,colors,actions,note);
+
+const note=document.createElement("div");
+note.className="qibla-help";
+note.textContent="لأفضل نتيجة، أبعد الهاتف عن المغناطيس والأجهزة الإلكترونية، وأمسكه بشكل مسطح تقريباً. قد تختلف دقة البوصلة حسب الجهاز.";
+
+card.append(title,desc,compass,angle,status,live,colors,actions,note);
 list.appendChild(card);
-if(qiblaBearing!==null)updateQiblaDisplay();
+
+const saved=getSavedQiblaLocation();
+if(qiblaBearing===null&&saved){
+qiblaBearing=calculateQiblaBearing(saved.lat,saved.lon);
+updateQiblaDisplay();
+}else if(qiblaBearing!==null){
+updateQiblaDisplay();
 }
+}
+
 function updateQiblaDisplay(){
 const angle=document.getElementById("qiblaAngle");
 const status=document.getElementById("qiblaStatus");
 const needle=document.getElementById("qiblaNeedleWrap");
-if(angle&&qiblaBearing!==null)angle.textContent=qiblaBearing.toFixed(1)+"°";
+const live=document.getElementById("qiblaLiveIndicator");
+const liveText=document.getElementById("qiblaLiveText");
+
+if(angle&&qiblaBearing!==null){
+angle.textContent=qiblaBearing.toFixed(1)+"°";
+}
+
 if(needle){
-const rotation=deviceHeading===null?qiblaBearing:qiblaBearing-deviceHeading;
-needle.style.transform=`rotate(${rotation}deg)`;
+if(deviceHeading!==null&&qiblaBearing!==null){
+const relativeAngle=((qiblaBearing-deviceHeading)%360+360)%360;
+needle.style.transform=`rotate(${relativeAngle}deg)`;
+}else if(qiblaBearing!==null){
+needle.style.transform=`rotate(${qiblaBearing}deg)`;
+}else{
+needle.style.transform="rotate(0deg)";
 }
+}
+
+if(live&&liveText){
+live.classList.toggle("active",qiblaSensorActive);
+liveText.textContent=qiblaSensorActive?
+"البوصلة الحية تعمل":
+"البوصلة الحية غير مشغّلة";
+}
+
 if(status){
-if(deviceHeading===null)status.textContent="الزاوية محسوبة من الشمال. لم يتم تأكيد اتجاه الجهاز بالبوصلة.";
-else status.textContent="البوصلة تعمل. حرّك جهازك بهدوء لمتابعة اتجاه القبلة.";
+status.classList.remove("aligned","error");
+if(qiblaBearing===null){
+status.textContent="حدد موقعك أولاً لحساب اتجاه القبلة.";
+}else if(deviceHeading===null){
+status.textContent="الزاوية محسوبة من الشمال. لم يتم تأكيد اتجاه الجهاز بالبوصلة.";
+}else if(qiblaAligned){
+status.textContent="أنت الآن باتجاه القبلة.";
+status.classList.add("aligned");
+}else{
+status.textContent="البوصلة تعمل. حرّك هاتفك ببطء حتى تصل إلى اتجاه القبلة.";
 }
 }
+}
+
 function requestQiblaLocation(){
 const status=document.getElementById("qiblaStatus");
-if(!navigator.geolocation){if(status)status.textContent="متصفحك لا يدعم تحديد الموقع.";return;}
-if(!window.isSecureContext){if(status)status.textContent="تحديد الموقع يحتاج إلى اتصال HTTPS.";return;}
-if(status)status.textContent="بانتظار إذن الموقع...";
+const button=document.getElementById("qiblaLocateButton");
+if(!navigator.geolocation){
+if(status){status.textContent="متصفحك لا يدعم تحديد الموقع.";status.classList.add("error");}
+return;
+}
+if(!window.isSecureContext){
+if(status){status.textContent="تحديد الموقع يحتاج إلى اتصال آمن HTTPS.";status.classList.add("error");}
+return;
+}
+if(button){button.disabled=true;button.textContent="جارٍ تحديد الموقع...";}
+if(status)status.textContent="جارٍ تحديد موقعك...";
+
 navigator.geolocation.getCurrentPosition(position=>{
-qiblaBearing=calculateQiblaBearing(position.coords.latitude,position.coords.longitude);
-updateQiblaDisplay();
-showToast("تم حساب اتجاه القبلة");
+const lat=position.coords.latitude;
+const lon=position.coords.longitude;
+setQiblaLocation(lat,lon);
+if(button){button.disabled=false;button.textContent="تحديث موقعي";}
+if(status)status.textContent="تم حساب اتجاه القبلة. يمكنك تشغيل البوصلة الحية الآن.";
+showToast("تم تحديث موقعك وحساب القبلة");
 },error=>{
+if(button){button.disabled=false;button.textContent="إعادة محاولة تحديد الموقع";}
 if(status){
-if(error.code===error.PERMISSION_DENIED)status.textContent="إذن الموقع مرفوض. فعّل إذن الموقع أو حاول مرة أخرى.";
-else if(error.code===error.POSITION_UNAVAILABLE)status.textContent="تعذر تحديد موقعك حالياً.";
-else if(error.code===error.TIMEOUT)status.textContent="انتهت مهلة تحديد الموقع. حاول مجدداً.";
-else status.textContent="حدث خطأ في تحديد الموقع.";
+status.classList.add("error");
+if(error.code===error.PERMISSION_DENIED){
+status.textContent="إذن الموقع مرفوض. فعّل إذن الموقع من إعدادات المتصفح أو الجهاز.";
+}else if(error.code===error.POSITION_UNAVAILABLE){
+status.textContent="تعذر تحديد موقعك حالياً. تحقق من إعدادات الموقع.";
+}else if(error.code===error.TIMEOUT){
+status.textContent="استغرق تحديد الموقع وقتاً طويلاً. حاول مرة أخرى.";
+}else{
+status.textContent="حدث خطأ أثناء تحديد الموقع.";
 }
-},{enableHighAccuracy:true,timeout:15000,maximumAge:300000});
 }
+},{enableHighAccuracy:true,timeout:20000,maximumAge:300000});
+}
+
+function normalizeHeading(value){
+return((value%360)+360)%360;
+}
+
+function handleQiblaOrientation(event){
+if(activeCategory!=="القبلة"||qiblaBearing===null)return;
+
+let heading=null;
+
+/* قراءة البوصلة الخاصة بمتصفح Safari على iPhone */
+if(typeof event.webkitCompassHeading==="number"&&Number.isFinite(event.webkitCompassHeading)){
+heading=event.webkitCompassHeading;
+}
+/* قراءة مطلقة فقط على الأجهزة الأخرى */
+else if(event.absolute===true&&typeof event.alpha==="number"&&Number.isFinite(event.alpha)){
+heading=360-event.alpha;
+}
+
+if(heading===null)return;
+
+/* تجاهل التكرار السريع جداً بين نوعي الحدث */
+const now=Date.now();
+if(now-qiblaLastSensorEvent<12)return;
+qiblaLastSensorEvent=now;
+
+deviceHeading=normalizeHeading(heading);
+qiblaSensorActive=true;
+
+/* فرق الزاوية بين اتجاه الهاتف واتجاه القبلة */
+const difference=Math.abs(
+((qiblaBearing-deviceHeading+540)%360)-180
+);
+
+/* هامش المحاذاة 4 درجات */
+const isAligned=difference<=4;
+
+if(isAligned&&!qiblaAligned){
+qiblaAligned=true;
+const vibrationNow=Date.now();
+
+/* الاهتزاز اختياري ويعمل فقط إذا دعمه المتصفح */
+if(
+typeof navigator.vibrate==="function"&&
+vibrationNow-qiblaLastVibration>1800
+){
+navigator.vibrate([80,50,80]);
+qiblaLastVibration=vibrationNow;
+}
+}else if(difference>8){
+qiblaAligned=false;
+}
+
+updateQiblaDisplay();
+}
+
 function stopQiblaCompass(){
 if(qiblaOrientationHandler){
 window.removeEventListener("deviceorientation",qiblaOrientationHandler);
 window.removeEventListener("deviceorientationabsolute",qiblaOrientationHandler);
 qiblaOrientationHandler=null;
 }
-deviceHeading=null;
+if(qiblaSensorTimer){
+clearTimeout(qiblaSensorTimer);
+qiblaSensorTimer=null;
 }
+deviceHeading=null;
+qiblaSensorActive=false;
+qiblaAligned=false;
+qiblaLastSensorEvent=0;
+updateQiblaDisplay();
+}
+
 async function startQiblaCompass(){
 const status=document.getElementById("qiblaStatus");
-if(qiblaBearing===null){if(status)status.textContent="حدد موقعك أولاً لحساب اتجاه القبلة.";return;}
+const button=document.getElementById("qiblaCompassButton");
+
+if(qiblaBearing===null){
+if(status)status.textContent="حدد موقعك أولاً لحساب اتجاه القبلة.";
+return;
+}
+
+if(!window.isSecureContext){
+if(status){
+status.textContent="البوصلة تحتاج إلى اتصال آمن HTTPS.";
+status.classList.add("error");
+}
+return;
+}
+
+if(!("DeviceOrientationEvent" in window)){
+if(status){
+status.textContent="هذا الجهاز أو المتصفح لا يوفر مستشعر اتجاه متاحاً. يمكنك استخدام الزاوية المحسوبة من الشمال.";
+status.classList.add("error");
+}
+return;
+}
+
 stopQiblaCompass();
-if(!("DeviceOrientationEvent" in window)){if(status)status.textContent="هذا الجهاز لا يوفر مستشعر اتجاه متاحاً للمتصفح.";return;}
+
+if(button){
+button.disabled=true;
+button.textContent="جارٍ تشغيل البوصلة...";
+}
+
 try{
+/* يجب طلب الإذن داخل ضغطة الزر مباشرة على iOS */
 if(typeof DeviceOrientationEvent.requestPermission==="function"){
 const permission=await DeviceOrientationEvent.requestPermission();
-if(permission!=="granted"){if(status)status.textContent="لم يتم منح إذن مستشعر الاتجاه.";return;}
+if(permission!=="granted"){
+if(status){
+status.textContent="لم يتم منح إذن مستشعر الاتجاه. يمكنك تفعيله من إعدادات المتصفح.";
+status.classList.add("error");
 }
-let received=false;
-qiblaOrientationHandler=event=>{
-let heading=null;
-if(typeof event.webkitCompassHeading==="number"){
-heading=event.webkitCompassHeading;
-}else if(event.absolute===true&&typeof event.alpha==="number"){
-heading=(360-event.alpha)%360;
+if(button){button.disabled=false;button.textContent="إعادة طلب إذن البوصلة";}
+return;
 }
-if(heading!==null&&Number.isFinite(heading)){
-received=true;deviceHeading=(heading+360)%360;updateQiblaDisplay();
 }
-};
-window.addEventListener("deviceorientation",qiblaOrientationHandler);
+
+qiblaOrientationHandler=handleQiblaOrientation;
+
+/* الحدث المطلق هو المفضل على الأجهزة التي تدعمه */
 window.addEventListener("deviceorientationabsolute",qiblaOrientationHandler);
-if(status)status.textContent="نحاول قراءة مستشعر البوصلة...";
-setTimeout(()=>{
-if(!received&&status&&activeCategory==="القبلة"){
-status.textContent="لم تصل قراءة موثوقة من البوصلة. يمكنك الاعتماد على الزاوية الرقمية المحسوبة من الشمال.";
+window.addEventListener("deviceorientation",qiblaOrientationHandler);
+
+if(status){
+status.classList.remove("error");
+status.textContent="ننتظر قراءة موثوقة من مستشعر البوصلة...";
 }
-},3500);
+
+qiblaSensorTimer=setTimeout(()=>{
+if(deviceHeading===null&&activeCategory==="القبلة"){
+if(status){
+status.textContent="لم تصل قراءة موثوقة من المستشعر. قد لا يدعم جهازك البوصلة الحية أو قد يكون الإذن غير متاح.";
+status.classList.add("error");
+}
+qiblaSensorActive=false;
+updateQiblaDisplay();
+}
+},5000);
+
+if(button){
+button.disabled=false;
+button.textContent="إعادة تشغيل البوصلة";
+}
 }catch(error){
-console.error(error);
-if(status)status.textContent="تعذر تشغيل البوصلة. يمكنك استخدام الزاوية الرقمية.";
+console.error("Qibla sensor error:",error);
+if(status){
+status.textContent="تعذر تشغيل البوصلة. تحقق من إذن مستشعر الاتجاه في جهازك.";
+status.classList.add("error");
+}
+if(button){
+button.disabled=false;
+button.textContent="إعادة محاولة تشغيل البوصلة";
+}
 }
 }
 
 /* عرض الأقسام */
 function renderAzkar(){
-const list=document.getElementById("azkarList");list.innerHTML="";
+const list=document.getElementById("azkarList");
+list.innerHTML="";
 if(activeCategory==="السبحة"){renderTasbeehTab(list);return;}
 if(activeCategory==="الصلوات"){renderPrayersTab(list);return;}
 if(activeCategory==="القبلة"){renderQiblaTab(list);return;}
+
 const filtered=azkarItems.filter(item=>item.category===activeCategory);
-if(!filtered.length){list.textContent="لا توجد أذكار في هذا القسم حالياً.";return;}
+if(!filtered.length){
+list.textContent="لا توجد أذكار في هذا القسم حالياً.";
+return;
+}
+
 filtered.forEach(item=>{
-const card=document.createElement("div");card.className="zekr-card";
-const text=document.createElement("p");text.className="zekr-text";text.textContent=item.text;
-const source=document.createElement("div");source.className="zekr-source";source.textContent=item.source?"المصدر: "+item.source:"";
-const footer=document.createElement("div");footer.className="zekr-footer";
-const group=document.createElement("div");group.className="counter-group";
-const count=localCount(item.id),target=Math.max(1,Number(item.target)||1);
-const counter=document.createElement("button");counter.className="counter-btn"+(count>=target?" done":"");
-counter.textContent=count>=target?`مكتمل (${count} / ${target})`:`العدّاد: ${count} / ${target}`;
-counter.onclick=()=>{if(localCount(item.id)<target){localCounts[item.id]=localCount(item.id)+1;saveLocalCounts();renderAzkar();}};
-const reset=document.createElement("button");reset.className="reset-btn";reset.textContent="تصفير";
-reset.onclick=()=>{localCounts[item.id]=0;saveLocalCounts();renderAzkar();};
-group.append(counter,reset);footer.appendChild(group);
+const card=document.createElement("div");
+card.className="zekr-card";
+const text=document.createElement("p");
+text.className="zekr-text";
+text.textContent=item.text;
+const source=document.createElement("div");
+source.className="zekr-source";
+source.textContent=item.source?"المصدر: "+item.source:"";
+const footer=document.createElement("div");
+footer.className="zekr-footer";
+const group=document.createElement("div");
+group.className="counter-group";
+const count=localCount(item.id);
+const target=Math.max(1,Number(item.target)||1);
+const counter=document.createElement("button");
+counter.className="counter-btn"+(count>=target?" done":"");
+counter.textContent=count>=target?
+`مكتمل (${count} / ${target})`:
+`العدّاد: ${count} / ${target}`;
+counter.onclick=()=>{
+if(localCount(item.id)<target){
+localCounts[item.id]=localCount(item.id)+1;
+saveLocalCounts();
+renderAzkar();
+}
+};
+const reset=document.createElement("button");
+reset.className="reset-btn";
+reset.textContent="تصفير";
+reset.onclick=()=>{
+localCounts[item.id]=0;
+saveLocalCounts();
+renderAzkar();
+};
+group.append(counter,reset);
+footer.appendChild(group);
+
 if(isOwnerMode()){
-const ownerBox=document.createElement("div");ownerBox.className="owner-controls";
-const edit=document.createElement("button");edit.className="btn-outline";edit.textContent="تعديل";edit.onclick=()=>openZekrModal(item);
-const del=document.createElement("button");del.className="btn-outline";del.textContent="حذف";
+const ownerBox=document.createElement("div");
+ownerBox.className="owner-controls";
+const edit=document.createElement("button");
+edit.className="btn-outline";
+edit.textContent="تعديل";
+edit.onclick=()=>openZekrModal(item);
+const del=document.createElement("button");
+del.className="btn-outline";
+del.textContent="حذف";
 del.onclick=async()=>{
 if(!isOwnerMode()||!confirm("هل تريد حذف هذا الذكر؟"))return;
-try{await deleteDoc(doc(db,"azkar",item.id));delete localCounts[item.id];saveLocalCounts();showToast("تم حذف الذكر");}
-catch(error){console.error(error);showToast("تعذر الحذف");}
-};
-ownerBox.append(edit,del);footer.appendChild(ownerBox);
+try{
+await deleteDoc(doc(db,"azkar",item.id));
+delete localCounts[item.id];
+saveLocalCounts();
+showToast("تم حذف الذكر");
+}catch(error){
+console.error(error);
+showToast("تعذر الحذف");
 }
-card.append(text);if(item.source)card.append(source);card.append(footer);list.appendChild(card);
+};
+ownerBox.append(edit,del);
+footer.appendChild(ownerBox);
+}
+card.append(text);
+if(item.source)card.append(source);
+card.append(footer);
+list.appendChild(card);
 });
 }
 
 window.openZekrModal=function(item=null){
-if(!isOwnerMode()){showToast("هذا الإجراء متاح للمالك فقط");return;}
+if(!isOwnerMode()){
+showToast("هذا الإجراء متاح للمالك فقط");
+return;
+}
 editingId=item?item.id:null;
 const defaultCategory=["الصباح","المساء","قبل النوم","أدعية"].includes(activeCategory)?activeCategory:"الصباح";
 document.getElementById("zekrModalTitle").textContent=item?"تعديل ذكر":"إضافة ذكر جديد";
@@ -685,25 +1376,54 @@ document.getElementById("zekrSourceInput").value=item?(item.source||""):"";
 document.getElementById("zekrCountInput").value=item?item.target:3;
 document.getElementById("zekrModal").classList.add("open");
 };
-window.closeZekrModal=function(){document.getElementById("zekrModal").classList.remove("open");editingId=null;};
+window.closeZekrModal=function(){
+document.getElementById("zekrModal").classList.remove("open");
+editingId=null;
+};
 window.saveZekr=async function(){
-if(!isOwnerMode()){showToast("سجّل دخول المالك أولاً");return;}
+if(!isOwnerMode()){
+showToast("سجّل دخول المالك أولاً");
+return;
+}
 const category=document.getElementById("zekrCategorySelect").value;
 const text=document.getElementById("zekrTextInput").value.trim();
 const source=document.getElementById("zekrSourceInput").value.trim();
 const target=Math.max(1,parseInt(document.getElementById("zekrCountInput").value,10)||1);
 if(!text){showToast("اكتب نص الذكر أولاً");return;}
-const wasEditing=Boolean(editingId),id=editingId||("z_"+Date.now());
-try{await setDoc(doc(db,"azkar",id),{category,text,source,target});activeCategory=category;closeZekrModal();renderTabs();renderAzkar();showToast(wasEditing?"تم تحديث الذكر":"تمت إضافة الذكر");}
-catch(error){console.error(error);showToast("تعذر الحفظ. تحقق من تسجيل الدخول.");}
+const wasEditing=Boolean(editingId);
+const id=editingId||("z_"+Date.now());
+try{
+await setDoc(doc(db,"azkar",id),{category,text,source,target});
+activeCategory=category;
+closeZekrModal();
+renderTabs();
+renderAzkar();
+showToast(wasEditing?"تم تحديث الذكر":"تمت إضافة الذكر");
+}catch(error){
+console.error(error);
+showToast("تعذر الحفظ. تحقق من تسجيل الدخول.");
+}
 };
 
 /* إعداد الموقع ومواقيت الصلاة */
-function openLocationModal(){document.getElementById("locationModal").classList.add("open");document.getElementById("locationStatus").textContent="";}
-function closeLocationModal(){document.getElementById("locationModal").classList.remove("open");}
-function showCityForm(){document.getElementById("cityForm").hidden=false;document.getElementById("locationStatus").textContent="";}
-function hideCityForm(){document.getElementById("cityForm").hidden=true;document.getElementById("locationStatus").textContent="";}
-window.closeLocationModal=closeLocationModal;window.showCityForm=showCityForm;window.hideCityForm=hideCityForm;
+function openLocationModal(){
+document.getElementById("locationModal").classList.add("open");
+document.getElementById("locationStatus").textContent="";
+}
+function closeLocationModal(){
+document.getElementById("locationModal").classList.remove("open");
+}
+function showCityForm(){
+document.getElementById("cityForm").hidden=false;
+document.getElementById("locationStatus").textContent="";
+}
+function hideCityForm(){
+document.getElementById("cityForm").hidden=true;
+document.getElementById("locationStatus").textContent="";
+}
+window.closeLocationModal=closeLocationModal;
+window.showCityForm=showCityForm;
+window.hideCityForm=hideCityForm;
 
 function normalizeTime(raw){
 const match=String(raw||"").match(/(\d{1,2}):(\d{2})/);
@@ -724,77 +1444,148 @@ prayersList=[
 ];
 locationLabel=label||result.data.meta?.timezone||"حسب موقعك";
 prayerTimezone=result.data.meta?.timezone||Intl.DateTimeFormat().resolvedOptions().timeZone;
-prayerDateKey=getPrayerDateKey(prayerTimezone);prayerDataLoaded=true;renderAzkar();
+prayerDateKey=getPrayerDateKey(prayerTimezone);
+prayerDataLoaded=true;
+renderAzkar();
 }
 async function fetchPrayers(lat,lon){
 const date=new Date();
-const dateString=`${String(date.getDate()).padStart(2,"0")}-${String(date.getMonth()+1).padStart(2,"0")}-${date.getFullYear()}`;
+const dateString=
+`${String(date.getDate()).padStart(2,"0")}-`+
+`${String(date.getMonth()+1).padStart(2,"0")}-`+
+`${date.getFullYear()}`;
 const url=`https://api.aladhan.com/v1/timings/${dateString}?latitude=${encodeURIComponent(lat)}&longitude=${encodeURIComponent(lon)}&method=2&school=0`;
-const response=await fetch(url);if(!response.ok)throw new Error("Prayer API error");
-const result=await response.json();applyPrayerResult(result,"حسب موقعك");
+const response=await fetch(url);
+if(!response.ok)throw new Error("Prayer API error");
+const result=await response.json();
+applyPrayerResult(result,"حسب موقعك");
 }
 async function fetchCityPrayers(){
-const city=document.getElementById("cityInput").value.trim(),country=document.getElementById("countryInput").value.trim();
-const status=document.getElementById("locationStatus"),button=document.getElementById("citySubmitButton");
-if(!city||!country){status.textContent="اكتب اسم المدينة والدولة أولاً.";return;}
-button.disabled=true;button.textContent="جاري جلب المواقيت...";status.textContent="يرجى الانتظار...";
+const city=document.getElementById("cityInput").value.trim();
+const country=document.getElementById("countryInput").value.trim();
+const status=document.getElementById("locationStatus");
+const button=document.getElementById("citySubmitButton");
+if(!city||!country){
+status.textContent="اكتب اسم المدينة والدولة أولاً.";
+return;
+}
+button.disabled=true;
+button.textContent="جاري جلب المواقيت...";
+status.textContent="يرجى الانتظار...";
 try{
-const now=new Date(),dateString=`${String(now.getDate()).padStart(2,"0")}-${String(now.getMonth()+1).padStart(2,"0")}-${now.getFullYear()}`;
+const now=new Date();
+const dateString=
+`${String(now.getDate()).padStart(2,"0")}-`+
+`${String(now.getMonth()+1).padStart(2,"0")}-`+
+`${now.getFullYear()}`;
 const url=`https://api.aladhan.com/v1/timingsByCity/${dateString}?city=${encodeURIComponent(city)}&country=${encodeURIComponent(country)}&method=2&school=0`;
-const response=await fetch(url);if(!response.ok)throw new Error("City request failed");
-const result=await response.json();applyPrayerResult(result,`${city}، ${country}`);
-prayerLocationSource={type:"city",city,country};closeLocationModal();hideCityForm();showToast("تم تحديث مواقيت الصلاة");
-}catch(error){console.error(error);status.textContent="لم نتمكن من العثور على مواقيت هذه المدينة. تأكد من كتابة اسم المدينة والدولة.";}
-finally{button.disabled=false;button.textContent="عرض المواقيت";}
+const response=await fetch(url);
+if(!response.ok)throw new Error("City request failed");
+const result=await response.json();
+applyPrayerResult(result,`${city}، ${country}`);
+prayerLocationSource={type:"city",city,country};
+closeLocationModal();
+hideCityForm();
+showToast("تم تحديث مواقيت الصلاة");
+}catch(error){
+console.error(error);
+status.textContent="لم نتمكن من العثور على مواقيت هذه المدينة. تأكد من كتابة اسم المدينة والدولة.";
+}finally{
+button.disabled=false;
+button.textContent="عرض المواقيت";
+}
 }
 window.fetchCityPrayers=fetchCityPrayers;
 
 function requestUserLocation(){
 if(locationRequestInProgress)return;
-const status=document.getElementById("locationStatus"),button=document.getElementById("locationButton");
-if(!navigator.geolocation){status.textContent="المتصفح لا يدعم تحديد الموقع. يمكنك اختيار المدينة يدوياً.";return;}
-if(!window.isSecureContext){status.textContent="تحديد الموقع يحتاج إلى اتصال آمن HTTPS. افتح نسخة الموقع المنشورة على GitHub Pages.";return;}
-locationRequestInProgress=true;button.disabled=true;button.textContent="جارٍ تحديد الموقع...";
+const status=document.getElementById("locationStatus");
+const button=document.getElementById("locationButton");
+if(!navigator.geolocation){
+status.textContent="المتصفح لا يدعم تحديد الموقع. يمكنك اختيار المدينة يدوياً.";
+return;
+}
+if(!window.isSecureContext){
+status.textContent="تحديد الموقع يحتاج إلى اتصال آمن HTTPS. افتح نسخة الموقع المنشورة على GitHub Pages.";
+return;
+}
+locationRequestInProgress=true;
+button.disabled=true;
+button.textContent="جارٍ تحديد الموقع...";
 status.textContent="يرجى السماح للموقع بالوصول إلى موقعك عند ظهور طلب الجهاز.";
+
 navigator.geolocation.getCurrentPosition(async position=>{
 try{
 await fetchPrayers(position.coords.latitude,position.coords.longitude);
-prayerLocationSource={type:"coordinates",lat:position.coords.latitude,lon:position.coords.longitude};
-closeLocationModal();showToast("تم تحديد موقعك وتحديث المواقيت");
-}catch(error){console.error(error);status.textContent="تم تحديد الموقع، لكن تعذر جلب المواقيت. حاول مجدداً أو اختر المدينة يدوياً.";}
-finally{locationRequestInProgress=false;button.disabled=false;button.textContent="تحديد موقعي";}
+prayerLocationSource={
+type:"coordinates",
+lat:position.coords.latitude,
+lon:position.coords.longitude
+};
+closeLocationModal();
+showToast("تم تحديد موقعك وتحديث المواقيت");
+}catch(error){
+console.error(error);
+status.textContent="تم تحديد الموقع، لكن تعذر جلب المواقيت. حاول مجدداً أو اختر المدينة يدوياً.";
+}finally{
+locationRequestInProgress=false;
+button.disabled=false;
+button.textContent="تحديد موقعي";
+}
 },error=>{
-console.error(error);locationRequestInProgress=false;button.disabled=false;button.textContent="تحديد موقعي";
-if(error.code===error.PERMISSION_DENIED)status.textContent="إذن الموقع مرفوض. فعّل إذن الموقع لوِصال من إعدادات المتصفح أو الجهاز، أو اختر المدينة يدوياً.";
-else if(error.code===error.POSITION_UNAVAILABLE)status.textContent="تعذر تحديد موقعك حالياً. تحقق من إعدادات الموقع أو اختر المدينة يدوياً.";
-else if(error.code===error.TIMEOUT)status.textContent="استغرق تحديد الموقع وقتاً طويلاً. حاول مرة أخرى أو اختر المدينة يدوياً.";
-else status.textContent="حدث خطأ أثناء تحديد الموقع. يمكنك اختيار المدينة يدوياً.";
+console.error(error);
+locationRequestInProgress=false;
+button.disabled=false;
+button.textContent="تحديد موقعي";
+if(error.code===error.PERMISSION_DENIED){
+status.textContent="إذن الموقع مرفوض. فعّل إذن الموقع لوِصال من إعدادات المتصفح أو الجهاز، أو اختر المدينة يدوياً.";
+}else if(error.code===error.POSITION_UNAVAILABLE){
+status.textContent="تعذر تحديد موقعك حالياً. تحقق من إعدادات الموقع أو اختر المدينة يدوياً.";
+}else if(error.code===error.TIMEOUT){
+status.textContent="استغرق تحديد الموقع وقتاً طويلاً. حاول مرة أخرى أو اختر المدينة يدوياً.";
+}else{
+status.textContent="حدث خطأ أثناء تحديد الموقع. يمكنك اختيار المدينة يدوياً.";
+}
 },{enableHighAccuracy:false,timeout:15000,maximumAge:300000});
 }
 window.requestUserLocation=requestUserLocation;
 
 async function refreshPrayersIfNewDay(){
 if(!prayerDataLoaded||!prayerLocationSource)return;
-const currentDateKey=getPrayerDateKey(prayerTimezone);if(currentDateKey===prayerDateKey)return;
+const currentDateKey=getPrayerDateKey(prayerTimezone);
+if(currentDateKey===prayerDateKey)return;
 try{
 if(prayerLocationSource.type==="coordinates"){
 await fetchPrayers(prayerLocationSource.lat,prayerLocationSource.lon);
 }else if(prayerLocationSource.type==="city"){
-const {city,country}=prayerLocationSource,now=new Date();
-const dateString=`${String(now.getDate()).padStart(2,"0")}-${String(now.getMonth()+1).padStart(2,"0")}-${now.getFullYear()}`;
+const {city,country}=prayerLocationSource;
+const now=new Date();
+const dateString=
+`${String(now.getDate()).padStart(2,"0")}-`+
+`${String(now.getMonth()+1).padStart(2,"0")}-`+
+`${now.getFullYear()}`;
 const url=`https://api.aladhan.com/v1/timingsByCity/${dateString}?city=${encodeURIComponent(city)}&country=${encodeURIComponent(country)}&method=2&school=0`;
-const response=await fetch(url);if(!response.ok)throw new Error("Prayer refresh failed");
-const result=await response.json();applyPrayerResult(result,`${city}، ${country}`);
+const response=await fetch(url);
+if(!response.ok)throw new Error("Prayer refresh failed");
+const result=await response.json();
+applyPrayerResult(result,`${city}، ${country}`);
 }
-}catch(error){console.error("Prayer refresh error:",error);}
+}catch(error){
+console.error("Prayer refresh error:",error);
+}
 }
 
 /* تشغيل الصفحة */
-renderTabs();renderAzkar();syncOwnerUI();
+renderTabs();
+renderAzkar();
+syncOwnerUI();
 
 setTimeout(()=>{
 const splash=document.getElementById("wisal-splash-screen");
-if(splash){splash.classList.add("hide");setTimeout(()=>splash.remove(),450);}
+if(splash){
+splash.classList.add("hide");
+setTimeout(()=>splash.remove(),450);
+}
 openLocationModal();
 },1100);
 
@@ -809,19 +1600,26 @@ updatePrayerRowCountdowns();
 },1000);
 
 if("serviceWorker" in navigator){
-window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(console.error));
+window.addEventListener("load",()=>{
+navigator.serviceWorker.register("./sw.js").catch(console.error);
+});
 }
 
 let deferredInstallPrompt=null;
 window.addEventListener("beforeinstallprompt",event=>{
-event.preventDefault();deferredInstallPrompt=event;
+event.preventDefault();
+deferredInstallPrompt=event;
 if(document.getElementById("wisalInstallBtn"))return;
 const button=document.createElement("button");
-button.id="wisalInstallBtn";button.textContent="تثبيت التطبيق";
+button.id="wisalInstallBtn";
+button.textContent="تثبيت التطبيق";
 button.style.cssText="position:fixed;bottom:16px;left:16px;z-index:9999;background:#5c0f24;color:#fff;border:0;border-radius:999px;padding:10px 16px;font-family:inherit;font-size:14px;box-shadow:0 4px 12px rgba(0,0,0,.2)";
 button.onclick=async()=>{
 if(!deferredInstallPrompt)return;
-deferredInstallPrompt.prompt();await deferredInstallPrompt.userChoice;deferredInstallPrompt=null;button.remove();
+deferredInstallPrompt.prompt();
+await deferredInstallPrompt.userChoice;
+deferredInstallPrompt=null;
+button.remove();
 };
 document.body.appendChild(button);
 });
